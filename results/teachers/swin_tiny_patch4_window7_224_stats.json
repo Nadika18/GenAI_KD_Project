@@ -1,0 +1,13 @@
+{
+  "top1": 89.12000060081482,
+  "mean_p_true": 0.7431201934814453,
+  "mean_entropy": 1.242266297340393,
+  "dark_knowledge_mass": 0.18093720078468323,
+  "ece": 0.10221430551481162,
+  "per_class_min": 62.00000047683716,
+  "per_class_max": 99.00000095367432,
+  "ema": false,
+  "norm": "cifar",
+  "model": "swin_tiny_patch4_window7_224",
+  "ckpt": "ckpt/teachers/swin_tiny_patch4_window7_224_cifar100.pth"
+}

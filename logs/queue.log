@@ -1,0 +1,48 @@
+00:03:44 41 jobs pending
+00:03:44 GPU2 start resnet50__none__vanilla__s0 (40 left)
+00:03:44 GPU3 start resnet50__vit_small_patch16_224__ofa__s0 (39 left)
+00:04:14 GPU3 start deit_tiny_patch16_224__vit_small_patch16_224__ofa__s0 (38 left)
+--- restart after timm weights_only patch
+00:05:12 40 jobs pending
+00:05:12 GPU3 start resnet50__vit_small_patch16_224__ofa__s0 (39 left)
+00:06:42 GPU0 start deit_tiny_patch16_224__vit_small_patch16_224__ofa__s0 (38 left)
+00:30:18 GPU0 start deit_tiny_patch16_224__swin_tiny_patch4_window7_224__ofa__s0 (37 left)
+01:30:08 GPU0 start resnet18__vit_small_patch16_224__kd__s0 (36 left)
+01:54:43 GPU0 start deit_tiny_patch16_224__vit_small_patch16_224__kd__s0 (35 left)
+02:11:43 scheduler restarted (OOM fix; requeued 3 DeiT runs)
+02:11:43 38 jobs pending
+03:01:22 GPU2 start deit_tiny_patch16_224__vit_small_patch16_224__ofa__s0 (37 left)
+03:01:53 GPU2 start resnet18__none__vanilla__s1 (36 left)
+03:14:25 GPU1 start deit_tiny_patch16_224__swin_tiny_patch4_window7_224__ofa__s0 (35 left)
+03:57:34 GPU1 start deit_tiny_patch16_224__vit_small_patch16_224__kd__s0 (34 left)
+03:58:04 GPU1 start resnet18__none__vanilla__s2 (33 left)
+04:07:36 GPU3 start resnet50__swin_tiny_patch4_window7_224__ofa__s0 (32 left)
+04:21:39 installed ResNet101 teacher -> /home/nadika/Nadika/genai_project/ckpt/teachers/resnet101_cifar100.pth
+04:21:39 GPU0 start resnet18__resnet101__ofa__s0 (31 left)
+04:22:09 GPU0 start deit_tiny_patch16_224__resnet101__ofa__s0 (30 left)
+04:52:46 GPU2 finished resnet18__none__vanilla__s1
+06:10:32 GPU2 start resnet50__resnet101__ofa__s0 (29 left)
+06:10:32 GPU2 finished deit_tiny_patch16_224__vit_small_patch16_224__ofa__s0
+06:27:36 GPU1 finished resnet18__none__vanilla__s2
+08:02:54 GPU1 start deit_tiny_patch16_224__none__vanilla__s1 (28 left)
+08:02:54 GPU1 finished deit_tiny_patch16_224__vit_small_patch16_224__kd__s0
+08:34:00 GPU1 start resnet50__vit_small_patch16_224__kd__s0 (27 left)
+08:34:00 GPU1 finished deit_tiny_patch16_224__swin_tiny_patch4_window7_224__ofa__s0
+08:45:02 GPU0 start resnet18__swin_tiny_patch4_window7_224__kd__s0 (26 left)
+08:45:02 GPU0 finished resnet18__resnet101__ofa__s0
+09:02:35 GPU0 start deit_tiny_patch16_224__swin_tiny_patch4_window7_224__kd__s0 (25 left)
+09:02:35 GPU0 finished deit_tiny_patch16_224__resnet101__ofa__s0
+10:38:24 GPU1 start deit_tiny_patch16_224__none__vanilla__s2 (24 left)
+10:38:24 GPU1 finished deit_tiny_patch16_224__none__vanilla__s1
+11:47:37 GPU3 start resnet50__swin_tiny_patch4_window7_224__kd__s0 (23 left)
+11:47:37 GPU3 finished resnet50__swin_tiny_patch4_window7_224__ofa__s0
+13:13:53 GPU1 finished deit_tiny_patch16_224__none__vanilla__s2
+13:37:27 GPU0 start resnet18__resnet101__kd__s0 (22 left)
+13:37:27 GPU0 finished resnet18__swin_tiny_patch4_window7_224__kd__s0
+14:11:34 GPU0 start deit_tiny_patch16_224__resnet101__kd__s0 (21 left)
+14:11:34 GPU0 finished deit_tiny_patch16_224__swin_tiny_patch4_window7_224__kd__s0
+14:27:07 GPU1 start resnet50__resnet101__kd__s0 (20 left)
+14:27:07 GPU1 finished resnet50__vit_small_patch16_224__kd__s0
+15:35:50 GPU2 start resnet50__none__vanilla__s1 (19 left)
+15:35:50 GPU2 finished resnet50__resnet101__ofa__s0
+17:30:57 scheduler stopped by user decision: seed 0 only; running jobs left to finish

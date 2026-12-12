@@ -1,0 +1,13 @@
+{
+  "top1": 80.48999905586243,
+  "mean_p_true": 0.6341286301612854,
+  "mean_entropy": 1.3964966535568237,
+  "dark_knowledge_mass": 0.24602772295475006,
+  "ece": 0.11292410203402051,
+  "per_class_min": 37.99999952316284,
+  "per_class_max": 98.00000190734863,
+  "ema": false,
+  "norm": "cifar",
+  "model": "resnet101",
+  "ckpt": "ckpt/teachers/resnet101_cifar100.pth"
+}

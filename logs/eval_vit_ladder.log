@@ -1,0 +1,13 @@
+        label  teacher_test_acc  teacher_train_acc  teacher_gap  teacher_dk_cos  top1_last  kl_t_s_test  agree_test  kl_t_s_train
+        ep 10             89.71              91.70         1.99           0.984      81.05        0.350       0.822         0.155
+        ep 30             91.09              94.77         3.68           0.982      81.30        0.404       0.822         0.129
+       ep 100             91.93              98.37         6.44           0.972      79.75        0.456       0.811         0.082
+       ep 299             91.97              99.55         7.58           0.949      79.63        0.512       0.809         0.072
+    30-ep run             91.21              93.60         2.39           0.984      80.82        0.383       0.822         0.136
+    60-ep run             91.85              95.48         3.63           0.983      80.73        0.425       0.824         0.115
+   100-ep run             92.15              97.19         5.04           0.980      80.50        0.445       0.823         0.099
+authors ViT-S             92.17              99.62         7.45           0.946      79.23        0.520       0.806         0.065
+
+Spearman(student acc, teacher train-test gap) = -0.83 (p=0.010, n=8)
+Spearman(student acc, teacher test acc)       = -0.90 (p=0.002, n=8)
+figure -> /home/nadika/genai_project/results/figures/ablation_vit_ladder.png

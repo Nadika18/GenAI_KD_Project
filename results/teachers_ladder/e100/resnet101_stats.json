@@ -1,0 +1,13 @@
+{
+  "top1": 77.75999903678894,
+  "mean_p_true": 0.45781561732292175,
+  "mean_entropy": 2.494143009185791,
+  "dark_knowledge_mass": 0.4433470666408539,
+  "ece": 0.2765877346701225,
+  "per_class_min": 25.999999046325684,
+  "per_class_max": 98.00000190734863,
+  "ema": false,
+  "norm": "cifar",
+  "model": "resnet101",
+  "ckpt": "runs/teacher_resnet101_e300/checkpoint/checkpoint-100.pth.tar"
+}

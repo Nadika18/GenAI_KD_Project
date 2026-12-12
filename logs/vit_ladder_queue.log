@@ -1,0 +1,15 @@
+11-16 04:45:42 7 ablation jobs pending
+11-16 04:45:43 GPU0 start resnet18__vits-ours-e300-ep10__ofa__s0 (6 left)
+11-16 04:45:43 GPU1 start resnet18__vits-ours-e300-ep30__ofa__s0 (5 left)
+11-16 04:45:43 GPU2 start resnet18__vits-ours-e300-ep100__ofa__s0 (4 left)
+11-16 04:45:43 GPU3 start resnet18__vits-ours-e300-ep299__ofa__s0 (3 left)
+11-16 04:46:13 GPU0 start resnet18__vits-ours-e30__ofa__s0 (2 left)
+11-16 04:46:13 GPU1 start resnet18__vits-ours-e60__ofa__s0 (1 left)
+11-16 06:26:31 GPU3 start resnet18__vits-ours-e100__ofa__s0 (0 left)
+11-16 06:26:31 GPU3 finished resnet18__vits-ours-e300-ep299__ofa__s0
+11-16 06:27:01 GPU2 finished resnet18__vits-ours-e300-ep100__ofa__s0
+11-16 07:22:12 GPU0 finished resnet18__vits-ours-e300-ep10__ofa__s0
+11-16 07:23:13 GPU0 finished resnet18__vits-ours-e30__ofa__s0
+11-16 07:25:13 GPU1 finished resnet18__vits-ours-e300-ep30__ofa__s0
+11-16 07:26:13 GPU1 finished resnet18__vits-ours-e60__ofa__s0
+11-16 08:07:50 all ablation jobs finished

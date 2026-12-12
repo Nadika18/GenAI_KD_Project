@@ -1,0 +1,50 @@
+deit_tiny_patch16_224__none__vanilla__s0                     top1=66.60
+deit_tiny_patch16_224__none__vanilla__s1                     top1=67.19
+deit_tiny_patch16_224__none__vanilla__s2                     top1=66.65
+/home/nadika/Nadika/genai_project/.venv/lib/python3.12/site-packages/timm/models/helpers.py:47: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+deit_tiny_patch16_224__resnet101__kd__s0                     top1=71.81
+deit_tiny_patch16_224__resnet101__ofa__s0                    top1=72.82
+deit_tiny_patch16_224__swin_tiny_patch4_window7_224__kd__s0  top1=69.70
+deit_tiny_patch16_224__swin_tiny_patch4_window7_224__ofa__s0 top1=71.14
+deit_tiny_patch16_224__vit_small_patch16_224__kd__s0         top1=69.73
+deit_tiny_patch16_224__vit_small_patch16_224__ofa__s0        top1=69.75
+resnet18__none__vanilla__s0                                  top1=76.45
+resnet18__none__vanilla__s1                                  top1=76.71
+resnet18__none__vanilla__s2                                  top1=76.29
+resnet18__resnet101__kd__s0                                  top1=80.58
+resnet18__resnet101__ofa__s0                                 top1=80.95
+resnet18__swin_tiny_patch4_window7_224__kd__s0               top1=79.31
+resnet18__swin_tiny_patch4_window7_224__ofa__s0              top1=79.92
+resnet18__vit_small_patch16_224__kd__s0                      top1=78.31
+resnet18__vit_small_patch16_224__ofa__s0                     top1=79.23
+resnet50__none__vanilla__s0                                  top1=76.21
+resnet50__none__vanilla__s1                                  top1=76.03
+resnet50__resnet101__kd__s0                                  top1=80.80
+resnet50__resnet101__ofa__s0                                 top1=81.33
+resnet50__swin_tiny_patch4_window7_224__kd__s0               top1=80.00
+resnet50__swin_tiny_patch4_window7_224__ofa__s0              top1=80.36
+resnet50__vit_small_patch16_224__kd__s0                      top1=78.60
+resnet50__vit_small_patch16_224__ofa__s0                     top1=78.97
+              student                      teacher  method  n_seeds  top1_mean  top1_std  gain_mean  teacher_top1  kl_test  agree_test
+deit_tiny_patch16_224                         none vanilla        3  66.813333  0.327159       0.00           NaN      NaN         NaN
+deit_tiny_patch16_224                    resnet101      kd        1  71.810000       NaN       5.21         81.79 0.367774      0.7263
+deit_tiny_patch16_224                    resnet101     ofa        1  72.820000       NaN       6.22         81.79 0.348552      0.7357
+deit_tiny_patch16_224 swin_tiny_patch4_window7_224      kd        1  69.700000       NaN       3.10         89.12 0.681843      0.7209
+deit_tiny_patch16_224 swin_tiny_patch4_window7_224     ofa        1  71.140000       NaN       4.54         89.12 0.663353      0.7289
+deit_tiny_patch16_224        vit_small_patch16_224      kd        1  69.730000       NaN       3.13         92.17 0.738965      0.7161
+deit_tiny_patch16_224        vit_small_patch16_224     ofa        1  69.750000       NaN       3.15         92.17 0.738757      0.7150
+             resnet18                         none vanilla        3  76.483333  0.211975       0.00           NaN      NaN         NaN
+             resnet18                    resnet101      kd        1  80.580000       NaN       4.13         81.79 0.248171      0.8001
+             resnet18                    resnet101     ofa        1  80.950000       NaN       4.50         81.79 0.250107      0.8001
+             resnet18 swin_tiny_patch4_window7_224      kd        1  79.310000       NaN       2.86         89.12 0.475933      0.8076
+             resnet18 swin_tiny_patch4_window7_224     ofa        1  79.920000       NaN       3.47         89.12 0.441877      0.8177
+             resnet18        vit_small_patch16_224      kd        1  78.310000       NaN       1.86         92.17 0.567470      0.7993
+             resnet18        vit_small_patch16_224     ofa        1  79.230000       NaN       2.78         92.17 0.520078      0.8057
+             resnet50                         none vanilla        2  76.120000  0.127279       0.00           NaN      NaN         NaN
+             resnet50                    resnet101      kd        1  80.800000       NaN       4.59         81.79 0.256050      0.7917
+             resnet50                    resnet101     ofa        1  81.330000       NaN       5.12         81.79 0.243652      0.8022
+             resnet50 swin_tiny_patch4_window7_224      kd        1  80.000000       NaN       3.79         89.12 0.402533      0.8161
+             resnet50 swin_tiny_patch4_window7_224     ofa        1  80.360000       NaN       4.15         89.12 0.393628      0.8202
+             resnet50        vit_small_patch16_224      kd        1  78.600000       NaN       2.39         92.17 0.493861      0.7993
+             resnet50        vit_small_patch16_224     ofa        1  78.970000       NaN       2.76         92.17 0.479788      0.8069

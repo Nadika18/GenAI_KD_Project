@@ -1,0 +1,40 @@
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+ResNet18 no teacher: seeds [76.45 76.71 76.29]  mean 76.48 +- 0.21
+
+== A. ladder (OFA -> ResNet18)
+ epoch  teacher_acc  teacher_train_acc  teacher_non_target_mass_train  teacher_dk_train_test_cos  top1_last  gain_vs_scratch_s0  kl_t_s_test  agree_test  kl_t_s_train  agree_train
+    50        68.70              69.12                          0.611                      0.990      78.87                2.42        0.308       0.690         0.345        0.697
+   100        77.76              78.81                          0.534                      0.988      79.87                3.42        0.265       0.771         0.261        0.794
+   200        81.21              83.02                          0.519                      0.988      80.40                3.95        0.253       0.797         0.232        0.837
+   300        81.79              83.50                          0.506                      0.988      80.95                4.50        0.250       0.800         0.223        0.842
+
+== B. temperature (plain KD -> ResNet18)
+              teacher  T  teacher_non_target_mass_train_at_T  teacher_entropy_train_at_T  top1_last  gain_vs_scratch_s0  kl_t_s_test  agree_test
+vit_small_patch16_224  1                               0.159                       1.108      78.31                1.86        0.567       0.799
+vit_small_patch16_224  2                               0.800                       4.151      78.06                1.61        0.545       0.794
+vit_small_patch16_224  4                               0.952                       4.561      77.91                1.46        0.575       0.793
+vit_small_patch16_224  8                               0.978                       4.598      78.34                1.89        0.585       0.791
+            resnet101  1                               0.506                       2.481      80.58                4.13        0.248       0.800
+            resnet101  4                               0.967                       4.572      78.96                2.51        0.394       0.763
+
+== teacher stats
+                     teacher  T  dk_train_test_cos  acc_train  mean_p_true_train  entropy_train  non_target_mass_train  acc_test  mean_p_true_test  entropy_test  non_target_mass_test
+                   resnet101  1              0.988      83.50              0.494          2.481                  0.506     81.79             0.482         2.510                 0.518
+                   resnet101  4              1.000      83.50              0.033          4.572                  0.967     81.79             0.033         4.572                 0.967
+       vit_small_patch16_224  1              0.946      99.62              0.841          1.108                  0.159     92.17             0.765         1.252                 0.235
+       vit_small_patch16_224  2              0.994      99.62              0.200          4.151                  0.800     92.17             0.183         4.165                 0.817
+       vit_small_patch16_224  4              0.999      99.62              0.048          4.561                  0.952     92.17             0.045         4.561                 0.955
+       vit_small_patch16_224  8              1.000      99.62              0.022          4.598                  0.978     92.17             0.021         4.598                 0.979
+swin_tiny_patch4_window7_224  1              0.968      98.31              0.841          1.023                  0.159     89.12             0.743         1.242                 0.257
+               resnet101-e50  1              0.990      69.12              0.389          2.564                  0.611     68.70             0.387         2.582                 0.613
+              resnet101-e100  1              0.988      78.81              0.466          2.474                  0.534     77.76             0.458         2.494                 0.542
+              resnet101-e200  1              0.988      83.02              0.481          2.536                  0.519     81.21             0.470         2.562                 0.530
+
+figures -> /home/nadika/genai_project/results/figures

@@ -1,0 +1,34 @@
+== teacher output statistics
+                      teacher split   acc  mean_p_true  entropy  non_target_mass  top2_prob
+                   resnet101 train 83.50        0.494    2.481            0.506      0.078
+                   resnet101  test 81.79        0.482    2.510            0.518      0.079
+swin_tiny_patch4_window7_224 train 98.31        0.841    1.023            0.159      0.024
+swin_tiny_patch4_window7_224  test 89.12        0.743    1.242            0.257      0.045
+       vit_small_patch16_224 train 99.62        0.841    1.108            0.159      0.012
+       vit_small_patch16_224  test 92.17        0.765    1.252            0.235      0.032
+
+== noise floor: classes changing by >= 5.0 pts between two scratch seeds
+  resnet50                 17.5 classes per direction (avg over 1 seed pairs)
+  resnet18                 13.8 classes per direction (avg over 3 seed pairs)
+  deit_tiny_patch16_224    13.0 classes per direction (avg over 3 seed pairs)
+
+== per-class transfer vs mean of scratch seeds (classes with change >= 5.0 pts)
+              student                      teacher method seed  mean_gain  n_gain  n_loss  worst_class_gain  best_class_gain  noise_floor  rho_gain_vs_teacher_class_acc
+deit_tiny_patch16_224                    resnet101     kd    0       5.27      54       3            -11.00            15.00        13.00                           0.10
+deit_tiny_patch16_224                    resnet101    ofa    0       6.25      65       3             -7.00            15.67        13.00                           0.15
+deit_tiny_patch16_224 swin_tiny_patch4_window7_224     kd    0       3.25      36       1             -6.33            16.33        13.00                          -0.03
+deit_tiny_patch16_224 swin_tiny_patch4_window7_224    ofa    0       4.26      40       0             -4.67            14.33        13.00                          -0.19
+deit_tiny_patch16_224        vit_small_patch16_224     kd    0       3.22      29       1             -6.00            11.33        13.00                          -0.13
+deit_tiny_patch16_224        vit_small_patch16_224    ofa    0       3.37      34       1             -8.33            14.00        13.00                          -0.10
+             resnet18                    resnet101     kd    0       4.39      40       2             -8.33            18.33        13.83                          -0.17
+             resnet18                    resnet101    ofa    0       4.35      36       0             -4.67            17.67        13.83                          -0.10
+             resnet18 swin_tiny_patch4_window7_224     kd    0       2.65      27       3             -5.67            13.00        13.83                          -0.38
+             resnet18 swin_tiny_patch4_window7_224    ofa    0       3.28      36       0             -4.67            15.67        13.83                          -0.29
+             resnet18        vit_small_patch16_224     kd    0       1.98      18       1             -5.33            11.00        13.83                          -0.26
+             resnet18        vit_small_patch16_224    ofa    0       3.03      33       2             -5.67            15.00        13.83                          -0.36
+             resnet50                    resnet101     kd    0       4.22      42       2             -6.50            17.50        17.50                           0.00
+             resnet50                    resnet101    ofa    0       5.18      54       2            -11.00            21.50        17.50                           0.10
+             resnet50 swin_tiny_patch4_window7_224     kd    0       3.82      38       1             -8.00            16.50        17.50                          -0.16
+             resnet50 swin_tiny_patch4_window7_224    ofa    0       4.08      39       1             -5.50            13.50        17.50                          -0.16
+             resnet50        vit_small_patch16_224     kd    0       2.31      23       3             -7.50            16.50        17.50                          -0.15
+             resnet50        vit_small_patch16_224    ofa    0       2.86      29       3             -6.00            13.00        17.50                          -0.05

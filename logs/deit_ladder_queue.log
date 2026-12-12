@@ -1,0 +1,21 @@
+11-17 02:18:53 10 ablation jobs pending
+11-17 02:18:53 GPU0 start deit_tiny_patch16_224__resnet101-e50__ofa__s0 (9 left)
+11-17 02:18:53 GPU1 start deit_tiny_patch16_224__resnet101-e100__ofa__s0 (8 left)
+11-17 02:18:53 GPU2 start deit_tiny_patch16_224__resnet101-e200__ofa__s0 (7 left)
+11-17 02:18:53 GPU3 start deit_tiny_patch16_224__vits-ours-e300-ep10__ofa__s0 (6 left)
+11-17 02:19:23 GPU0 start deit_tiny_patch16_224__vits-ours-e300-ep30__ofa__s0 (5 left)
+11-17 02:19:23 GPU1 start deit_tiny_patch16_224__vits-ours-e300-ep100__ofa__s0 (4 left)
+11-17 04:16:16 GPU3 start deit_tiny_patch16_224__vits-ours-e300-ep299__ofa__s0 (3 left)
+11-17 04:16:16 GPU3 finished deit_tiny_patch16_224__vits-ours-e300-ep10__ofa__s0
+11-17 04:50:23 GPU2 start deit_tiny_patch16_224__vits-ours-e30__ofa__s0 (2 left)
+11-17 04:50:23 GPU2 finished deit_tiny_patch16_224__resnet101-e200__ofa__s0
+11-17 05:10:58 GPU1 start deit_tiny_patch16_224__vits-ours-e60__ofa__s0 (1 left)
+11-17 05:10:58 GPU1 finished deit_tiny_patch16_224__vits-ours-e300-ep100__ofa__s0
+11-17 05:11:58 GPU0 finished deit_tiny_patch16_224__vits-ours-e300-ep30__ofa__s0
+11-17 05:26:00 GPU0 start deit_tiny_patch16_224__vits-ours-e100__ofa__s0 (0 left)
+11-17 05:26:00 GPU0 finished deit_tiny_patch16_224__resnet101-e50__ofa__s0
+11-17 05:38:33 GPU1 finished deit_tiny_patch16_224__resnet101-e100__ofa__s0
+11-17 06:14:10 GPU3 finished deit_tiny_patch16_224__vits-ours-e300-ep299__ofa__s0
+11-17 06:47:46 GPU2 finished deit_tiny_patch16_224__vits-ours-e30__ofa__s0
+11-17 06:57:17 GPU1 finished deit_tiny_patch16_224__vits-ours-e60__ofa__s0
+11-17 06:59:18 all ablation jobs finished

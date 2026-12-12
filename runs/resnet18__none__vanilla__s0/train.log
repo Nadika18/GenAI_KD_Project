@@ -1,0 +1,17 @@
+2026-11-03 01:54:45,581 -                train: [    INFO] - Training with a single process on 1 GPUs.
+2026-11-03 01:54:46,036 -  timm.models.helpers: [    INFO] - Loaded state_dict from checkpoint '../ckpt/teachers/vit_small_patch16_224_cifar100.pth'
+2026-11-03 01:54:46,063 -                train: [    INFO] - Model deit_tiny_patch16_224 created, param count:5543716
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - Data processing configuration for current model + dataset:
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - 	input_size: (3, 224, 224)
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - 	interpolation: bicubic
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - 	mean: (0.485, 0.456, 0.406)
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - 	std: (0.229, 0.224, 0.225)
+2026-11-03 01:54:46,063 -     timm.data.config: [    INFO] - 	crop_pct: 0.9
+2026-11-03 01:54:46,979 -                train: [    INFO] - 
+-------------------------------
+Learnable parameters
+Student: 5.54M
+Extra: 0.00M
+-------------------------------
+2026-11-03 01:54:48,403 -                train: [    INFO] - Using native Torch AMP. Training in mixed precision.
+2026-11-03 01:54:48,403 -                train: [    INFO] - Scheduled epochs: 300

@@ -1,0 +1,13 @@
+{
+  "top1": 92.29999780654907,
+  "mean_p_true": 0.7960782647132874,
+  "mean_entropy": 1.0474179983139038,
+  "dark_knowledge_mass": 0.1465643048286438,
+  "ece": 0.0886123150694274,
+  "per_class_min": 68.99999976158142,
+  "per_class_max": 100.0,
+  "ema": false,
+  "norm": "imagenet",
+  "model": "vit_small_patch16_224",
+  "ckpt": "ckpt/teachers/vit_small_patch16_224_cifar100.pth"
+}

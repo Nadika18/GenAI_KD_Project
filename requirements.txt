@@ -1,0 +1,11 @@
+# Python 3.12. Install torch/torchvision from the PyTorch index first, e.g.
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1
+torchvision==0.20.1
+timm==0.6.5
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2
+pyyaml

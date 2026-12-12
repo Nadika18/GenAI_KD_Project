@@ -1,0 +1,729 @@
+Training with a single process on 1 GPUs.
+Loading pretrained weights from url (https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet101_a1h-36d3f2aa.pth)
+Model resnet101 created, param count:42705060
+Data processing configuration for current model + dataset:
+	input_size: (3, 224, 224)
+	interpolation: bicubic
+	mean: (0.485, 0.456, 0.406)
+	std: (0.229, 0.224, 0.225)
+	crop_pct: 0.95
+
+-------------------------------
+Learnable parameters
+Student: 42.71M
+Extra: 0.00M
+-------------------------------
+/home/nadika/Nadika/genai_project/.venv/lib/python3.12/site-packages/timm/utils/cuda.py:40: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self._scaler = torch.cuda.amp.GradScaler()
+Using native Torch AMP. Training in mixed precision.
+Scheduled epochs: 30
+/home/nadika/Nadika/genai_project/OFAKD/train.py:795: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp_autocast():
+Train: 0 [   0/195 (  0%)]  Loss: 4.606 (4.61)  Loss_gt: 4.606 (4.61) LR: 1.000e-04
+Train: 0 [ 194/195 (100%)]  Loss: 4.606 (4.61)  Loss_gt: 4.606 (4.61) LR: 1.000e-04
+/home/nadika/Nadika/genai_project/OFAKD/train.py:905: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp_autocast():
+Test: [   0/39]  Time: 1.059 (1.059)  Loss:  4.6094 (4.6094)  Acc@1:  0.7812 ( 0.7812)  Acc@5:  4.2969 ( 4.2969)
+Test: [  39/39]  Time: 1.248 (0.151)  Loss:  4.5938 (4.6051)  Acc@1:  0.0000 ( 1.2000)  Acc@5:  6.2500 ( 5.3400)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 1 [   0/195 (  0%)]  Loss: 4.603 (4.60)  Loss_gt: 4.603 (4.60) LR: 9.973e-03
+Train: 1 [ 194/195 (100%)]  Loss: 4.575 (4.59)  Loss_gt: 4.575 (4.59) LR: 9.973e-03
+Test: [   0/39]  Time: 0.500 (0.500)  Loss:  4.5664 (4.5664)  Acc@1: 11.7188 (11.7188)  Acc@5: 28.5156 (28.5156)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  4.5508 (4.5654)  Acc@1: 18.7500 ( 8.3800)  Acc@5: 31.2500 (25.0900)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 2 [   0/195 (  0%)]  Loss: 4.579 (4.58)  Loss_gt: 4.579 (4.58) LR: 9.891e-03
+Train: 2 [ 194/195 (100%)]  Loss: 4.463 (4.54)  Loss_gt: 4.463 (4.54) LR: 9.891e-03
+Test: [   0/39]  Time: 0.566 (0.566)  Loss:  4.4102 (4.4102)  Acc@1: 22.2656 (22.2656)  Acc@5: 48.4375 (48.4375)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  4.3750 (4.4090)  Acc@1:  6.2500 (21.0300)  Acc@5: 37.5000 (48.2400)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 3 [   0/195 (  0%)]  Loss: 4.455 (4.46)  Loss_gt: 4.455 (4.46) LR: 9.756e-03
+Train: 3 [ 194/195 (100%)]  Loss: 3.909 (4.25)  Loss_gt: 3.909 (4.25) LR: 9.756e-03
+Test: [   0/39]  Time: 0.540 (0.540)  Loss:  3.7480 (3.7480)  Acc@1: 30.8594 (30.8594)  Acc@5: 61.3281 (61.3281)
+Test: [  39/39]  Time: 0.012 (0.107)  Loss:  3.5938 (3.7818)  Acc@1: 50.0000 (28.2400)  Acc@5: 68.7500 (57.7600)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 4 [   0/195 (  0%)]  Loss: 3.944 (3.94)  Loss_gt: 3.944 (3.94) LR: 9.568e-03
+Train: 4 [ 194/195 (100%)]  Loss: 3.381 (3.68)  Loss_gt: 3.381 (3.68) LR: 9.568e-03
+Test: [   0/39]  Time: 0.569 (0.569)  Loss:  2.7441 (2.7441)  Acc@1: 45.3125 (45.3125)  Acc@5: 74.6094 (74.6094)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  3.0195 (2.8009)  Acc@1: 50.0000 (43.5500)  Acc@5: 62.5000 (74.7400)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 5 [   0/195 (  0%)]  Loss: 3.238 (3.24)  Loss_gt: 3.238 (3.24) LR: 9.331e-03
+Train: 5 [ 194/195 (100%)]  Loss: 2.964 (3.05)  Loss_gt: 2.964 (3.05) LR: 9.331e-03
+Test: [   0/39]  Time: 0.509 (0.509)  Loss:  1.7500 (1.7500)  Acc@1: 62.5000 (62.5000)  Acc@5: 85.5469 (85.5469)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  1.6348 (1.8737)  Acc@1: 56.2500 (56.0600)  Acc@5: 87.5000 (85.0200)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 6 [   0/195 (  0%)]  Loss: 2.868 (2.87)  Loss_gt: 2.868 (2.87) LR: 9.046e-03
+Train: 6 [ 194/195 (100%)]  Loss: 2.461 (2.63)  Loss_gt: 2.461 (2.63) LR: 9.046e-03
+Test: [   0/39]  Time: 0.612 (0.612)  Loss:  1.2891 (1.2891)  Acc@1: 70.3125 (70.3125)  Acc@5: 92.1875 (92.1875)
+Test: [  39/39]  Time: 0.012 (0.109)  Loss:  1.1865 (1.4052)  Acc@1: 68.7500 (64.9900)  Acc@5: 93.7500 (90.4600)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 7 [   0/195 (  0%)]  Loss: 2.458 (2.46)  Loss_gt: 2.458 (2.46) LR: 8.717e-03
+Train: 7 [ 194/195 (100%)]  Loss: 2.359 (2.40)  Loss_gt: 2.359 (2.40) LR: 8.717e-03
+Test: [   0/39]  Time: 0.576 (0.576)  Loss:  1.1504 (1.1504)  Acc@1: 73.4375 (73.4375)  Acc@5: 91.0156 (91.0156)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.8618 (1.1956)  Acc@1: 75.0000 (69.1700)  Acc@5: 93.7500 (92.7700)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 8 [   0/195 (  0%)]  Loss: 2.268 (2.27)  Loss_gt: 2.268 (2.27) LR: 8.347e-03
+Train: 8 [ 194/195 (100%)]  Loss: 2.168 (2.25)  Loss_gt: 2.168 (2.25) LR: 8.347e-03
+Test: [   0/39]  Time: 0.572 (0.572)  Loss:  1.0244 (1.0244)  Acc@1: 74.6094 (74.6094)  Acc@5: 93.3594 (93.3594)
+Test: [  39/39]  Time: 0.011 (0.108)  Loss:  0.8574 (1.0621)  Acc@1: 68.7500 (72.1600)  Acc@5: 87.5000 (94.2200)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 9 [   0/195 (  0%)]  Loss: 2.127 (2.13)  Loss_gt: 2.127 (2.13) LR: 7.941e-03
+Train: 9 [ 194/195 (100%)]  Loss: 2.119 (2.21)  Loss_gt: 2.119 (2.21) LR: 7.941e-03
+Test: [   0/39]  Time: 0.572 (0.572)  Loss:  1.0088 (1.0088)  Acc@1: 75.0000 (75.0000)  Acc@5: 92.5781 (92.5781)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7812 (1.0498)  Acc@1: 75.0000 (72.2900)  Acc@5: 93.7500 (94.0100)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 10 [   0/195 (  0%)]  Loss: 2.184 (2.18)  Loss_gt: 2.184 (2.18) LR: 7.503e-03
+Train: 10 [ 194/195 (100%)]  Loss: 1.987 (2.12)  Loss_gt: 1.987 (2.12) LR: 7.503e-03
+Test: [   0/39]  Time: 0.556 (0.556)  Loss:  0.8994 (0.8994)  Acc@1: 78.5156 (78.5156)  Acc@5: 93.7500 (93.7500)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.8042 (0.9445)  Acc@1: 81.2500 (75.0000)  Acc@5: 93.7500 (95.1700)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 11 [   0/195 (  0%)]  Loss: 1.970 (1.97)  Loss_gt: 1.970 (1.97) LR: 7.037e-03
+Train: 11 [ 194/195 (100%)]  Loss: 2.075 (2.05)  Loss_gt: 2.075 (2.05) LR: 7.037e-03
+Test: [   0/39]  Time: 0.609 (0.609)  Loss:  0.8657 (0.8657)  Acc@1: 78.9062 (78.9062)  Acc@5: 94.9219 (94.9219)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7280 (0.9120)  Acc@1: 75.0000 (75.7200)  Acc@5: 93.7500 (95.7000)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 12 [   0/195 (  0%)]  Loss: 1.912 (1.91)  Loss_gt: 1.912 (1.91) LR: 6.549e-03
+Train: 12 [ 194/195 (100%)]  Loss: 1.857 (2.01)  Loss_gt: 1.857 (2.01) LR: 6.549e-03
+Test: [   0/39]  Time: 0.485 (0.485)  Loss:  0.8389 (0.8389)  Acc@1: 80.4688 (80.4688)  Acc@5: 94.9219 (94.9219)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  0.7378 (0.8740)  Acc@1: 75.0000 (76.4400)  Acc@5: 93.7500 (95.9300)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 13 [   0/195 (  0%)]  Loss: 1.741 (1.74)  Loss_gt: 1.741 (1.74) LR: 6.044e-03
+Train: 13 [ 194/195 (100%)]  Loss: 2.105 (1.98)  Loss_gt: 2.105 (1.98) LR: 6.044e-03
+Test: [   0/39]  Time: 0.595 (0.595)  Loss:  0.8301 (0.8301)  Acc@1: 80.8594 (80.8594)  Acc@5: 94.9219 (94.9219)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.8691 (0.8401)  Acc@1: 75.0000 (77.6800)  Acc@5: 81.2500 (96.3800)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 14 [   0/195 (  0%)]  Loss: 1.873 (1.87)  Loss_gt: 1.873 (1.87) LR: 5.527e-03
+Train: 14 [ 194/195 (100%)]  Loss: 2.044 (1.96)  Loss_gt: 2.044 (1.96) LR: 5.527e-03
+Test: [   0/39]  Time: 0.529 (0.529)  Loss:  0.8242 (0.8242)  Acc@1: 81.6406 (81.6406)  Acc@5: 94.9219 (94.9219)
+Test: [  39/39]  Time: 0.012 (0.107)  Loss:  0.6597 (0.8405)  Acc@1: 81.2500 (77.8800)  Acc@5: 93.7500 (96.1700)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 15 [   0/195 (  0%)]  Loss: 2.037 (2.04)  Loss_gt: 2.037 (2.04) LR: 5.005e-03
+Train: 15 [ 194/195 (100%)]  Loss: 1.885 (1.93)  Loss_gt: 1.885 (1.93) LR: 5.005e-03
+Test: [   0/39]  Time: 0.562 (0.562)  Loss:  0.7915 (0.7915)  Acc@1: 82.4219 (82.4219)  Acc@5: 96.0938 (96.0938)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7173 (0.8155)  Acc@1: 81.2500 (78.6600)  Acc@5: 93.7500 (96.4200)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 16 [   0/195 (  0%)]  Loss: 1.886 (1.89)  Loss_gt: 1.886 (1.89) LR: 4.483e-03
+Train: 16 [ 194/195 (100%)]  Loss: 1.909 (1.91)  Loss_gt: 1.909 (1.91) LR: 4.483e-03
+Test: [   0/39]  Time: 0.477 (0.477)  Loss:  0.7871 (0.7871)  Acc@1: 82.0312 (82.0312)  Acc@5: 95.3125 (95.3125)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  0.6616 (0.8005)  Acc@1: 81.2500 (79.0100)  Acc@5: 87.5000 (96.6500)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 17 [   0/195 (  0%)]  Loss: 1.965 (1.97)  Loss_gt: 1.965 (1.97) LR: 3.966e-03
+Train: 17 [ 194/195 (100%)]  Loss: 1.960 (1.89)  Loss_gt: 1.960 (1.89) LR: 3.966e-03
+Test: [   0/39]  Time: 0.495 (0.495)  Loss:  0.7876 (0.7876)  Acc@1: 80.4688 (80.4688)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  0.7490 (0.7804)  Acc@1: 75.0000 (79.1400)  Acc@5: 87.5000 (96.9400)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 18 [   0/195 (  0%)]  Loss: 1.847 (1.85)  Loss_gt: 1.847 (1.85) LR: 3.461e-03
+Train: 18 [ 194/195 (100%)]  Loss: 1.861 (1.87)  Loss_gt: 1.861 (1.87) LR: 3.461e-03
+Test: [   0/39]  Time: 0.539 (0.539)  Loss:  0.7622 (0.7622)  Acc@1: 82.8125 (82.8125)  Acc@5: 95.7031 (95.7031)
+Test: [  39/39]  Time: 0.012 (0.107)  Loss:  0.7261 (0.7707)  Acc@1: 81.2500 (79.7100)  Acc@5: 87.5000 (96.8300)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 19 [   0/195 (  0%)]  Loss: 2.027 (2.03)  Loss_gt: 2.027 (2.03) LR: 2.973e-03
+Train: 19 [ 194/195 (100%)]  Loss: 1.880 (1.87)  Loss_gt: 1.880 (1.87) LR: 2.973e-03
+Test: [   0/39]  Time: 0.600 (0.600)  Loss:  0.7417 (0.7417)  Acc@1: 82.8125 (82.8125)  Acc@5: 96.0938 (96.0938)
+Test: [  39/39]  Time: 0.011 (0.109)  Loss:  0.7139 (0.7593)  Acc@1: 81.2500 (80.2100)  Acc@5: 93.7500 (97.0000)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 20 [   0/195 (  0%)]  Loss: 1.974 (1.97)  Loss_gt: 1.974 (1.97) LR: 2.508e-03
+Train: 20 [ 194/195 (100%)]  Loss: 1.887 (1.85)  Loss_gt: 1.887 (1.85) LR: 2.508e-03
+Test: [   0/39]  Time: 0.565 (0.565)  Loss:  0.7085 (0.7085)  Acc@1: 83.9844 (83.9844)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7866 (0.7477)  Acc@1: 81.2500 (80.2900)  Acc@5: 93.7500 (97.0000)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 21 [   0/195 (  0%)]  Loss: 1.841 (1.84)  Loss_gt: 1.841 (1.84) LR: 2.069e-03
+Train: 21 [ 194/195 (100%)]  Loss: 1.756 (1.84)  Loss_gt: 1.756 (1.84) LR: 2.069e-03
+Test: [   0/39]  Time: 0.590 (0.590)  Loss:  0.7271 (0.7271)  Acc@1: 84.3750 (84.3750)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7168 (0.7460)  Acc@1: 87.5000 (80.0100)  Acc@5: 87.5000 (96.9900)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 22 [   0/195 (  0%)]  Loss: 1.902 (1.90)  Loss_gt: 1.902 (1.90) LR: 1.663e-03
+Train: 22 [ 194/195 (100%)]  Loss: 1.903 (1.84)  Loss_gt: 1.903 (1.84) LR: 1.663e-03
+Test: [   0/39]  Time: 0.492 (0.492)  Loss:  0.7324 (0.7324)  Acc@1: 83.9844 (83.9844)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  0.7236 (0.7451)  Acc@1: 87.5000 (80.2600)  Acc@5: 87.5000 (97.1700)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 23 [   0/195 (  0%)]  Loss: 1.778 (1.78)  Loss_gt: 1.778 (1.78) LR: 1.293e-03
+Train: 23 [ 194/195 (100%)]  Loss: 1.836 (1.84)  Loss_gt: 1.836 (1.84) LR: 1.293e-03
+Test: [   0/39]  Time: 0.456 (0.456)  Loss:  0.7246 (0.7246)  Acc@1: 85.5469 (85.5469)  Acc@5: 96.8750 (96.8750)
+Test: [  39/39]  Time: 0.012 (0.105)  Loss:  0.7349 (0.7441)  Acc@1: 81.2500 (80.4800)  Acc@5: 87.5000 (97.2300)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 24 [   0/195 (  0%)]  Loss: 1.728 (1.73)  Loss_gt: 1.728 (1.73) LR: 9.640e-04
+Train: 24 [ 194/195 (100%)]  Loss: 1.891 (1.83)  Loss_gt: 1.891 (1.83) LR: 9.640e-04
+Test: [   0/39]  Time: 0.578 (0.578)  Loss:  0.7256 (0.7256)  Acc@1: 83.9844 (83.9844)  Acc@5: 96.8750 (96.8750)
+Test: [  39/39]  Time: 0.012 (0.108)  Loss:  0.7104 (0.7394)  Acc@1: 87.5000 (80.4500)  Acc@5: 87.5000 (97.2000)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 25 [   0/195 (  0%)]  Loss: 1.719 (1.72)  Loss_gt: 1.719 (1.72) LR: 6.792e-04
+Train: 25 [ 194/195 (100%)]  Loss: 1.852 (1.82)  Loss_gt: 1.852 (1.82) LR: 6.792e-04
+Test: [   0/39]  Time: 0.486 (0.486)  Loss:  0.7163 (0.7163)  Acc@1: 84.7656 (84.7656)  Acc@5: 96.8750 (96.8750)
+Test: [  39/39]  Time: 0.012 (0.106)  Loss:  0.7021 (0.7388)  Acc@1: 81.2500 (80.4100)  Acc@5: 87.5000 (97.1300)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-25.pth.tar', 80.41)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 26 [   0/195 (  0%)]  Loss: 1.933 (1.93)  Loss_gt: 1.933 (1.93) LR: 4.418e-04
+Train: 26 [ 194/195 (100%)]  Loss: 1.952 (1.82)  Loss_gt: 1.952 (1.82) LR: 4.418e-04
+Test: [   0/39]  Time: 0.543 (0.543)  Loss:  0.7241 (0.7241)  Acc@1: 83.9844 (83.9844)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.107)  Loss:  0.6909 (0.7368)  Acc@1: 87.5000 (80.5000)  Acc@5: 87.5000 (97.1600)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-26.pth.tar', 80.5)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-25.pth.tar', 80.41)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 27 [   0/195 (  0%)]  Loss: 1.796 (1.80)  Loss_gt: 1.796 (1.80) LR: 2.545e-04
+Train: 27 [ 194/195 (100%)]  Loss: 1.776 (1.82)  Loss_gt: 1.776 (1.82) LR: 2.545e-04
+Test: [   0/39]  Time: 0.404 (0.404)  Loss:  0.7227 (0.7227)  Acc@1: 85.1562 (85.1562)  Acc@5: 96.8750 (96.8750)
+Test: [  39/39]  Time: 0.012 (0.104)  Loss:  0.7129 (0.7375)  Acc@1: 81.2500 (80.6700)  Acc@5: 87.5000 (97.1400)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-27.pth.tar', 80.67)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-26.pth.tar', 80.5)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-25.pth.tar', 80.41)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 28 [   0/195 (  0%)]  Loss: 1.801 (1.80)  Loss_gt: 1.801 (1.80) LR: 1.192e-04
+Train: 28 [ 194/195 (100%)]  Loss: 1.849 (1.82)  Loss_gt: 1.849 (1.82) LR: 1.192e-04
+Test: [   0/39]  Time: 0.524 (0.524)  Loss:  0.7300 (0.7300)  Acc@1: 84.3750 (84.3750)  Acc@5: 96.4844 (96.4844)
+Test: [  39/39]  Time: 0.012 (0.107)  Loss:  0.7139 (0.7380)  Acc@1: 81.2500 (80.5300)  Acc@5: 87.5000 (97.2000)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-27.pth.tar', 80.67)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-28.pth.tar', 80.53)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-26.pth.tar', 80.5)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-25.pth.tar', 80.41)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+Train: 29 [   0/195 (  0%)]  Loss: 1.807 (1.81)  Loss_gt: 1.807 (1.81) LR: 3.736e-05
+Train: 29 [ 194/195 (100%)]  Loss: 1.871 (1.82)  Loss_gt: 1.871 (1.82) LR: 3.736e-05
+Test: [   0/39]  Time: 0.569 (0.569)  Loss:  0.7212 (0.7212)  Acc@1: 85.1562 (85.1562)  Acc@5: 96.8750 (96.8750)
+Test: [  39/39]  Time: 0.014 (0.108)  Loss:  0.7031 (0.7355)  Acc@1: 87.5000 (80.7100)  Acc@5: 87.5000 (97.2500)
+Current checkpoints:
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-29.pth.tar', 80.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-27.pth.tar', 80.67)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-28.pth.tar', 80.53)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-26.pth.tar', 80.5)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-23.pth.tar', 80.48)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-24.pth.tar', 80.45)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-25.pth.tar', 80.41)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-20.pth.tar', 80.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-22.pth.tar', 80.26)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-19.pth.tar', 80.21)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-21.pth.tar', 80.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-18.pth.tar', 79.71)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-17.pth.tar', 79.14)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-16.pth.tar', 79.01)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-15.pth.tar', 78.66)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-14.pth.tar', 77.88)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-13.pth.tar', 77.68)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-12.pth.tar', 76.44)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-11.pth.tar', 75.72)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-10.pth.tar', 75.0)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-9.pth.tar', 72.29)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-8.pth.tar', 72.16)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-7.pth.tar', 69.17)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-6.pth.tar', 64.99)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-5.pth.tar', 56.06)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-4.pth.tar', 43.55)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-3.pth.tar', 28.24)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-2.pth.tar', 21.03)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-1.pth.tar', 8.38)
+ ('../runs/teacher_resnet101_e30/checkpoint/checkpoint-0.pth.tar', 1.2)
+
+*** Best metric: 80.71 (epoch 29)
+Will finish at 2026-10-31 22:44:11
+Avg running time of latest 1 epochs: 72.37s/ep.
+Will finish at 2026-10-31 22:40:00
+Avg running time of latest 1 epochs: 64.01s/ep.
+Will finish at 2026-10-31 22:40:01
+Avg running time of latest 2 epochs: 64.03s/ep.
+Will finish at 2026-10-31 22:39:58
+Avg running time of latest 3 epochs: 63.95s/ep.
+Will finish at 2026-10-31 22:40:01
+Avg running time of latest 4 epochs: 64.04s/ep.
+Will finish at 2026-10-31 22:40:02
+Avg running time of latest 5 epochs: 64.07s/ep.
+Will finish at 2026-10-31 22:40:03
+Avg running time of latest 6 epochs: 64.09s/ep.
+Will finish at 2026-10-31 22:40:03
+Avg running time of latest 7 epochs: 64.11s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 8 epochs: 64.13s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 9 epochs: 64.13s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 10 epochs: 64.14s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 11 epochs: 64.16s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 12 epochs: 64.15s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 13 epochs: 64.15s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 14 epochs: 64.15s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 15 epochs: 64.15s/ep.
+Will finish at 2026-10-31 22:40:04
+Avg running time of latest 16 epochs: 64.16s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 17 epochs: 64.16s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 18 epochs: 64.16s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 19 epochs: 64.17s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 20 epochs: 64.17s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 21 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 22 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 23 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 24 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 25 epochs: 64.19s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 26 epochs: 64.19s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 27 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 28 epochs: 64.18s/ep.
+Will finish at 2026-10-31 22:40:05
+Avg running time of latest 29 epochs: 64.18s/ep.

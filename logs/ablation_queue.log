@@ -1,0 +1,15 @@
+11-15 03:59:31 7 ablation jobs pending
+11-15 03:59:31 GPU0 start resnet18__resnet101-e50__ofa__s0 (6 left)
+11-15 03:59:31 GPU1 start resnet18__resnet101-e100__ofa__s0 (5 left)
+11-15 03:59:31 GPU2 start resnet18__resnet101-e200__ofa__s0 (4 left)
+11-15 03:59:31 GPU3 start resnet18__vit_small_patch16_224__kd-T4__s0 (3 left)
+11-15 04:00:01 GPU0 start resnet18__vit_small_patch16_224__kd-T2__s0 (2 left)
+11-15 04:00:01 GPU1 start resnet18__vit_small_patch16_224__kd-T8__s0 (1 left)
+11-15 05:32:18 GPU3 start resnet18__resnet101__kd-T4__s0 (0 left)
+11-15 05:32:18 GPU3 finished resnet18__vit_small_patch16_224__kd-T4__s0
+11-15 06:16:57 GPU2 finished resnet18__resnet101-e200__ofa__s0
+11-15 06:22:58 GPU0 finished resnet18__vit_small_patch16_224__kd-T2__s0
+11-15 06:23:28 GPU1 finished resnet18__vit_small_patch16_224__kd-T8__s0
+11-15 06:48:32 GPU0 finished resnet18__resnet101-e50__ofa__s0
+11-15 06:49:02 GPU1 finished resnet18__resnet101-e100__ofa__s0
+11-15 07:39:11 all ablation jobs finished

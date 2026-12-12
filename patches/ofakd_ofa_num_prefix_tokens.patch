@@ -1,0 +1,13 @@
+diff --git a/distillers/ofa.py b/distillers/ofa.py
+index 1b4069f..0bf4442 100644
+--- a/distillers/ofa.py
++++ b/distillers/ofa.py
+@@ -65,7 +65,7 @@ class OFA(BaseDistiller):
+                 )
+             else:
+                 patch_num, embed_dim = size_s
+-                token_num = getattr(student, 'num_tokens', 0)  # cls tokens
++                token_num = getattr(student, 'num_tokens', getattr(student, 'num_prefix_tokens', 0))  # cls tokens
+ 
+                 final_patch_grid = 7  # finally there are 49 patches
+                 patch_grid = int(patch_num ** .5)

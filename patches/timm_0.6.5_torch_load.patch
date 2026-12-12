@@ -1,0 +1,4 @@
+--- timm/models/helpers.py (timm 0.6.5, original; two places: load_state_dict and resume_checkpoint)
++++ timm/models/helpers.py (patched; only needed with torch >= 2.6)
+-        checkpoint = torch.load(checkpoint_path, map_location='cpu')
++        checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)  # patched for torch>=2.6

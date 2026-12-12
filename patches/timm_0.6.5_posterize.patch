@@ -1,0 +1,7 @@
+--- timm/data/auto_augment.py (timm 0.6.5, original)
++++ timm/data/auto_augment.py (patched)
+@@ def posterize(img, bits_to_keep, **__):
+     if bits_to_keep >= 8:
+         return img
+-    return ImageOps.posterize(img, bits_to_keep)
++    return ImageOps.posterize(img, max(int(bits_to_keep), 1))  # patched: Pillow>=10 rejects 0 bits

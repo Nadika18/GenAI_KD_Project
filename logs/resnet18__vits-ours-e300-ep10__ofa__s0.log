@@ -1,0 +1,2025 @@
+Training with a single process on 1 GPUs.
+/home/nadika/genai_project/.venv/lib/python3.12/site-packages/timm/models/helpers.py:47: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_path, map_location='cpu')
+Loaded state_dict from checkpoint '/home/nadika/genai_project/runs/teacher_vit_small_e300/checkpoint/checkpoint-10.pth.tar'
+Model resnet18 created, param count:11227812
+Data processing configuration for current model + dataset:
+	input_size: (3, 224, 224)
+	interpolation: bilinear
+	mean: (0.485, 0.456, 0.406)
+	std: (0.229, 0.224, 0.225)
+	crop_pct: 0.875
+
+-------------------------------
+Learnable parameters
+Student: 11.23M
+Extra: 1.19M
+-------------------------------
+/home/nadika/genai_project/.venv/lib/python3.12/site-packages/timm/utils/cuda.py:40: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self._scaler = torch.cuda.amp.GradScaler()
+Using native Torch AMP. Training in mixed precision.
+Scheduled epochs: 300
+/home/nadika/genai_project/OFAKD/train.py:795: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp_autocast():
+Train: 0 [   0/48 (  0%)]  Loss: 11.16 (11.2)  Loss_gt: 4.652 (4.65)  Loss_kd: 4.650 (4.65)  Loss_ofa: 1.854 (1.85) LR: 1.000e-04
+Train: 0 [  47/48 (100%)]  Loss: 11.09 (11.1)  Loss_gt: 4.621 (4.63)  Loss_kd: 4.617 (4.63)  Loss_ofa: 1.851 (1.85) LR: 1.000e-04
+/home/nadika/genai_project/OFAKD/train.py:905: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp_autocast():
+Test: [   0/9]  Time: 2.387 (2.387)  Loss:  4.6094 (4.6094)  Acc@1:  1.0742 ( 1.0742)  Acc@5:  6.1523 ( 6.1523)
+Test: [   9/9]  Time: 0.537 (0.322)  Loss:  4.6211 (4.6143)  Acc@1:  1.5306 ( 1.4100)  Acc@5:  4.8469 ( 6.1900)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-0.pth.tar', 1.409999998855591)
+
+Train: 1 [   0/48 (  0%)]  Loss: 11.09 (11.1)  Loss_gt: 4.623 (4.62)  Loss_kd: 4.620 (4.62)  Loss_ofa: 1.851 (1.85) LR: 3.340e-02
+Train: 1 [  47/48 (100%)]  Loss: 10.06 (10.3)  Loss_gt: 4.106 (4.25)  Loss_kd: 4.177 (4.29)  Loss_ofa: 1.782 (1.81) LR: 3.340e-02
+Test: [   0/9]  Time: 1.044 (1.044)  Loss:  3.9551 (3.9551)  Acc@1: 10.2539 (10.2539)  Acc@5: 31.2500 (31.2500)
+Test: [   9/9]  Time: 0.057 (0.175)  Loss:  3.9570 (3.9786)  Acc@1: 11.0969 (10.4700)  Acc@5: 32.2704 (30.7000)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-1.pth.tar', 10.469999949645995)
+
+Train: 2 [   0/48 (  0%)]  Loss: 9.976 (9.98)  Loss_gt: 4.061 (4.06)  Loss_kd: 4.134 (4.13)  Loss_ofa: 1.781 (1.78) LR: 6.670e-02
+Train: 2 [  47/48 (100%)]  Loss: 9.727 (9.92)  Loss_gt: 3.972 (4.05)  Loss_kd: 4.042 (4.12)  Loss_ofa: 1.714 (1.75) LR: 6.670e-02
+Test: [   0/9]  Time: 1.057 (1.057)  Loss:  3.8828 (3.8828)  Acc@1: 11.8164 (11.8164)  Acc@5: 33.4961 (33.4961)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  3.8926 (3.9128)  Acc@1: 12.1173 (11.1400)  Acc@5: 32.0153 (32.0700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-2.pth.tar', 11.13999998626709)
+
+Train: 3 [   0/48 (  0%)]  Loss: 9.752 (9.75)  Loss_gt: 3.969 (3.97)  Loss_kd: 4.058 (4.06)  Loss_ofa: 1.725 (1.73) LR: 9.998e-02
+Train: 3 [  47/48 (100%)]  Loss: 9.675 (9.76)  Loss_gt: 3.949 (3.98)  Loss_kd: 4.033 (4.07)  Loss_ofa: 1.693 (1.71) LR: 9.998e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  3.8145 (3.8145)  Acc@1: 13.1836 (13.1836)  Acc@5: 37.0117 (37.0117)
+Test: [   9/9]  Time: 0.063 (0.179)  Loss:  3.8184 (3.8398)  Acc@1: 12.5000 (12.3900)  Acc@5: 34.4388 (34.5200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-3.pth.tar', 12.39)
+
+Train: 4 [   0/48 (  0%)]  Loss: 9.692 (9.69)  Loss_gt: 3.967 (3.97)  Loss_kd: 4.038 (4.04)  Loss_ofa: 1.687 (1.69) LR: 9.996e-02
+Train: 4 [  47/48 (100%)]  Loss: 9.429 (9.62)  Loss_gt: 3.827 (3.92)  Loss_kd: 3.941 (4.02)  Loss_ofa: 1.660 (1.68) LR: 9.996e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  3.7168 (3.7168)  Acc@1: 14.6484 (14.6484)  Acc@5: 37.9883 (37.9883)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  3.7246 (3.7418)  Acc@1: 15.6888 (13.7700)  Acc@5: 37.2449 (36.2300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-4.pth.tar', 13.769999964904786)
+
+Train: 5 [   0/48 (  0%)]  Loss: 9.509 (9.51)  Loss_gt: 3.853 (3.85)  Loss_kd: 3.986 (3.99)  Loss_ofa: 1.671 (1.67) LR: 9.993e-02
+Train: 5 [  47/48 (100%)]  Loss: 9.380 (9.47)  Loss_gt: 3.809 (3.85)  Loss_kd: 3.918 (3.96)  Loss_ofa: 1.653 (1.66) LR: 9.993e-02
+Test: [   0/9]  Time: 1.101 (1.101)  Loss:  3.6172 (3.6172)  Acc@1: 15.0391 (15.0391)  Acc@5: 38.7695 (38.7695)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  3.5645 (3.6107)  Acc@1: 16.9643 (14.7000)  Acc@5: 39.7959 (39.5300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-5.pth.tar', 14.699999935913086)
+
+Train: 6 [   0/48 (  0%)]  Loss: 9.286 (9.29)  Loss_gt: 3.757 (3.76)  Loss_kd: 3.884 (3.88)  Loss_ofa: 1.645 (1.65) LR: 9.990e-02
+Train: 6 [  47/48 (100%)]  Loss: 9.059 (9.28)  Loss_gt: 3.658 (3.76)  Loss_kd: 3.781 (3.88)  Loss_ofa: 1.619 (1.64) LR: 9.990e-02
+Test: [   0/9]  Time: 1.133 (1.133)  Loss:  3.4434 (3.4434)  Acc@1: 21.0938 (21.0938)  Acc@5: 43.2617 (43.2617)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  3.4512 (3.4492)  Acc@1: 16.5816 (18.4300)  Acc@5: 45.0255 (44.5900)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-6.pth.tar', 18.429999996948244)
+
+Train: 7 [   0/48 (  0%)]  Loss: 9.050 (9.05)  Loss_gt: 3.652 (3.65)  Loss_kd: 3.778 (3.78)  Loss_ofa: 1.621 (1.62) LR: 9.987e-02
+Train: 7 [  47/48 (100%)]  Loss: 8.888 (9.09)  Loss_gt: 3.571 (3.67)  Loss_kd: 3.711 (3.80)  Loss_ofa: 1.607 (1.62) LR: 9.987e-02
+Test: [   0/9]  Time: 1.083 (1.083)  Loss:  3.3125 (3.3125)  Acc@1: 19.9219 (19.9219)  Acc@5: 49.6094 (49.6094)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  3.2852 (3.3416)  Acc@1: 20.0255 (19.4000)  Acc@5: 48.8520 (47.9300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-7.pth.tar', 19.399999896240235)
+
+Train: 8 [   0/48 (  0%)]  Loss: 8.840 (8.84)  Loss_gt: 3.546 (3.55)  Loss_kd: 3.690 (3.69)  Loss_ofa: 1.604 (1.60) LR: 9.983e-02
+Train: 8 [  47/48 (100%)]  Loss: 8.665 (8.88)  Loss_gt: 3.460 (3.56)  Loss_kd: 3.615 (3.71)  Loss_ofa: 1.590 (1.61) LR: 9.983e-02
+Test: [   0/9]  Time: 0.950 (0.950)  Loss:  3.4199 (3.4199)  Acc@1: 19.3359 (19.3359)  Acc@5: 44.5312 (44.5312)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  3.3867 (3.4487)  Acc@1: 19.5153 (18.7000)  Acc@5: 45.4082 (44.2600)
+Train: 9 [   0/48 (  0%)]  Loss: 8.828 (8.83)  Loss_gt: 3.530 (3.53)  Loss_kd: 3.701 (3.70)  Loss_ofa: 1.597 (1.60) LR: 9.978e-02
+Train: 9 [  47/48 (100%)]  Loss: 8.493 (8.62)  Loss_gt: 3.380 (3.44)  Loss_kd: 3.538 (3.60)  Loss_ofa: 1.575 (1.59) LR: 9.978e-02
+Test: [   0/9]  Time: 1.029 (1.029)  Loss:  3.1035 (3.1035)  Acc@1: 25.9766 (25.9766)  Acc@5: 53.3203 (53.3203)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  3.1074 (3.1090)  Acc@1: 24.7449 (24.6600)  Acc@5: 53.9541 (54.6400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-9.pth.tar', 24.659999990844728)
+
+Train: 10 [   0/48 (  0%)]  Loss: 8.547 (8.55)  Loss_gt: 3.407 (3.41)  Loss_kd: 3.561 (3.56)  Loss_ofa: 1.579 (1.58) LR: 9.973e-02
+Train: 10 [  47/48 (100%)]  Loss: 8.433 (8.38)  Loss_gt: 3.334 (3.32)  Loss_kd: 3.530 (3.49)  Loss_ofa: 1.569 (1.56) LR: 9.973e-02
+Test: [   0/9]  Time: 1.068 (1.068)  Loss:  3.0977 (3.0977)  Acc@1: 23.2422 (23.2422)  Acc@5: 54.1992 (54.1992)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  3.1211 (3.0939)  Acc@1: 23.7245 (24.7400)  Acc@5: 53.6990 (55.1300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-10.pth.tar', 24.739999954223634)
+
+Train: 11 [   0/48 (  0%)]  Loss: 8.056 (8.06)  Loss_gt: 3.181 (3.18)  Loss_kd: 3.344 (3.34)  Loss_ofa: 1.530 (1.53) LR: 9.967e-02
+Train: 11 [  47/48 (100%)]  Loss: 7.941 (8.13)  Loss_gt: 3.110 (3.20)  Loss_kd: 3.311 (3.39)  Loss_ofa: 1.521 (1.54) LR: 9.967e-02
+Test: [   0/9]  Time: 1.019 (1.019)  Loss:  2.7988 (2.7988)  Acc@1: 30.7617 (30.7617)  Acc@5: 61.2305 (61.2305)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  2.7812 (2.8098)  Acc@1: 30.6122 (30.0100)  Acc@5: 61.9898 (61.7200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-11.pth.tar', 30.00999990234375)
+
+Train: 12 [   0/48 (  0%)]  Loss: 8.028 (8.03)  Loss_gt: 3.152 (3.15)  Loss_kd: 3.344 (3.34)  Loss_ofa: 1.531 (1.53) LR: 9.961e-02
+Train: 12 [  47/48 (100%)]  Loss: 7.734 (7.94)  Loss_gt: 3.017 (3.10)  Loss_kd: 3.224 (3.32)  Loss_ofa: 1.493 (1.52) LR: 9.961e-02
+Test: [   0/9]  Time: 1.415 (1.415)  Loss:  2.6133 (2.6133)  Acc@1: 34.1797 (34.1797)  Acc@5: 66.9922 (66.9922)
+Test: [   9/9]  Time: 0.062 (0.213)  Loss:  2.5801 (2.5767)  Acc@1: 34.6939 (34.5000)  Acc@5: 65.6888 (67.0900)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-12.pth.tar', 34.50000004882813)
+
+Train: 13 [   0/48 (  0%)]  Loss: 7.694 (7.69)  Loss_gt: 2.959 (2.96)  Loss_kd: 3.232 (3.23)  Loss_ofa: 1.503 (1.50) LR: 9.954e-02
+Train: 13 [  47/48 (100%)]  Loss: 7.549 (7.75)  Loss_gt: 2.907 (3.02)  Loss_kd: 3.167 (3.24)  Loss_ofa: 1.475 (1.50) LR: 9.954e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  2.4707 (2.4707)  Acc@1: 37.9883 (37.9883)  Acc@5: 69.5312 (69.5312)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  2.3984 (2.4546)  Acc@1: 36.8622 (36.5900)  Acc@5: 70.5357 (69.6600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-13.pth.tar', 36.58999990234375)
+
+Train: 14 [   0/48 (  0%)]  Loss: 7.539 (7.54)  Loss_gt: 2.919 (2.92)  Loss_kd: 3.142 (3.14)  Loss_ofa: 1.478 (1.48) LR: 9.947e-02
+Train: 14 [  47/48 (100%)]  Loss: 7.592 (7.56)  Loss_gt: 2.955 (2.92)  Loss_kd: 3.167 (3.16)  Loss_ofa: 1.470 (1.48) LR: 9.947e-02
+Test: [   0/9]  Time: 1.083 (1.083)  Loss:  2.7129 (2.7129)  Acc@1: 32.5195 (32.5195)  Acc@5: 63.4766 (63.4766)
+Test: [   9/9]  Time: 0.059 (0.179)  Loss:  2.6504 (2.6856)  Acc@1: 33.1633 (32.0700)  Acc@5: 65.6888 (64.5600)
+Train: 15 [   0/48 (  0%)]  Loss: 7.458 (7.46)  Loss_gt: 2.880 (2.88)  Loss_kd: 3.120 (3.12)  Loss_ofa: 1.458 (1.46) LR: 9.939e-02
+Train: 15 [  47/48 (100%)]  Loss: 7.209 (7.42)  Loss_gt: 2.754 (2.85)  Loss_kd: 3.024 (3.11)  Loss_ofa: 1.431 (1.46) LR: 9.939e-02
+Test: [   0/9]  Time: 0.991 (0.991)  Loss:  2.2812 (2.2812)  Acc@1: 41.3086 (41.3086)  Acc@5: 74.6094 (74.6094)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  2.2988 (2.2980)  Acc@1: 40.4337 (40.8800)  Acc@5: 73.4694 (74.1000)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-15.pth.tar', 40.88000003051758)
+
+Train: 16 [   0/48 (  0%)]  Loss: 7.301 (7.30)  Loss_gt: 2.798 (2.80)  Loss_kd: 3.063 (3.06)  Loss_ofa: 1.440 (1.44) LR: 9.931e-02
+Train: 16 [  47/48 (100%)]  Loss: 7.136 (7.31)  Loss_gt: 2.717 (2.80)  Loss_kd: 2.990 (3.06)  Loss_ofa: 1.429 (1.44) LR: 9.931e-02
+Test: [   0/9]  Time: 1.090 (1.090)  Loss:  2.2598 (2.2598)  Acc@1: 40.9180 (40.9180)  Acc@5: 72.4609 (72.4609)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  2.1504 (2.2236)  Acc@1: 42.8571 (41.8000)  Acc@5: 74.3622 (73.4300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-16.pth.tar', 41.80000004272461)
+
+Train: 17 [   0/48 (  0%)]  Loss: 7.118 (7.12)  Loss_gt: 2.697 (2.70)  Loss_kd: 2.989 (2.99)  Loss_ofa: 1.432 (1.43) LR: 9.922e-02
+Train: 17 [  47/48 (100%)]  Loss: 7.335 (7.17)  Loss_gt: 2.811 (2.73)  Loss_kd: 3.079 (3.01)  Loss_ofa: 1.445 (1.43) LR: 9.922e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  2.4590 (2.4590)  Acc@1: 37.7930 (37.7930)  Acc@5: 68.2617 (68.2617)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  2.3984 (2.4582)  Acc@1: 38.0102 (36.6300)  Acc@5: 70.7908 (68.4000)
+Train: 18 [   0/48 (  0%)]  Loss: 7.211 (7.21)  Loss_gt: 2.757 (2.76)  Loss_kd: 3.021 (3.02)  Loss_ofa: 1.434 (1.43) LR: 9.912e-02
+Train: 18 [  47/48 (100%)]  Loss: 7.027 (7.10)  Loss_gt: 2.656 (2.70)  Loss_kd: 2.959 (2.98)  Loss_ofa: 1.412 (1.42) LR: 9.912e-02
+Test: [   0/9]  Time: 1.015 (1.015)  Loss:  2.3945 (2.3945)  Acc@1: 38.4766 (38.4766)  Acc@5: 71.7773 (71.7773)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  2.3535 (2.3927)  Acc@1: 36.9898 (39.0200)  Acc@5: 71.6837 (70.5500)
+Train: 19 [   0/48 (  0%)]  Loss: 6.922 (6.92)  Loss_gt: 2.598 (2.60)  Loss_kd: 2.922 (2.92)  Loss_ofa: 1.402 (1.40) LR: 9.902e-02
+Train: 19 [  47/48 (100%)]  Loss: 7.005 (6.99)  Loss_gt: 2.669 (2.65)  Loss_kd: 2.944 (2.94)  Loss_ofa: 1.392 (1.40) LR: 9.902e-02
+Test: [   0/9]  Time: 1.076 (1.076)  Loss:  2.3086 (2.3086)  Acc@1: 39.0625 (39.0625)  Acc@5: 73.8281 (73.8281)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  2.2031 (2.2483)  Acc@1: 43.6224 (41.0000)  Acc@5: 77.0408 (74.1000)
+Train: 20 [   0/48 (  0%)]  Loss: 6.866 (6.87)  Loss_gt: 2.582 (2.58)  Loss_kd: 2.895 (2.90)  Loss_ofa: 1.389 (1.39) LR: 9.892e-02
+Train: 20 [  47/48 (100%)]  Loss: 7.183 (6.95)  Loss_gt: 2.750 (2.63)  Loss_kd: 3.019 (2.93)  Loss_ofa: 1.415 (1.39) LR: 9.892e-02
+Test: [   0/9]  Time: 1.067 (1.067)  Loss:  2.1211 (2.1211)  Acc@1: 44.1406 (44.1406)  Acc@5: 78.0273 (78.0273)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  2.0723 (2.1203)  Acc@1: 47.3214 (44.7800)  Acc@5: 77.5510 (76.8500)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-20.pth.tar', 44.77999982910156)
+
+Train: 21 [   0/48 (  0%)]  Loss: 6.758 (6.76)  Loss_gt: 2.541 (2.54)  Loss_kd: 2.838 (2.84)  Loss_ofa: 1.379 (1.38) LR: 9.881e-02
+Train: 21 [  47/48 (100%)]  Loss: 6.723 (6.84)  Loss_gt: 2.522 (2.58)  Loss_kd: 2.835 (2.88)  Loss_ofa: 1.367 (1.38) LR: 9.881e-02
+Test: [   0/9]  Time: 1.059 (1.059)  Loss:  1.9307 (1.9307)  Acc@1: 51.6602 (51.6602)  Acc@5: 79.4922 (79.4922)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.8184 (1.9281)  Acc@1: 51.4031 (48.9400)  Acc@5: 83.2908 (79.8200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-21.pth.tar', 48.939999975585934)
+
+Train: 22 [   0/48 (  0%)]  Loss: 6.852 (6.85)  Loss_gt: 2.560 (2.56)  Loss_kd: 2.901 (2.90)  Loss_ofa: 1.391 (1.39) LR: 9.869e-02
+Train: 22 [  47/48 (100%)]  Loss: 6.779 (6.80)  Loss_gt: 2.559 (2.56)  Loss_kd: 2.851 (2.87)  Loss_ofa: 1.368 (1.37) LR: 9.869e-02
+Test: [   0/9]  Time: 1.017 (1.017)  Loss:  1.9531 (1.9531)  Acc@1: 50.9766 (50.9766)  Acc@5: 80.3711 (80.3711)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.9355 (1.9715)  Acc@1: 51.1480 (49.8000)  Acc@5: 78.0612 (79.3600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-22.pth.tar', 49.799999816894534)
+
+Train: 23 [   0/48 (  0%)]  Loss: 6.743 (6.74)  Loss_gt: 2.515 (2.51)  Loss_kd: 2.850 (2.85)  Loss_ofa: 1.379 (1.38) LR: 9.857e-02
+Train: 23 [  47/48 (100%)]  Loss: 6.843 (6.71)  Loss_gt: 2.580 (2.52)  Loss_kd: 2.897 (2.83)  Loss_ofa: 1.365 (1.36) LR: 9.857e-02
+Test: [   0/9]  Time: 0.912 (0.912)  Loss:  2.2344 (2.2344)  Acc@1: 41.5039 (41.5039)  Acc@5: 72.1680 (72.1680)
+Test: [   9/9]  Time: 0.062 (0.167)  Loss:  2.1172 (2.1790)  Acc@1: 45.6633 (42.8200)  Acc@5: 75.7653 (74.3500)
+Train: 24 [   0/48 (  0%)]  Loss: 6.557 (6.56)  Loss_gt: 2.412 (2.41)  Loss_kd: 2.786 (2.79)  Loss_ofa: 1.358 (1.36) LR: 9.844e-02
+Train: 24 [  47/48 (100%)]  Loss: 6.622 (6.68)  Loss_gt: 2.480 (2.50)  Loss_kd: 2.796 (2.82)  Loss_ofa: 1.346 (1.36) LR: 9.844e-02
+Test: [   0/9]  Time: 1.088 (1.088)  Loss:  2.1035 (2.1035)  Acc@1: 45.8984 (45.8984)  Acc@5: 76.4648 (76.4648)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  2.0527 (2.1287)  Acc@1: 50.6378 (45.8900)  Acc@5: 77.4235 (75.9700)
+Train: 25 [   0/48 (  0%)]  Loss: 6.538 (6.54)  Loss_gt: 2.441 (2.44)  Loss_kd: 2.757 (2.76)  Loss_ofa: 1.340 (1.34) LR: 9.831e-02
+Train: 25 [  47/48 (100%)]  Loss: 6.674 (6.64)  Loss_gt: 2.500 (2.48)  Loss_kd: 2.817 (2.81)  Loss_ofa: 1.356 (1.35) LR: 9.831e-02
+Test: [   0/9]  Time: 1.145 (1.145)  Loss:  2.0234 (2.0234)  Acc@1: 49.2188 (49.2188)  Acc@5: 78.8086 (78.8086)
+Test: [   9/9]  Time: 0.062 (0.186)  Loss:  1.9570 (2.0350)  Acc@1: 49.1071 (48.0700)  Acc@5: 79.5918 (78.3500)
+Train: 26 [   0/48 (  0%)]  Loss: 6.506 (6.51)  Loss_gt: 2.408 (2.41)  Loss_kd: 2.761 (2.76)  Loss_ofa: 1.338 (1.34) LR: 9.818e-02
+Train: 26 [  47/48 (100%)]  Loss: 6.686 (6.60)  Loss_gt: 2.555 (2.47)  Loss_kd: 2.802 (2.79)  Loss_ofa: 1.330 (1.34) LR: 9.818e-02
+Test: [   0/9]  Time: 1.096 (1.096)  Loss:  2.0332 (2.0332)  Acc@1: 47.8516 (47.8516)  Acc@5: 79.3945 (79.3945)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.9893 (2.0300)  Acc@1: 48.2143 (47.0200)  Acc@5: 78.4439 (78.2300)
+Train: 27 [   0/48 (  0%)]  Loss: 6.554 (6.55)  Loss_gt: 2.427 (2.43)  Loss_kd: 2.793 (2.79)  Loss_ofa: 1.334 (1.33) LR: 9.803e-02
+Train: 27 [  47/48 (100%)]  Loss: 6.688 (6.56)  Loss_gt: 2.510 (2.45)  Loss_kd: 2.836 (2.78)  Loss_ofa: 1.342 (1.34) LR: 9.803e-02
+Test: [   0/9]  Time: 1.093 (1.093)  Loss:  2.0273 (2.0273)  Acc@1: 47.3633 (47.3633)  Acc@5: 79.8828 (79.8828)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.9355 (1.9906)  Acc@1: 51.2755 (47.6700)  Acc@5: 80.1020 (79.0300)
+Train: 28 [   0/48 (  0%)]  Loss: 6.588 (6.59)  Loss_gt: 2.437 (2.44)  Loss_kd: 2.805 (2.80)  Loss_ofa: 1.347 (1.35) LR: 9.789e-02
+Train: 28 [  47/48 (100%)]  Loss: 6.510 (6.52)  Loss_gt: 2.435 (2.43)  Loss_kd: 2.756 (2.76)  Loss_ofa: 1.319 (1.33) LR: 9.789e-02
+Test: [   0/9]  Time: 1.074 (1.074)  Loss:  2.0352 (2.0352)  Acc@1: 47.7539 (47.7539)  Acc@5: 79.3945 (79.3945)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  2.0098 (2.0593)  Acc@1: 49.7449 (47.2300)  Acc@5: 80.1020 (78.7900)
+Train: 29 [   0/48 (  0%)]  Loss: 6.437 (6.44)  Loss_gt: 2.368 (2.37)  Loss_kd: 2.746 (2.75)  Loss_ofa: 1.322 (1.32) LR: 9.773e-02
+Train: 29 [  47/48 (100%)]  Loss: 6.508 (6.51)  Loss_gt: 2.446 (2.42)  Loss_kd: 2.742 (2.76)  Loss_ofa: 1.320 (1.32) LR: 9.773e-02
+Test: [   0/9]  Time: 1.122 (1.122)  Loss:  1.8701 (1.8701)  Acc@1: 51.3672 (51.3672)  Acc@5: 82.4219 (82.4219)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.8154 (1.8700)  Acc@1: 52.5510 (52.3100)  Acc@5: 81.2500 (81.5400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-29.pth.tar', 52.30999979248047)
+
+Train: 30 [   0/48 (  0%)]  Loss: 6.539 (6.54)  Loss_gt: 2.447 (2.45)  Loss_kd: 2.771 (2.77)  Loss_ofa: 1.322 (1.32) LR: 9.758e-02
+Train: 30 [  47/48 (100%)]  Loss: 6.403 (6.47)  Loss_gt: 2.395 (2.40)  Loss_kd: 2.711 (2.75)  Loss_ofa: 1.297 (1.32) LR: 9.758e-02
+Test: [   0/9]  Time: 0.971 (0.971)  Loss:  1.8809 (1.8809)  Acc@1: 52.4414 (52.4414)  Acc@5: 80.2734 (80.2734)
+Test: [   9/9]  Time: 0.059 (0.168)  Loss:  1.8115 (1.8919)  Acc@1: 53.0612 (51.7700)  Acc@5: 81.7602 (80.6200)
+Train: 31 [   0/48 (  0%)]  Loss: 6.476 (6.48)  Loss_gt: 2.388 (2.39)  Loss_kd: 2.762 (2.76)  Loss_ofa: 1.326 (1.33) LR: 9.741e-02
+Train: 31 [  47/48 (100%)]  Loss: 6.604 (6.45)  Loss_gt: 2.461 (2.39)  Loss_kd: 2.806 (2.74)  Loss_ofa: 1.337 (1.32) LR: 9.741e-02
+Test: [   0/9]  Time: 1.037 (1.037)  Loss:  1.8330 (1.8330)  Acc@1: 52.7344 (52.7344)  Acc@5: 82.9102 (82.9102)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.7930 (1.8386)  Acc@1: 51.6582 (51.7400)  Acc@5: 82.0153 (82.2500)
+Train: 32 [   0/48 (  0%)]  Loss: 6.416 (6.42)  Loss_gt: 2.365 (2.37)  Loss_kd: 2.730 (2.73)  Loss_ofa: 1.321 (1.32) LR: 9.725e-02
+Train: 32 [  47/48 (100%)]  Loss: 6.475 (6.41)  Loss_gt: 2.408 (2.38)  Loss_kd: 2.758 (2.72)  Loss_ofa: 1.309 (1.31) LR: 9.725e-02
+Test: [   0/9]  Time: 1.117 (1.117)  Loss:  2.1328 (2.1328)  Acc@1: 46.0938 (46.0938)  Acc@5: 78.9062 (78.9062)
+Test: [   9/9]  Time: 0.059 (0.182)  Loss:  2.0742 (2.1496)  Acc@1: 50.1275 (46.1800)  Acc@5: 78.4439 (76.8600)
+Train: 33 [   0/48 (  0%)]  Loss: 6.360 (6.36)  Loss_gt: 2.340 (2.34)  Loss_kd: 2.710 (2.71)  Loss_ofa: 1.310 (1.31) LR: 9.707e-02
+Train: 33 [  47/48 (100%)]  Loss: 6.385 (6.41)  Loss_gt: 2.398 (2.38)  Loss_kd: 2.694 (2.72)  Loss_ofa: 1.293 (1.31) LR: 9.707e-02
+Test: [   0/9]  Time: 1.062 (1.062)  Loss:  1.7793 (1.7793)  Acc@1: 53.1250 (53.1250)  Acc@5: 82.0312 (82.0312)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.6660 (1.7260)  Acc@1: 54.2092 (53.9400)  Acc@5: 85.3316 (82.9800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-33.pth.tar', 53.939999926757814)
+
+Train: 34 [   0/48 (  0%)]  Loss: 6.435 (6.44)  Loss_gt: 2.377 (2.38)  Loss_kd: 2.745 (2.74)  Loss_ofa: 1.313 (1.31) LR: 9.690e-02
+Train: 34 [  47/48 (100%)]  Loss: 6.452 (6.37)  Loss_gt: 2.402 (2.36)  Loss_kd: 2.741 (2.71)  Loss_ofa: 1.309 (1.30) LR: 9.690e-02
+Test: [   0/9]  Time: 1.076 (1.076)  Loss:  1.9346 (1.9346)  Acc@1: 49.9023 (49.9023)  Acc@5: 79.9805 (79.9805)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.8760 (1.9481)  Acc@1: 51.0204 (49.0800)  Acc@5: 79.4643 (79.3400)
+Train: 35 [   0/48 (  0%)]  Loss: 6.226 (6.23)  Loss_gt: 2.283 (2.28)  Loss_kd: 2.647 (2.65)  Loss_ofa: 1.296 (1.30) LR: 9.671e-02
+Train: 35 [  47/48 (100%)]  Loss: 6.310 (6.36)  Loss_gt: 2.331 (2.35)  Loss_kd: 2.688 (2.71)  Loss_ofa: 1.290 (1.30) LR: 9.671e-02
+Test: [   0/9]  Time: 1.075 (1.075)  Loss:  1.8115 (1.8115)  Acc@1: 54.0039 (54.0039)  Acc@5: 82.1289 (82.1289)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.8037 (1.8105)  Acc@1: 53.5714 (52.9600)  Acc@5: 83.1633 (82.8400)
+Train: 36 [   0/48 (  0%)]  Loss: 6.252 (6.25)  Loss_gt: 2.290 (2.29)  Loss_kd: 2.673 (2.67)  Loss_ofa: 1.289 (1.29) LR: 9.652e-02
+Train: 36 [  47/48 (100%)]  Loss: 6.342 (6.32)  Loss_gt: 2.323 (2.33)  Loss_kd: 2.714 (2.69)  Loss_ofa: 1.305 (1.29) LR: 9.652e-02
+Test: [   0/9]  Time: 0.968 (0.968)  Loss:  1.6963 (1.6963)  Acc@1: 56.1523 (56.1523)  Acc@5: 84.1797 (84.1797)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  1.6025 (1.6859)  Acc@1: 60.7143 (57.3700)  Acc@5: 86.2245 (84.5400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-36.pth.tar', 57.36999978637695)
+
+Train: 37 [   0/48 (  0%)]  Loss: 6.304 (6.30)  Loss_gt: 2.294 (2.29)  Loss_kd: 2.712 (2.71)  Loss_ofa: 1.299 (1.30) LR: 9.633e-02
+Train: 37 [  47/48 (100%)]  Loss: 6.469 (6.31)  Loss_gt: 2.425 (2.33)  Loss_kd: 2.737 (2.69)  Loss_ofa: 1.307 (1.29) LR: 9.633e-02
+Test: [   0/9]  Time: 1.080 (1.080)  Loss:  2.3242 (2.3242)  Acc@1: 42.4805 (42.4805)  Acc@5: 71.6797 (71.6797)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  2.0996 (2.2548)  Acc@1: 46.1735 (42.6900)  Acc@5: 75.1275 (73.3000)
+Train: 38 [   0/48 (  0%)]  Loss: 6.280 (6.28)  Loss_gt: 2.322 (2.32)  Loss_kd: 2.664 (2.66)  Loss_ofa: 1.293 (1.29) LR: 9.613e-02
+Train: 38 [  47/48 (100%)]  Loss: 6.278 (6.31)  Loss_gt: 2.311 (2.33)  Loss_kd: 2.683 (2.69)  Loss_ofa: 1.284 (1.29) LR: 9.613e-02
+Test: [   0/9]  Time: 1.252 (1.252)  Loss:  1.9736 (1.9736)  Acc@1: 48.9258 (48.9258)  Acc@5: 78.8086 (78.8086)
+Test: [   9/9]  Time: 0.061 (0.196)  Loss:  1.8408 (1.9316)  Acc@1: 53.4439 (50.2700)  Acc@5: 81.6327 (79.4200)
+Train: 39 [   0/48 (  0%)]  Loss: 6.195 (6.19)  Loss_gt: 2.274 (2.27)  Loss_kd: 2.641 (2.64)  Loss_ofa: 1.280 (1.28) LR: 9.593e-02
+Train: 39 [  47/48 (100%)]  Loss: 6.354 (6.29)  Loss_gt: 2.363 (2.32)  Loss_kd: 2.710 (2.68)  Loss_ofa: 1.282 (1.29) LR: 9.593e-02
+Test: [   0/9]  Time: 1.692 (1.692)  Loss:  1.9775 (1.9775)  Acc@1: 49.2188 (49.2188)  Acc@5: 80.1758 (80.1758)
+Test: [   9/9]  Time: 0.062 (0.240)  Loss:  1.8789 (1.9760)  Acc@1: 51.2755 (48.6300)  Acc@5: 80.6122 (79.1900)
+Train: 40 [   0/48 (  0%)]  Loss: 6.265 (6.27)  Loss_gt: 2.338 (2.34)  Loss_kd: 2.655 (2.65)  Loss_ofa: 1.272 (1.27) LR: 9.572e-02
+Train: 40 [  47/48 (100%)]  Loss: 6.339 (6.26)  Loss_gt: 2.344 (2.31)  Loss_kd: 2.695 (2.67)  Loss_ofa: 1.300 (1.28) LR: 9.572e-02
+Test: [   0/9]  Time: 1.036 (1.036)  Loss:  1.9766 (1.9766)  Acc@1: 48.4375 (48.4375)  Acc@5: 78.2227 (78.2227)
+Test: [   9/9]  Time: 0.059 (0.174)  Loss:  1.8506 (1.9213)  Acc@1: 52.6786 (49.4900)  Acc@5: 81.1224 (79.8300)
+Train: 41 [   0/48 (  0%)]  Loss: 6.249 (6.25)  Loss_gt: 2.277 (2.28)  Loss_kd: 2.685 (2.69)  Loss_ofa: 1.286 (1.29) LR: 9.551e-02
+Train: 41 [  47/48 (100%)]  Loss: 6.288 (6.25)  Loss_gt: 2.312 (2.31)  Loss_kd: 2.692 (2.67)  Loss_ofa: 1.285 (1.28) LR: 9.551e-02
+Test: [   0/9]  Time: 1.030 (1.030)  Loss:  1.8564 (1.8564)  Acc@1: 50.7812 (50.7812)  Acc@5: 80.2734 (80.2734)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.7881 (1.8515)  Acc@1: 52.8061 (51.3700)  Acc@5: 83.5459 (81.6200)
+Train: 42 [   0/48 (  0%)]  Loss: 6.118 (6.12)  Loss_gt: 2.263 (2.26)  Loss_kd: 2.601 (2.60)  Loss_ofa: 1.254 (1.25) LR: 9.529e-02
+Train: 42 [  47/48 (100%)]  Loss: 6.263 (6.24)  Loss_gt: 2.311 (2.30)  Loss_kd: 2.675 (2.66)  Loss_ofa: 1.277 (1.28) LR: 9.529e-02
+Test: [   0/9]  Time: 1.129 (1.129)  Loss:  2.0293 (2.0293)  Acc@1: 47.0703 (47.0703)  Acc@5: 78.6133 (78.6133)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.9727 (2.0191)  Acc@1: 48.0867 (47.2000)  Acc@5: 78.9541 (79.2500)
+Train: 43 [   0/48 (  0%)]  Loss: 6.204 (6.20)  Loss_gt: 2.249 (2.25)  Loss_kd: 2.674 (2.67)  Loss_ofa: 1.282 (1.28) LR: 9.507e-02
+Train: 43 [  47/48 (100%)]  Loss: 6.272 (6.22)  Loss_gt: 2.322 (2.29)  Loss_kd: 2.673 (2.66)  Loss_ofa: 1.277 (1.27) LR: 9.507e-02
+Test: [   0/9]  Time: 1.128 (1.128)  Loss:  1.7920 (1.7920)  Acc@1: 53.6133 (53.6133)  Acc@5: 82.5195 (82.5195)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.7041 (1.7928)  Acc@1: 55.4847 (52.8300)  Acc@5: 84.8214 (83.1000)
+Train: 44 [   0/48 (  0%)]  Loss: 6.315 (6.32)  Loss_gt: 2.334 (2.33)  Loss_kd: 2.692 (2.69)  Loss_ofa: 1.289 (1.29) LR: 9.484e-02
+Train: 44 [  47/48 (100%)]  Loss: 6.320 (6.21)  Loss_gt: 2.339 (2.28)  Loss_kd: 2.708 (2.66)  Loss_ofa: 1.273 (1.27) LR: 9.484e-02
+Test: [   0/9]  Time: 1.110 (1.110)  Loss:  1.8193 (1.8193)  Acc@1: 53.2227 (53.2227)  Acc@5: 81.0547 (81.0547)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.6377 (1.7533)  Acc@1: 58.1633 (54.2500)  Acc@5: 84.3112 (82.8600)
+Train: 45 [   0/48 (  0%)]  Loss: 6.119 (6.12)  Loss_gt: 2.240 (2.24)  Loss_kd: 2.617 (2.62)  Loss_ofa: 1.262 (1.26) LR: 9.460e-02
+Train: 45 [  47/48 (100%)]  Loss: 6.411 (6.22)  Loss_gt: 2.380 (2.29)  Loss_kd: 2.741 (2.66)  Loss_ofa: 1.291 (1.27) LR: 9.460e-02
+Test: [   0/9]  Time: 1.095 (1.095)  Loss:  2.0703 (2.0703)  Acc@1: 46.0938 (46.0938)  Acc@5: 77.1484 (77.1484)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.9229 (2.0326)  Acc@1: 48.8520 (47.3300)  Acc@5: 79.0816 (78.8500)
+Train: 46 [   0/48 (  0%)]  Loss: 6.303 (6.30)  Loss_gt: 2.330 (2.33)  Loss_kd: 2.689 (2.69)  Loss_ofa: 1.284 (1.28) LR: 9.437e-02
+Train: 46 [  47/48 (100%)]  Loss: 6.323 (6.20)  Loss_gt: 2.348 (2.28)  Loss_kd: 2.703 (2.66)  Loss_ofa: 1.272 (1.27) LR: 9.437e-02
+Test: [   0/9]  Time: 1.070 (1.070)  Loss:  1.6738 (1.6738)  Acc@1: 57.2266 (57.2266)  Acc@5: 83.2031 (83.2031)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.6133 (1.6561)  Acc@1: 56.1224 (56.7700)  Acc@5: 85.5867 (84.7100)
+Train: 47 [   0/48 (  0%)]  Loss: 6.146 (6.15)  Loss_gt: 2.246 (2.25)  Loss_kd: 2.635 (2.64)  Loss_ofa: 1.264 (1.26) LR: 9.412e-02
+Train: 47 [  47/48 (100%)]  Loss: 6.203 (6.16)  Loss_gt: 2.283 (2.26)  Loss_kd: 2.656 (2.64)  Loss_ofa: 1.264 (1.26) LR: 9.412e-02
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  1.7627 (1.7627)  Acc@1: 55.7617 (55.7617)  Acc@5: 82.9102 (82.9102)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.7070 (1.7704)  Acc@1: 58.4184 (55.1500)  Acc@5: 86.2245 (83.7900)
+Train: 48 [   0/48 (  0%)]  Loss: 6.225 (6.22)  Loss_gt: 2.291 (2.29)  Loss_kd: 2.662 (2.66)  Loss_ofa: 1.271 (1.27) LR: 9.388e-02
+Train: 48 [  47/48 (100%)]  Loss: 6.080 (6.17)  Loss_gt: 2.243 (2.26)  Loss_kd: 2.588 (2.64)  Loss_ofa: 1.248 (1.26) LR: 9.388e-02
+Test: [   0/9]  Time: 1.086 (1.086)  Loss:  1.7402 (1.7402)  Acc@1: 54.1992 (54.1992)  Acc@5: 81.4453 (81.4453)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.6436 (1.6963)  Acc@1: 58.9286 (56.3000)  Acc@5: 84.8214 (83.7200)
+Train: 49 [   0/48 (  0%)]  Loss: 6.099 (6.10)  Loss_gt: 2.214 (2.21)  Loss_kd: 2.628 (2.63)  Loss_ofa: 1.258 (1.26) LR: 9.363e-02
+Train: 49 [  47/48 (100%)]  Loss: 6.042 (6.14)  Loss_gt: 2.229 (2.25)  Loss_kd: 2.563 (2.63)  Loss_ofa: 1.249 (1.26) LR: 9.363e-02
+Test: [   0/9]  Time: 1.045 (1.045)  Loss:  1.8828 (1.8828)  Acc@1: 53.0273 (53.0273)  Acc@5: 80.2734 (80.2734)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.8213 (1.8452)  Acc@1: 52.9337 (53.3800)  Acc@5: 83.6735 (82.1200)
+Train: 50 [   0/48 (  0%)]  Loss: 6.182 (6.18)  Loss_gt: 2.283 (2.28)  Loss_kd: 2.633 (2.63)  Loss_ofa: 1.266 (1.27) LR: 9.337e-02
+Train: 50 [  47/48 (100%)]  Loss: 6.161 (6.14)  Loss_gt: 2.274 (2.25)  Loss_kd: 2.645 (2.63)  Loss_ofa: 1.242 (1.26) LR: 9.337e-02
+Test: [   0/9]  Time: 1.063 (1.063)  Loss:  1.7217 (1.7217)  Acc@1: 56.8359 (56.8359)  Acc@5: 84.0820 (84.0820)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.6963 (1.7602)  Acc@1: 57.9082 (55.3700)  Acc@5: 82.3980 (83.4000)
+Train: 51 [   0/48 (  0%)]  Loss: 6.042 (6.04)  Loss_gt: 2.193 (2.19)  Loss_kd: 2.586 (2.59)  Loss_ofa: 1.262 (1.26) LR: 9.311e-02
+Train: 51 [  47/48 (100%)]  Loss: 6.116 (6.12)  Loss_gt: 2.258 (2.24)  Loss_kd: 2.608 (2.62)  Loss_ofa: 1.249 (1.26) LR: 9.311e-02
+Test: [   0/9]  Time: 1.110 (1.110)  Loss:  1.7402 (1.7402)  Acc@1: 53.4180 (53.4180)  Acc@5: 82.7148 (82.7148)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.6299 (1.7087)  Acc@1: 57.0153 (55.2600)  Acc@5: 85.4592 (83.7100)
+Train: 52 [   0/48 (  0%)]  Loss: 6.081 (6.08)  Loss_gt: 2.211 (2.21)  Loss_kd: 2.611 (2.61)  Loss_ofa: 1.259 (1.26) LR: 9.284e-02
+Train: 52 [  47/48 (100%)]  Loss: 6.159 (6.13)  Loss_gt: 2.280 (2.25)  Loss_kd: 2.623 (2.62)  Loss_ofa: 1.256 (1.26) LR: 9.284e-02
+Test: [   0/9]  Time: 1.013 (1.013)  Loss:  1.7588 (1.7588)  Acc@1: 52.8320 (52.8320)  Acc@5: 82.7148 (82.7148)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.6416 (1.7419)  Acc@1: 55.4847 (54.2100)  Acc@5: 83.6735 (83.1900)
+Train: 53 [   0/48 (  0%)]  Loss: 6.157 (6.16)  Loss_gt: 2.272 (2.27)  Loss_kd: 2.629 (2.63)  Loss_ofa: 1.256 (1.26) LR: 9.257e-02
+Train: 53 [  47/48 (100%)]  Loss: 6.054 (6.09)  Loss_gt: 2.202 (2.23)  Loss_kd: 2.614 (2.62)  Loss_ofa: 1.238 (1.25) LR: 9.257e-02
+Test: [   0/9]  Time: 1.102 (1.102)  Loss:  1.9443 (1.9443)  Acc@1: 51.6602 (51.6602)  Acc@5: 79.0039 (79.0039)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.8760 (1.9511)  Acc@1: 52.1684 (51.1800)  Acc@5: 82.1429 (79.8600)
+Train: 54 [   0/48 (  0%)]  Loss: 5.996 (6.00)  Loss_gt: 2.175 (2.17)  Loss_kd: 2.577 (2.58)  Loss_ofa: 1.244 (1.24) LR: 9.229e-02
+Train: 54 [  47/48 (100%)]  Loss: 6.295 (6.09)  Loss_gt: 2.339 (2.23)  Loss_kd: 2.680 (2.62)  Loss_ofa: 1.276 (1.25) LR: 9.229e-02
+Test: [   0/9]  Time: 1.042 (1.042)  Loss:  1.7588 (1.7588)  Acc@1: 56.9336 (56.9336)  Acc@5: 82.5195 (82.5195)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.6631 (1.7289)  Acc@1: 57.1429 (55.5500)  Acc@5: 85.5867 (84.3300)
+Train: 55 [   0/48 (  0%)]  Loss: 5.967 (5.97)  Loss_gt: 2.145 (2.15)  Loss_kd: 2.576 (2.58)  Loss_ofa: 1.247 (1.25) LR: 9.201e-02
+Train: 55 [  47/48 (100%)]  Loss: 6.135 (6.08)  Loss_gt: 2.241 (2.22)  Loss_kd: 2.640 (2.61)  Loss_ofa: 1.254 (1.25) LR: 9.201e-02
+Test: [   0/9]  Time: 1.050 (1.050)  Loss:  1.9092 (1.9092)  Acc@1: 52.7344 (52.7344)  Acc@5: 80.4688 (80.4688)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.8848 (1.8819)  Acc@1: 51.9133 (51.8700)  Acc@5: 83.4184 (81.9700)
+Train: 56 [   0/48 (  0%)]  Loss: 5.908 (5.91)  Loss_gt: 2.130 (2.13)  Loss_kd: 2.553 (2.55)  Loss_ofa: 1.224 (1.22) LR: 9.173e-02
+Train: 56 [  47/48 (100%)]  Loss: 6.288 (6.08)  Loss_gt: 2.341 (2.22)  Loss_kd: 2.683 (2.61)  Loss_ofa: 1.264 (1.25) LR: 9.173e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.8320 (1.8320)  Acc@1: 53.3203 (53.3203)  Acc@5: 81.4453 (81.4453)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.8057 (1.8523)  Acc@1: 54.5918 (53.4500)  Acc@5: 80.2296 (80.9000)
+Train: 57 [   0/48 (  0%)]  Loss: 5.814 (5.81)  Loss_gt: 2.100 (2.10)  Loss_kd: 2.499 (2.50)  Loss_ofa: 1.215 (1.21) LR: 9.144e-02
+Train: 57 [  47/48 (100%)]  Loss: 6.052 (6.07)  Loss_gt: 2.200 (2.22)  Loss_kd: 2.605 (2.61)  Loss_ofa: 1.247 (1.24) LR: 9.144e-02
+Test: [   0/9]  Time: 1.087 (1.087)  Loss:  2.3809 (2.3809)  Acc@1: 41.9922 (41.9922)  Acc@5: 68.0664 (68.0664)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  2.3418 (2.4294)  Acc@1: 43.1122 (40.2600)  Acc@5: 71.1735 (68.8000)
+Train: 58 [   0/48 (  0%)]  Loss: 6.016 (6.02)  Loss_gt: 2.192 (2.19)  Loss_kd: 2.580 (2.58)  Loss_ofa: 1.244 (1.24) LR: 9.115e-02
+Train: 58 [  47/48 (100%)]  Loss: 6.067 (6.07)  Loss_gt: 2.208 (2.22)  Loss_kd: 2.614 (2.60)  Loss_ofa: 1.245 (1.24) LR: 9.115e-02
+Test: [   0/9]  Time: 1.086 (1.086)  Loss:  1.9414 (1.9414)  Acc@1: 50.8789 (50.8789)  Acc@5: 79.2969 (79.2969)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.8174 (1.8980)  Acc@1: 52.0408 (51.3500)  Acc@5: 83.6735 (80.5600)
+Train: 59 [   0/48 (  0%)]  Loss: 6.097 (6.10)  Loss_gt: 2.212 (2.21)  Loss_kd: 2.624 (2.62)  Loss_ofa: 1.261 (1.26) LR: 9.085e-02
+Train: 59 [  47/48 (100%)]  Loss: 5.990 (6.05)  Loss_gt: 2.184 (2.21)  Loss_kd: 2.579 (2.60)  Loss_ofa: 1.227 (1.24) LR: 9.085e-02
+Test: [   0/9]  Time: 1.095 (1.095)  Loss:  1.6748 (1.6748)  Acc@1: 54.4922 (54.4922)  Acc@5: 83.5938 (83.5938)
+Test: [   9/9]  Time: 0.059 (0.180)  Loss:  1.6143 (1.6639)  Acc@1: 58.1633 (55.6800)  Acc@5: 85.2041 (85.0900)
+Train: 60 [   0/48 (  0%)]  Loss: 5.910 (5.91)  Loss_gt: 2.122 (2.12)  Loss_kd: 2.567 (2.57)  Loss_ofa: 1.220 (1.22) LR: 9.055e-02
+Train: 60 [  47/48 (100%)]  Loss: 6.110 (6.05)  Loss_gt: 2.236 (2.21)  Loss_kd: 2.625 (2.60)  Loss_ofa: 1.249 (1.24) LR: 9.055e-02
+Test: [   0/9]  Time: 1.078 (1.078)  Loss:  1.7852 (1.7852)  Acc@1: 55.2734 (55.2734)  Acc@5: 81.8359 (81.8359)
+Test: [   9/9]  Time: 0.061 (0.179)  Loss:  1.6953 (1.7329)  Acc@1: 55.3571 (55.7400)  Acc@5: 85.0765 (83.4000)
+Train: 61 [   0/48 (  0%)]  Loss: 5.895 (5.89)  Loss_gt: 2.127 (2.13)  Loss_kd: 2.540 (2.54)  Loss_ofa: 1.228 (1.23) LR: 9.024e-02
+Train: 61 [  47/48 (100%)]  Loss: 6.184 (6.03)  Loss_gt: 2.280 (2.20)  Loss_kd: 2.650 (2.60)  Loss_ofa: 1.255 (1.24) LR: 9.024e-02
+Test: [   0/9]  Time: 1.095 (1.095)  Loss:  1.7412 (1.7412)  Acc@1: 55.2734 (55.2734)  Acc@5: 85.1562 (85.1562)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.6797 (1.7599)  Acc@1: 55.4847 (53.7800)  Acc@5: 84.0561 (84.0800)
+Train: 62 [   0/48 (  0%)]  Loss: 6.080 (6.08)  Loss_gt: 2.204 (2.20)  Loss_kd: 2.631 (2.63)  Loss_ofa: 1.245 (1.24) LR: 8.993e-02
+Train: 62 [  47/48 (100%)]  Loss: 5.993 (6.04)  Loss_gt: 2.204 (2.21)  Loss_kd: 2.564 (2.60)  Loss_ofa: 1.225 (1.24) LR: 8.993e-02
+Test: [   0/9]  Time: 1.108 (1.108)  Loss:  1.6318 (1.6318)  Acc@1: 59.5703 (59.5703)  Acc@5: 84.4727 (84.4727)
+Test: [   9/9]  Time: 0.059 (0.182)  Loss:  1.6143 (1.6301)  Acc@1: 57.9082 (58.6700)  Acc@5: 87.1173 (86.2100)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-62.pth.tar', 58.669999835205076)
+
+Train: 63 [   0/48 (  0%)]  Loss: 5.934 (5.93)  Loss_gt: 2.154 (2.15)  Loss_kd: 2.552 (2.55)  Loss_ofa: 1.228 (1.23) LR: 8.961e-02
+Train: 63 [  47/48 (100%)]  Loss: 6.006 (6.00)  Loss_gt: 2.186 (2.18)  Loss_kd: 2.580 (2.58)  Loss_ofa: 1.239 (1.23) LR: 8.961e-02
+Test: [   0/9]  Time: 1.107 (1.107)  Loss:  1.7031 (1.7031)  Acc@1: 57.2266 (57.2266)  Acc@5: 84.2773 (84.2773)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.6455 (1.6951)  Acc@1: 58.4184 (56.4800)  Acc@5: 85.0765 (84.5400)
+Train: 64 [   0/48 (  0%)]  Loss: 5.840 (5.84)  Loss_gt: 2.089 (2.09)  Loss_kd: 2.530 (2.53)  Loss_ofa: 1.221 (1.22) LR: 8.929e-02
+Train: 64 [  47/48 (100%)]  Loss: 5.950 (5.99)  Loss_gt: 2.168 (2.18)  Loss_kd: 2.566 (2.58)  Loss_ofa: 1.216 (1.23) LR: 8.929e-02
+Test: [   0/9]  Time: 1.109 (1.109)  Loss:  1.7168 (1.7168)  Acc@1: 53.3203 (53.3203)  Acc@5: 83.6914 (83.6914)
+Test: [   9/9]  Time: 0.059 (0.182)  Loss:  1.6240 (1.7040)  Acc@1: 58.4184 (54.5200)  Acc@5: 84.6939 (84.2200)
+Train: 65 [   0/48 (  0%)]  Loss: 5.850 (5.85)  Loss_gt: 2.111 (2.11)  Loss_kd: 2.514 (2.51)  Loss_ofa: 1.225 (1.22) LR: 8.897e-02
+Train: 65 [  47/48 (100%)]  Loss: 5.910 (5.99)  Loss_gt: 2.153 (2.18)  Loss_kd: 2.537 (2.58)  Loss_ofa: 1.220 (1.23) LR: 8.897e-02
+Test: [   0/9]  Time: 1.026 (1.026)  Loss:  1.6289 (1.6289)  Acc@1: 58.4961 (58.4961)  Acc@5: 84.1797 (84.1797)
+Test: [   9/9]  Time: 0.061 (0.173)  Loss:  1.5322 (1.5849)  Acc@1: 57.7806 (58.0600)  Acc@5: 87.6275 (85.9000)
+Train: 66 [   0/48 (  0%)]  Loss: 6.073 (6.07)  Loss_gt: 2.189 (2.19)  Loss_kd: 2.633 (2.63)  Loss_ofa: 1.251 (1.25) LR: 8.864e-02
+Train: 66 [  47/48 (100%)]  Loss: 5.996 (6.03)  Loss_gt: 2.189 (2.20)  Loss_kd: 2.587 (2.59)  Loss_ofa: 1.219 (1.23) LR: 8.864e-02
+Test: [   0/9]  Time: 1.069 (1.069)  Loss:  1.8486 (1.8486)  Acc@1: 52.4414 (52.4414)  Acc@5: 81.6406 (81.6406)
+Test: [   9/9]  Time: 0.059 (0.178)  Loss:  1.7852 (1.8503)  Acc@1: 55.7398 (52.3300)  Acc@5: 83.2908 (82.1000)
+Train: 67 [   0/48 (  0%)]  Loss: 5.841 (5.84)  Loss_gt: 2.115 (2.11)  Loss_kd: 2.511 (2.51)  Loss_ofa: 1.216 (1.22) LR: 8.831e-02
+Train: 67 [  47/48 (100%)]  Loss: 6.049 (6.01)  Loss_gt: 2.216 (2.19)  Loss_kd: 2.596 (2.59)  Loss_ofa: 1.237 (1.23) LR: 8.831e-02
+Test: [   0/9]  Time: 1.037 (1.037)  Loss:  1.7324 (1.7324)  Acc@1: 55.3711 (55.3711)  Acc@5: 84.0820 (84.0820)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.6240 (1.6997)  Acc@1: 58.8010 (57.2900)  Acc@5: 85.7143 (84.8500)
+Train: 68 [   0/48 (  0%)]  Loss: 5.985 (5.98)  Loss_gt: 2.182 (2.18)  Loss_kd: 2.573 (2.57)  Loss_ofa: 1.230 (1.23) LR: 8.797e-02
+Train: 68 [  47/48 (100%)]  Loss: 6.090 (5.99)  Loss_gt: 2.233 (2.18)  Loss_kd: 2.628 (2.58)  Loss_ofa: 1.228 (1.23) LR: 8.797e-02
+Test: [   0/9]  Time: 1.022 (1.022)  Loss:  1.6279 (1.6279)  Acc@1: 59.7656 (59.7656)  Acc@5: 82.7148 (82.7148)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.5527 (1.6314)  Acc@1: 60.0765 (57.9300)  Acc@5: 87.2449 (85.1400)
+Train: 69 [   0/48 (  0%)]  Loss: 5.953 (5.95)  Loss_gt: 2.149 (2.15)  Loss_kd: 2.563 (2.56)  Loss_ofa: 1.242 (1.24) LR: 8.763e-02
+Train: 69 [  47/48 (100%)]  Loss: 6.033 (5.96)  Loss_gt: 2.190 (2.16)  Loss_kd: 2.607 (2.57)  Loss_ofa: 1.236 (1.23) LR: 8.763e-02
+Test: [   0/9]  Time: 1.036 (1.036)  Loss:  1.6885 (1.6885)  Acc@1: 57.8125 (57.8125)  Acc@5: 84.8633 (84.8633)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.5830 (1.6642)  Acc@1: 60.9694 (58.5900)  Acc@5: 86.0969 (85.2900)
+Train: 70 [   0/48 (  0%)]  Loss: 5.908 (5.91)  Loss_gt: 2.136 (2.14)  Loss_kd: 2.544 (2.54)  Loss_ofa: 1.227 (1.23) LR: 8.729e-02
+Train: 70 [  47/48 (100%)]  Loss: 5.842 (5.99)  Loss_gt: 2.110 (2.18)  Loss_kd: 2.528 (2.58)  Loss_ofa: 1.204 (1.23) LR: 8.729e-02
+Test: [   0/9]  Time: 1.028 (1.028)  Loss:  1.6318 (1.6318)  Acc@1: 58.5938 (58.5938)  Acc@5: 84.5703 (84.5703)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.4854 (1.5991)  Acc@1: 62.3724 (59.1900)  Acc@5: 87.7551 (85.8500)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-70.pth.tar', 59.189999920654294)
+
+Train: 71 [   0/48 (  0%)]  Loss: 5.837 (5.84)  Loss_gt: 2.084 (2.08)  Loss_kd: 2.537 (2.54)  Loss_ofa: 1.217 (1.22) LR: 8.694e-02
+Train: 71 [  47/48 (100%)]  Loss: 6.045 (5.97)  Loss_gt: 2.214 (2.17)  Loss_kd: 2.600 (2.57)  Loss_ofa: 1.231 (1.23) LR: 8.694e-02
+Test: [   0/9]  Time: 1.109 (1.109)  Loss:  1.8115 (1.8115)  Acc@1: 54.0039 (54.0039)  Acc@5: 81.7383 (81.7383)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.8164 (1.8222)  Acc@1: 54.2092 (53.6700)  Acc@5: 82.3980 (82.9200)
+Train: 72 [   0/48 (  0%)]  Loss: 5.850 (5.85)  Loss_gt: 2.123 (2.12)  Loss_kd: 2.514 (2.51)  Loss_ofa: 1.213 (1.21) LR: 8.658e-02
+Train: 72 [  47/48 (100%)]  Loss: 5.898 (5.94)  Loss_gt: 2.123 (2.16)  Loss_kd: 2.551 (2.56)  Loss_ofa: 1.223 (1.22) LR: 8.658e-02
+Test: [   0/9]  Time: 1.139 (1.139)  Loss:  1.7988 (1.7988)  Acc@1: 56.0547 (56.0547)  Acc@5: 83.9844 (83.9844)
+Test: [   9/9]  Time: 0.062 (0.185)  Loss:  1.7695 (1.8139)  Acc@1: 56.8878 (55.8300)  Acc@5: 85.0765 (83.2300)
+Train: 73 [   0/48 (  0%)]  Loss: 5.783 (5.78)  Loss_gt: 2.089 (2.09)  Loss_kd: 2.490 (2.49)  Loss_ofa: 1.204 (1.20) LR: 8.623e-02
+Train: 73 [  47/48 (100%)]  Loss: 5.856 (5.93)  Loss_gt: 2.142 (2.15)  Loss_kd: 2.510 (2.56)  Loss_ofa: 1.204 (1.22) LR: 8.623e-02
+Test: [   0/9]  Time: 1.123 (1.123)  Loss:  1.8428 (1.8428)  Acc@1: 53.9062 (53.9062)  Acc@5: 81.4453 (81.4453)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.6963 (1.8055)  Acc@1: 57.1429 (53.9200)  Acc@5: 86.0969 (82.9400)
+Train: 74 [   0/48 (  0%)]  Loss: 5.847 (5.85)  Loss_gt: 2.101 (2.10)  Loss_kd: 2.538 (2.54)  Loss_ofa: 1.208 (1.21) LR: 8.587e-02
+Train: 74 [  47/48 (100%)]  Loss: 5.948 (5.93)  Loss_gt: 2.158 (2.15)  Loss_kd: 2.564 (2.56)  Loss_ofa: 1.225 (1.22) LR: 8.587e-02
+Test: [   0/9]  Time: 1.240 (1.240)  Loss:  1.5605 (1.5605)  Acc@1: 59.6680 (59.6680)  Acc@5: 84.2773 (84.2773)
+Test: [   9/9]  Time: 0.062 (0.195)  Loss:  1.4521 (1.5397)  Acc@1: 63.1378 (60.0200)  Acc@5: 87.3724 (86.3900)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-74.pth.tar', 60.01999979858398)
+
+Train: 75 [   0/48 (  0%)]  Loss: 5.784 (5.78)  Loss_gt: 2.076 (2.08)  Loss_kd: 2.502 (2.50)  Loss_ofa: 1.206 (1.21) LR: 8.550e-02
+Train: 75 [  47/48 (100%)]  Loss: 5.918 (5.93)  Loss_gt: 2.177 (2.15)  Loss_kd: 2.527 (2.56)  Loss_ofa: 1.214 (1.22) LR: 8.550e-02
+Test: [   0/9]  Time: 1.234 (1.234)  Loss:  1.6445 (1.6445)  Acc@1: 57.4219 (57.4219)  Acc@5: 84.5703 (84.5703)
+Test: [   9/9]  Time: 0.062 (0.195)  Loss:  1.6201 (1.6517)  Acc@1: 56.8878 (57.0800)  Acc@5: 85.8418 (85.0600)
+Train: 76 [   0/48 (  0%)]  Loss: 5.802 (5.80)  Loss_gt: 2.077 (2.08)  Loss_kd: 2.514 (2.51)  Loss_ofa: 1.211 (1.21) LR: 8.513e-02
+Train: 76 [  47/48 (100%)]  Loss: 6.114 (5.91)  Loss_gt: 2.230 (2.14)  Loss_kd: 2.644 (2.56)  Loss_ofa: 1.239 (1.22) LR: 8.513e-02
+Test: [   0/9]  Time: 1.012 (1.012)  Loss:  1.6895 (1.6895)  Acc@1: 56.6406 (56.6406)  Acc@5: 83.5938 (83.5938)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.6152 (1.6616)  Acc@1: 59.4388 (56.9200)  Acc@5: 85.0765 (84.6700)
+Train: 77 [   0/48 (  0%)]  Loss: 5.830 (5.83)  Loss_gt: 2.095 (2.09)  Loss_kd: 2.530 (2.53)  Loss_ofa: 1.206 (1.21) LR: 8.476e-02
+Train: 77 [  47/48 (100%)]  Loss: 5.940 (5.92)  Loss_gt: 2.152 (2.15)  Loss_kd: 2.565 (2.56)  Loss_ofa: 1.223 (1.22) LR: 8.476e-02
+Test: [   0/9]  Time: 1.042 (1.042)  Loss:  2.1250 (2.1250)  Acc@1: 49.2188 (49.2188)  Acc@5: 76.7578 (76.7578)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.9766 (2.0404)  Acc@1: 50.3827 (48.9400)  Acc@5: 79.3367 (77.9300)
+Train: 78 [   0/48 (  0%)]  Loss: 5.843 (5.84)  Loss_gt: 2.095 (2.10)  Loss_kd: 2.536 (2.54)  Loss_ofa: 1.212 (1.21) LR: 8.439e-02
+Train: 78 [  47/48 (100%)]  Loss: 5.909 (5.92)  Loss_gt: 2.146 (2.14)  Loss_kd: 2.543 (2.56)  Loss_ofa: 1.220 (1.22) LR: 8.439e-02
+Test: [   0/9]  Time: 1.111 (1.111)  Loss:  1.6504 (1.6504)  Acc@1: 56.9336 (56.9336)  Acc@5: 85.8398 (85.8398)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.5439 (1.6090)  Acc@1: 59.6939 (58.4400)  Acc@5: 85.9694 (85.6400)
+Train: 79 [   0/48 (  0%)]  Loss: 5.874 (5.87)  Loss_gt: 2.104 (2.10)  Loss_kd: 2.557 (2.56)  Loss_ofa: 1.213 (1.21) LR: 8.401e-02
+Train: 79 [  47/48 (100%)]  Loss: 5.972 (5.92)  Loss_gt: 2.194 (2.14)  Loss_kd: 2.560 (2.56)  Loss_ofa: 1.217 (1.22) LR: 8.401e-02
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  1.6885 (1.6885)  Acc@1: 57.5195 (57.5195)  Acc@5: 84.1797 (84.1797)
+Test: [   9/9]  Time: 0.059 (0.175)  Loss:  1.6377 (1.6942)  Acc@1: 58.2908 (57.0200)  Acc@5: 85.4592 (84.5500)
+Train: 80 [   0/48 (  0%)]  Loss: 6.011 (6.01)  Loss_gt: 2.167 (2.17)  Loss_kd: 2.606 (2.61)  Loss_ofa: 1.239 (1.24) LR: 8.362e-02
+Train: 80 [  47/48 (100%)]  Loss: 5.873 (5.90)  Loss_gt: 2.111 (2.13)  Loss_kd: 2.541 (2.55)  Loss_ofa: 1.221 (1.22) LR: 8.362e-02
+Test: [   0/9]  Time: 1.072 (1.072)  Loss:  1.7422 (1.7422)  Acc@1: 56.0547 (56.0547)  Acc@5: 83.5938 (83.5938)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.6641 (1.7414)  Acc@1: 57.2704 (55.5500)  Acc@5: 84.6939 (83.8200)
+Train: 81 [   0/48 (  0%)]  Loss: 5.757 (5.76)  Loss_gt: 2.077 (2.08)  Loss_kd: 2.484 (2.48)  Loss_ofa: 1.196 (1.20) LR: 8.323e-02
+Train: 81 [  47/48 (100%)]  Loss: 6.074 (5.88)  Loss_gt: 2.217 (2.13)  Loss_kd: 2.618 (2.54)  Loss_ofa: 1.239 (1.21) LR: 8.323e-02
+Test: [   0/9]  Time: 1.126 (1.126)  Loss:  1.8408 (1.8408)  Acc@1: 51.8555 (51.8555)  Acc@5: 82.4219 (82.4219)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.7168 (1.8188)  Acc@1: 56.6327 (53.4100)  Acc@5: 84.3112 (81.9400)
+Train: 82 [   0/48 (  0%)]  Loss: 5.687 (5.69)  Loss_gt: 2.024 (2.02)  Loss_kd: 2.475 (2.47)  Loss_ofa: 1.188 (1.19) LR: 8.284e-02
+Train: 82 [  47/48 (100%)]  Loss: 6.051 (5.91)  Loss_gt: 2.207 (2.14)  Loss_kd: 2.604 (2.56)  Loss_ofa: 1.240 (1.21) LR: 8.284e-02
+Test: [   0/9]  Time: 1.022 (1.022)  Loss:  1.6816 (1.6816)  Acc@1: 57.3242 (57.3242)  Acc@5: 85.8398 (85.8398)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.6221 (1.6930)  Acc@1: 58.0357 (56.1700)  Acc@5: 83.6735 (84.2600)
+Train: 83 [   0/48 (  0%)]  Loss: 5.699 (5.70)  Loss_gt: 2.035 (2.04)  Loss_kd: 2.468 (2.47)  Loss_ofa: 1.196 (1.20) LR: 8.245e-02
+Train: 83 [  47/48 (100%)]  Loss: 6.032 (5.88)  Loss_gt: 2.194 (2.13)  Loss_kd: 2.606 (2.54)  Loss_ofa: 1.232 (1.21) LR: 8.245e-02
+Test: [   0/9]  Time: 1.034 (1.034)  Loss:  1.8818 (1.8818)  Acc@1: 50.7812 (50.7812)  Acc@5: 79.0039 (79.0039)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.7617 (1.8124)  Acc@1: 57.6531 (53.2500)  Acc@5: 81.5051 (81.5700)
+Train: 84 [   0/48 (  0%)]  Loss: 5.821 (5.82)  Loss_gt: 2.082 (2.08)  Loss_kd: 2.531 (2.53)  Loss_ofa: 1.207 (1.21) LR: 8.205e-02
+Train: 84 [  47/48 (100%)]  Loss: 5.970 (5.86)  Loss_gt: 2.175 (2.12)  Loss_kd: 2.580 (2.54)  Loss_ofa: 1.214 (1.21) LR: 8.205e-02
+Test: [   0/9]  Time: 1.025 (1.025)  Loss:  1.5654 (1.5654)  Acc@1: 59.2773 (59.2773)  Acc@5: 85.6445 (85.6445)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.4453 (1.5341)  Acc@1: 61.0969 (59.8200)  Acc@5: 88.7755 (86.6200)
+Train: 85 [   0/48 (  0%)]  Loss: 5.922 (5.92)  Loss_gt: 2.116 (2.12)  Loss_kd: 2.583 (2.58)  Loss_ofa: 1.222 (1.22) LR: 8.165e-02
+Train: 85 [  47/48 (100%)]  Loss: 5.841 (5.87)  Loss_gt: 2.130 (2.12)  Loss_kd: 2.506 (2.54)  Loss_ofa: 1.205 (1.21) LR: 8.165e-02
+Test: [   0/9]  Time: 1.056 (1.056)  Loss:  1.4893 (1.4893)  Acc@1: 62.3047 (62.3047)  Acc@5: 87.3047 (87.3047)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.4707 (1.5094)  Acc@1: 61.6071 (60.8900)  Acc@5: 89.1582 (87.9800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-85.pth.tar', 60.89000004272461)
+
+Train: 86 [   0/48 (  0%)]  Loss: 5.719 (5.72)  Loss_gt: 2.037 (2.04)  Loss_kd: 2.488 (2.49)  Loss_ofa: 1.194 (1.19) LR: 8.125e-02
+Train: 86 [  47/48 (100%)]  Loss: 5.928 (5.87)  Loss_gt: 2.156 (2.12)  Loss_kd: 2.566 (2.54)  Loss_ofa: 1.206 (1.21) LR: 8.125e-02
+Test: [   0/9]  Time: 1.086 (1.086)  Loss:  1.4990 (1.4990)  Acc@1: 61.6211 (61.6211)  Acc@5: 86.6211 (86.6211)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.4268 (1.4764)  Acc@1: 61.4796 (61.7100)  Acc@5: 88.6480 (87.7800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-86.pth.tar', 61.709999963378905)
+
+Train: 87 [   0/48 (  0%)]  Loss: 5.773 (5.77)  Loss_gt: 2.094 (2.09)  Loss_kd: 2.486 (2.49)  Loss_ofa: 1.193 (1.19) LR: 8.084e-02
+Train: 87 [  47/48 (100%)]  Loss: 5.834 (5.85)  Loss_gt: 2.118 (2.12)  Loss_kd: 2.513 (2.53)  Loss_ofa: 1.203 (1.21) LR: 8.084e-02
+Test: [   0/9]  Time: 1.087 (1.087)  Loss:  1.5908 (1.5908)  Acc@1: 60.5469 (60.5469)  Acc@5: 85.5469 (85.5469)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.4521 (1.5439)  Acc@1: 64.7959 (61.3000)  Acc@5: 86.3520 (86.5800)
+Train: 88 [   0/48 (  0%)]  Loss: 5.649 (5.65)  Loss_gt: 2.001 (2.00)  Loss_kd: 2.455 (2.46)  Loss_ofa: 1.192 (1.19) LR: 8.043e-02
+Train: 88 [  47/48 (100%)]  Loss: 6.067 (5.83)  Loss_gt: 2.232 (2.10)  Loss_kd: 2.615 (2.52)  Loss_ofa: 1.221 (1.20) LR: 8.043e-02
+Test: [   0/9]  Time: 1.113 (1.113)  Loss:  1.6982 (1.6982)  Acc@1: 56.2500 (56.2500)  Acc@5: 83.8867 (83.8867)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.5645 (1.6756)  Acc@1: 60.4592 (56.1800)  Acc@5: 85.9694 (85.1400)
+Train: 89 [   0/48 (  0%)]  Loss: 5.704 (5.70)  Loss_gt: 2.055 (2.06)  Loss_kd: 2.458 (2.46)  Loss_ofa: 1.190 (1.19) LR: 8.001e-02
+Train: 89 [  47/48 (100%)]  Loss: 5.891 (5.84)  Loss_gt: 2.154 (2.11)  Loss_kd: 2.536 (2.53)  Loss_ofa: 1.201 (1.21) LR: 8.001e-02
+Test: [   0/9]  Time: 1.106 (1.106)  Loss:  1.7441 (1.7441)  Acc@1: 58.3984 (58.3984)  Acc@5: 82.0312 (82.0312)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.7002 (1.7450)  Acc@1: 56.2500 (55.3800)  Acc@5: 85.8418 (83.4000)
+Train: 90 [   0/48 (  0%)]  Loss: 5.800 (5.80)  Loss_gt: 2.074 (2.07)  Loss_kd: 2.516 (2.52)  Loss_ofa: 1.209 (1.21) LR: 7.960e-02
+Train: 90 [  47/48 (100%)]  Loss: 5.987 (5.84)  Loss_gt: 2.182 (2.10)  Loss_kd: 2.587 (2.53)  Loss_ofa: 1.218 (1.21) LR: 7.960e-02
+Test: [   0/9]  Time: 1.101 (1.101)  Loss:  1.5811 (1.5811)  Acc@1: 59.8633 (59.8633)  Acc@5: 86.4258 (86.4258)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.5020 (1.5799)  Acc@1: 59.8214 (58.6600)  Acc@5: 87.3724 (86.1200)
+Train: 91 [   0/48 (  0%)]  Loss: 5.659 (5.66)  Loss_gt: 2.015 (2.02)  Loss_kd: 2.462 (2.46)  Loss_ofa: 1.183 (1.18) LR: 7.917e-02
+Train: 91 [  47/48 (100%)]  Loss: 5.973 (5.83)  Loss_gt: 2.193 (2.10)  Loss_kd: 2.565 (2.53)  Loss_ofa: 1.216 (1.20) LR: 7.917e-02
+Test: [   0/9]  Time: 1.126 (1.126)  Loss:  1.9180 (1.9180)  Acc@1: 52.1484 (52.1484)  Acc@5: 79.2969 (79.2969)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.8105 (1.9122)  Acc@1: 54.0816 (51.8200)  Acc@5: 80.7398 (79.3000)
+Train: 92 [   0/48 (  0%)]  Loss: 5.834 (5.83)  Loss_gt: 2.094 (2.09)  Loss_kd: 2.538 (2.54)  Loss_ofa: 1.202 (1.20) LR: 7.875e-02
+Train: 92 [  47/48 (100%)]  Loss: 5.935 (5.82)  Loss_gt: 2.149 (2.10)  Loss_kd: 2.567 (2.52)  Loss_ofa: 1.219 (1.20) LR: 7.875e-02
+Test: [   0/9]  Time: 1.084 (1.084)  Loss:  1.6250 (1.6250)  Acc@1: 59.1797 (59.1797)  Acc@5: 84.6680 (84.6680)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.6006 (1.5800)  Acc@1: 59.5663 (59.9500)  Acc@5: 85.8418 (86.3300)
+Train: 93 [   0/48 (  0%)]  Loss: 5.923 (5.92)  Loss_gt: 2.131 (2.13)  Loss_kd: 2.571 (2.57)  Loss_ofa: 1.222 (1.22) LR: 7.832e-02
+Train: 93 [  47/48 (100%)]  Loss: 5.807 (5.80)  Loss_gt: 2.091 (2.09)  Loss_kd: 2.511 (2.51)  Loss_ofa: 1.206 (1.20) LR: 7.832e-02
+Test: [   0/9]  Time: 1.007 (1.007)  Loss:  1.5361 (1.5361)  Acc@1: 61.1328 (61.1328)  Acc@5: 87.1094 (87.1094)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.4600 (1.5459)  Acc@1: 63.0102 (60.0700)  Acc@5: 88.3929 (86.8100)
+Train: 94 [   0/48 (  0%)]  Loss: 5.845 (5.84)  Loss_gt: 2.088 (2.09)  Loss_kd: 2.547 (2.55)  Loss_ofa: 1.210 (1.21) LR: 7.789e-02
+Train: 94 [  47/48 (100%)]  Loss: 5.716 (5.82)  Loss_gt: 2.043 (2.10)  Loss_kd: 2.489 (2.52)  Loss_ofa: 1.184 (1.20) LR: 7.789e-02
+Test: [   0/9]  Time: 1.052 (1.052)  Loss:  1.6094 (1.6094)  Acc@1: 61.1328 (61.1328)  Acc@5: 85.7422 (85.7422)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.5400 (1.6129)  Acc@1: 61.4796 (59.4000)  Acc@5: 86.8622 (85.8300)
+Train: 95 [   0/48 (  0%)]  Loss: 5.564 (5.56)  Loss_gt: 1.967 (1.97)  Loss_kd: 2.421 (2.42)  Loss_ofa: 1.176 (1.18) LR: 7.746e-02
+Train: 95 [  47/48 (100%)]  Loss: 5.781 (5.80)  Loss_gt: 2.073 (2.08)  Loss_kd: 2.517 (2.51)  Loss_ofa: 1.192 (1.20) LR: 7.746e-02
+Test: [   0/9]  Time: 1.062 (1.062)  Loss:  1.7959 (1.7959)  Acc@1: 55.9570 (55.9570)  Acc@5: 82.2266 (82.2266)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.7578 (1.7702)  Acc@1: 54.5918 (54.8300)  Acc@5: 83.9286 (83.4100)
+Train: 96 [   0/48 (  0%)]  Loss: 5.782 (5.78)  Loss_gt: 2.075 (2.08)  Loss_kd: 2.517 (2.52)  Loss_ofa: 1.190 (1.19) LR: 7.702e-02
+Train: 96 [  47/48 (100%)]  Loss: 5.940 (5.80)  Loss_gt: 2.150 (2.08)  Loss_kd: 2.585 (2.51)  Loss_ofa: 1.205 (1.20) LR: 7.702e-02
+Test: [   0/9]  Time: 1.088 (1.088)  Loss:  1.5723 (1.5723)  Acc@1: 61.0352 (61.0352)  Acc@5: 85.8398 (85.8398)
+Test: [   9/9]  Time: 0.059 (0.180)  Loss:  1.4824 (1.5670)  Acc@1: 62.2449 (60.2400)  Acc@5: 88.0102 (86.2300)
+Train: 97 [   0/48 (  0%)]  Loss: 5.684 (5.68)  Loss_gt: 2.037 (2.04)  Loss_kd: 2.464 (2.46)  Loss_ofa: 1.183 (1.18) LR: 7.658e-02
+Train: 97 [  47/48 (100%)]  Loss: 5.820 (5.80)  Loss_gt: 2.092 (2.09)  Loss_kd: 2.521 (2.52)  Loss_ofa: 1.206 (1.20) LR: 7.658e-02
+Test: [   0/9]  Time: 1.120 (1.120)  Loss:  1.5811 (1.5811)  Acc@1: 59.5703 (59.5703)  Acc@5: 86.7188 (86.7188)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.4180 (1.5279)  Acc@1: 63.1378 (60.4500)  Acc@5: 88.1378 (86.8600)
+Train: 98 [   0/48 (  0%)]  Loss: 5.710 (5.71)  Loss_gt: 2.029 (2.03)  Loss_kd: 2.485 (2.48)  Loss_ofa: 1.196 (1.20) LR: 7.614e-02
+Train: 98 [  47/48 (100%)]  Loss: 5.793 (5.78)  Loss_gt: 2.084 (2.08)  Loss_kd: 2.505 (2.51)  Loss_ofa: 1.205 (1.20) LR: 7.614e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  1.5107 (1.5107)  Acc@1: 61.9141 (61.9141)  Acc@5: 86.9141 (86.9141)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.3828 (1.4809)  Acc@1: 64.7959 (61.6600)  Acc@5: 88.0102 (87.7300)
+Train: 99 [   0/48 (  0%)]  Loss: 5.807 (5.81)  Loss_gt: 2.084 (2.08)  Loss_kd: 2.524 (2.52)  Loss_ofa: 1.199 (1.20) LR: 7.570e-02
+Train: 99 [  47/48 (100%)]  Loss: 5.877 (5.78)  Loss_gt: 2.110 (2.08)  Loss_kd: 2.563 (2.51)  Loss_ofa: 1.204 (1.20) LR: 7.570e-02
+Test: [   0/9]  Time: 1.136 (1.136)  Loss:  2.1660 (2.1660)  Acc@1: 47.7539 (47.7539)  Acc@5: 76.2695 (76.2695)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  2.0098 (2.1162)  Acc@1: 50.0000 (47.4800)  Acc@5: 77.8061 (76.7400)
+Train: 100 [   0/48 (  0%)]  Loss: 5.802 (5.80)  Loss_gt: 2.086 (2.09)  Loss_kd: 2.518 (2.52)  Loss_ofa: 1.198 (1.20) LR: 7.525e-02
+Train: 100 [  47/48 (100%)]  Loss: 5.855 (5.76)  Loss_gt: 2.124 (2.07)  Loss_kd: 2.526 (2.50)  Loss_ofa: 1.204 (1.19) LR: 7.525e-02
+Test: [   0/9]  Time: 1.112 (1.112)  Loss:  1.5645 (1.5645)  Acc@1: 59.8633 (59.8633)  Acc@5: 86.1328 (86.1328)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.4883 (1.5625)  Acc@1: 61.2245 (59.0000)  Acc@5: 87.5000 (86.5800)
+Train: 101 [   0/48 (  0%)]  Loss: 5.654 (5.65)  Loss_gt: 1.997 (2.00)  Loss_kd: 2.486 (2.49)  Loss_ofa: 1.172 (1.17) LR: 7.480e-02
+Train: 101 [  47/48 (100%)]  Loss: 5.779 (5.75)  Loss_gt: 2.079 (2.06)  Loss_kd: 2.502 (2.50)  Loss_ofa: 1.198 (1.19) LR: 7.480e-02
+Test: [   0/9]  Time: 1.053 (1.053)  Loss:  1.6533 (1.6533)  Acc@1: 58.5938 (58.5938)  Acc@5: 84.9609 (84.9609)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.5752 (1.6504)  Acc@1: 60.2041 (57.8500)  Acc@5: 88.5204 (85.8200)
+Train: 102 [   0/48 (  0%)]  Loss: 5.633 (5.63)  Loss_gt: 1.991 (1.99)  Loss_kd: 2.466 (2.47)  Loss_ofa: 1.177 (1.18) LR: 7.435e-02
+Train: 102 [  47/48 (100%)]  Loss: 5.814 (5.75)  Loss_gt: 2.085 (2.06)  Loss_kd: 2.537 (2.50)  Loss_ofa: 1.192 (1.19) LR: 7.435e-02
+Test: [   0/9]  Time: 1.101 (1.101)  Loss:  1.6543 (1.6543)  Acc@1: 60.6445 (60.6445)  Acc@5: 84.8633 (84.8633)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.6113 (1.7201)  Acc@1: 60.8418 (57.8000)  Acc@5: 84.6939 (83.9100)
+Train: 103 [   0/48 (  0%)]  Loss: 5.803 (5.80)  Loss_gt: 2.072 (2.07)  Loss_kd: 2.528 (2.53)  Loss_ofa: 1.202 (1.20) LR: 7.389e-02
+Train: 103 [  47/48 (100%)]  Loss: 5.684 (5.75)  Loss_gt: 2.043 (2.06)  Loss_kd: 2.462 (2.50)  Loss_ofa: 1.179 (1.19) LR: 7.389e-02
+Test: [   0/9]  Time: 1.133 (1.133)  Loss:  1.5977 (1.5977)  Acc@1: 60.9375 (60.9375)  Acc@5: 84.8633 (84.8633)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.5156 (1.5988)  Acc@1: 61.0969 (59.3600)  Acc@5: 88.0102 (86.2200)
+Train: 104 [   0/48 (  0%)]  Loss: 5.644 (5.64)  Loss_gt: 2.004 (2.00)  Loss_kd: 2.461 (2.46)  Loss_ofa: 1.180 (1.18) LR: 7.343e-02
+Train: 104 [  47/48 (100%)]  Loss: 5.691 (5.75)  Loss_gt: 2.047 (2.06)  Loss_kd: 2.462 (2.50)  Loss_ofa: 1.182 (1.19) LR: 7.343e-02
+Test: [   0/9]  Time: 1.080 (1.080)  Loss:  1.5488 (1.5488)  Acc@1: 59.4727 (59.4727)  Acc@5: 86.0352 (86.0352)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.4102 (1.5105)  Acc@1: 64.2857 (60.2500)  Acc@5: 88.3929 (87.4300)
+Train: 105 [   0/48 (  0%)]  Loss: 5.669 (5.67)  Loss_gt: 2.001 (2.00)  Loss_kd: 2.476 (2.48)  Loss_ofa: 1.191 (1.19) LR: 7.297e-02
+Train: 105 [  47/48 (100%)]  Loss: 5.787 (5.74)  Loss_gt: 2.070 (2.06)  Loss_kd: 2.527 (2.49)  Loss_ofa: 1.189 (1.19) LR: 7.297e-02
+Test: [   0/9]  Time: 1.110 (1.110)  Loss:  1.6758 (1.6758)  Acc@1: 56.8359 (56.8359)  Acc@5: 84.2773 (84.2773)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.5723 (1.6560)  Acc@1: 59.8214 (57.2400)  Acc@5: 86.4796 (85.0300)
+Train: 106 [   0/48 (  0%)]  Loss: 5.529 (5.53)  Loss_gt: 1.928 (1.93)  Loss_kd: 2.427 (2.43)  Loss_ofa: 1.173 (1.17) LR: 7.251e-02
+Train: 106 [  47/48 (100%)]  Loss: 5.926 (5.73)  Loss_gt: 2.168 (2.05)  Loss_kd: 2.556 (2.49)  Loss_ofa: 1.202 (1.19) LR: 7.251e-02
+Test: [   0/9]  Time: 1.113 (1.113)  Loss:  1.8682 (1.8682)  Acc@1: 53.7109 (53.7109)  Acc@5: 80.0781 (80.0781)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.7305 (1.8103)  Acc@1: 56.1224 (55.3000)  Acc@5: 83.4184 (82.2800)
+Train: 107 [   0/48 (  0%)]  Loss: 5.681 (5.68)  Loss_gt: 2.013 (2.01)  Loss_kd: 2.488 (2.49)  Loss_ofa: 1.180 (1.18) LR: 7.204e-02
+Train: 107 [  47/48 (100%)]  Loss: 5.787 (5.70)  Loss_gt: 2.064 (2.04)  Loss_kd: 2.535 (2.48)  Loss_ofa: 1.188 (1.18) LR: 7.204e-02
+Test: [   0/9]  Time: 1.036 (1.036)  Loss:  1.5273 (1.5273)  Acc@1: 62.0117 (62.0117)  Acc@5: 87.3047 (87.3047)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.4766 (1.5417)  Acc@1: 63.9031 (61.4000)  Acc@5: 87.5000 (87.2100)
+Train: 108 [   0/48 (  0%)]  Loss: 5.543 (5.54)  Loss_gt: 1.968 (1.97)  Loss_kd: 2.417 (2.42)  Loss_ofa: 1.158 (1.16) LR: 7.158e-02
+Train: 108 [  47/48 (100%)]  Loss: 5.768 (5.71)  Loss_gt: 2.072 (2.04)  Loss_kd: 2.508 (2.49)  Loss_ofa: 1.188 (1.19) LR: 7.158e-02
+Test: [   0/9]  Time: 0.993 (0.993)  Loss:  1.6494 (1.6494)  Acc@1: 59.5703 (59.5703)  Acc@5: 86.2305 (86.2305)
+Test: [   9/9]  Time: 0.058 (0.176)  Loss:  1.5039 (1.6018)  Acc@1: 62.8827 (60.0500)  Acc@5: 86.9898 (85.8800)
+Train: 109 [   0/48 (  0%)]  Loss: 5.699 (5.70)  Loss_gt: 2.017 (2.02)  Loss_kd: 2.492 (2.49)  Loss_ofa: 1.190 (1.19) LR: 7.111e-02
+Train: 109 [  47/48 (100%)]  Loss: 5.743 (5.70)  Loss_gt: 2.072 (2.03)  Loss_kd: 2.491 (2.48)  Loss_ofa: 1.180 (1.18) LR: 7.111e-02
+Test: [   0/9]  Time: 0.983 (0.983)  Loss:  1.5176 (1.5176)  Acc@1: 60.7422 (60.7422)  Acc@5: 87.0117 (87.0117)
+Test: [   9/9]  Time: 0.058 (0.169)  Loss:  1.5186 (1.5811)  Acc@1: 60.2041 (59.1900)  Acc@5: 86.9898 (86.3400)
+Train: 110 [   0/48 (  0%)]  Loss: 5.621 (5.62)  Loss_gt: 1.998 (2.00)  Loss_kd: 2.445 (2.45)  Loss_ofa: 1.178 (1.18) LR: 7.063e-02
+Train: 110 [  47/48 (100%)]  Loss: 5.778 (5.70)  Loss_gt: 2.066 (2.04)  Loss_kd: 2.516 (2.48)  Loss_ofa: 1.196 (1.18) LR: 7.063e-02
+Test: [   0/9]  Time: 1.048 (1.048)  Loss:  1.5918 (1.5918)  Acc@1: 60.7422 (60.7422)  Acc@5: 83.3008 (83.3008)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.5156 (1.5359)  Acc@1: 62.5000 (59.7800)  Acc@5: 85.5867 (86.3700)
+Train: 111 [   0/48 (  0%)]  Loss: 5.703 (5.70)  Loss_gt: 2.025 (2.02)  Loss_kd: 2.484 (2.48)  Loss_ofa: 1.195 (1.19) LR: 7.016e-02
+Train: 111 [  47/48 (100%)]  Loss: 5.706 (5.70)  Loss_gt: 2.067 (2.03)  Loss_kd: 2.470 (2.48)  Loss_ofa: 1.168 (1.18) LR: 7.016e-02
+Test: [   0/9]  Time: 0.994 (0.994)  Loss:  1.5098 (1.5098)  Acc@1: 62.6953 (62.6953)  Acc@5: 86.9141 (86.9141)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  1.4424 (1.4839)  Acc@1: 62.2449 (62.4300)  Acc@5: 87.7551 (88.1000)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-111.pth.tar', 62.42999984130859)
+
+Train: 112 [   0/48 (  0%)]  Loss: 5.703 (5.70)  Loss_gt: 2.019 (2.02)  Loss_kd: 2.503 (2.50)  Loss_ofa: 1.181 (1.18) LR: 6.968e-02
+Train: 112 [  47/48 (100%)]  Loss: 5.856 (5.70)  Loss_gt: 2.113 (2.03)  Loss_kd: 2.544 (2.48)  Loss_ofa: 1.198 (1.18) LR: 6.968e-02
+Test: [   0/9]  Time: 1.040 (1.040)  Loss:  1.4707 (1.4707)  Acc@1: 63.3789 (63.3789)  Acc@5: 85.7422 (85.7422)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.3770 (1.4445)  Acc@1: 66.5816 (63.7100)  Acc@5: 89.6684 (88.4700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-112.pth.tar', 63.710000146484376)
+
+Train: 113 [   0/48 (  0%)]  Loss: 5.678 (5.68)  Loss_gt: 2.022 (2.02)  Loss_kd: 2.473 (2.47)  Loss_ofa: 1.183 (1.18) LR: 6.920e-02
+Train: 113 [  47/48 (100%)]  Loss: 5.788 (5.69)  Loss_gt: 2.062 (2.03)  Loss_kd: 2.531 (2.48)  Loss_ofa: 1.195 (1.18) LR: 6.920e-02
+Test: [   0/9]  Time: 1.046 (1.046)  Loss:  1.5791 (1.5791)  Acc@1: 60.6445 (60.6445)  Acc@5: 86.4258 (86.4258)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.5654 (1.5975)  Acc@1: 59.1837 (59.4400)  Acc@5: 86.7347 (86.1800)
+Train: 114 [   0/48 (  0%)]  Loss: 5.542 (5.54)  Loss_gt: 1.957 (1.96)  Loss_kd: 2.420 (2.42)  Loss_ofa: 1.165 (1.16) LR: 6.872e-02
+Train: 114 [  47/48 (100%)]  Loss: 5.655 (5.67)  Loss_gt: 1.999 (2.02)  Loss_kd: 2.478 (2.47)  Loss_ofa: 1.177 (1.18) LR: 6.872e-02
+Test: [   0/9]  Time: 1.077 (1.077)  Loss:  1.9238 (1.9238)  Acc@1: 51.6602 (51.6602)  Acc@5: 79.4922 (79.4922)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.8145 (1.8872)  Acc@1: 55.7398 (51.7900)  Acc@5: 81.2500 (80.7900)
+Train: 115 [   0/48 (  0%)]  Loss: 5.710 (5.71)  Loss_gt: 2.022 (2.02)  Loss_kd: 2.490 (2.49)  Loss_ofa: 1.199 (1.20) LR: 6.824e-02
+Train: 115 [  47/48 (100%)]  Loss: 5.695 (5.67)  Loss_gt: 2.042 (2.02)  Loss_kd: 2.477 (2.47)  Loss_ofa: 1.176 (1.18) LR: 6.824e-02
+Test: [   0/9]  Time: 1.011 (1.011)  Loss:  1.3770 (1.3770)  Acc@1: 67.5781 (67.5781)  Acc@5: 89.8438 (89.8438)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.3145 (1.3506)  Acc@1: 66.1990 (65.7600)  Acc@5: 90.9439 (90.3300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-115.pth.tar', 65.759999609375)
+
+Train: 116 [   0/48 (  0%)]  Loss: 5.499 (5.50)  Loss_gt: 1.931 (1.93)  Loss_kd: 2.411 (2.41)  Loss_ofa: 1.156 (1.16) LR: 6.775e-02
+Train: 116 [  47/48 (100%)]  Loss: 5.650 (5.65)  Loss_gt: 2.017 (2.01)  Loss_kd: 2.447 (2.46)  Loss_ofa: 1.186 (1.18) LR: 6.775e-02
+Test: [   0/9]  Time: 0.994 (0.994)  Loss:  1.5312 (1.5312)  Acc@1: 62.3047 (62.3047)  Acc@5: 85.2539 (85.2539)
+Test: [   9/9]  Time: 0.058 (0.170)  Loss:  1.5010 (1.5481)  Acc@1: 60.2041 (59.8500)  Acc@5: 87.2449 (86.2300)
+Train: 117 [   0/48 (  0%)]  Loss: 5.632 (5.63)  Loss_gt: 1.984 (1.98)  Loss_kd: 2.470 (2.47)  Loss_ofa: 1.178 (1.18) LR: 6.727e-02
+Train: 117 [  47/48 (100%)]  Loss: 5.733 (5.65)  Loss_gt: 2.063 (2.01)  Loss_kd: 2.490 (2.47)  Loss_ofa: 1.181 (1.18) LR: 6.727e-02
+Test: [   0/9]  Time: 1.010 (1.010)  Loss:  1.4814 (1.4814)  Acc@1: 64.6484 (64.6484)  Acc@5: 87.5000 (87.5000)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.4521 (1.4874)  Acc@1: 65.3061 (63.0800)  Acc@5: 86.8622 (87.6400)
+Train: 118 [   0/48 (  0%)]  Loss: 5.627 (5.63)  Loss_gt: 1.988 (1.99)  Loss_kd: 2.454 (2.45)  Loss_ofa: 1.185 (1.18) LR: 6.678e-02
+Train: 118 [  47/48 (100%)]  Loss: 5.663 (5.65)  Loss_gt: 2.037 (2.01)  Loss_kd: 2.457 (2.46)  Loss_ofa: 1.170 (1.18) LR: 6.678e-02
+Test: [   0/9]  Time: 1.023 (1.023)  Loss:  1.4932 (1.4932)  Acc@1: 62.5000 (62.5000)  Acc@5: 85.7422 (85.7422)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.4297 (1.4624)  Acc@1: 63.7755 (61.7900)  Acc@5: 89.0306 (87.9400)
+Train: 119 [   0/48 (  0%)]  Loss: 5.638 (5.64)  Loss_gt: 1.983 (1.98)  Loss_kd: 2.478 (2.48)  Loss_ofa: 1.177 (1.18) LR: 6.629e-02
+Train: 119 [  47/48 (100%)]  Loss: 5.734 (5.63)  Loss_gt: 2.032 (1.99)  Loss_kd: 2.518 (2.46)  Loss_ofa: 1.183 (1.18) LR: 6.629e-02
+Test: [   0/9]  Time: 1.004 (1.004)  Loss:  1.5049 (1.5049)  Acc@1: 62.6953 (62.6953)  Acc@5: 86.6211 (86.6211)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.5039 (1.5141)  Acc@1: 61.0969 (61.5000)  Acc@5: 86.9898 (87.3800)
+Train: 120 [   0/48 (  0%)]  Loss: 5.484 (5.48)  Loss_gt: 1.932 (1.93)  Loss_kd: 2.396 (2.40)  Loss_ofa: 1.156 (1.16) LR: 6.580e-02
+Train: 120 [  47/48 (100%)]  Loss: 5.679 (5.63)  Loss_gt: 2.027 (2.00)  Loss_kd: 2.477 (2.46)  Loss_ofa: 1.175 (1.18) LR: 6.580e-02
+Test: [   0/9]  Time: 1.013 (1.013)  Loss:  1.6982 (1.6982)  Acc@1: 58.3008 (58.3008)  Acc@5: 83.3008 (83.3008)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.6074 (1.6933)  Acc@1: 59.5663 (57.7200)  Acc@5: 86.3520 (84.7100)
+Train: 121 [   0/48 (  0%)]  Loss: 5.647 (5.65)  Loss_gt: 1.996 (2.00)  Loss_kd: 2.474 (2.47)  Loss_ofa: 1.177 (1.18) LR: 6.530e-02
+Train: 121 [  47/48 (100%)]  Loss: 5.662 (5.64)  Loss_gt: 2.025 (2.00)  Loss_kd: 2.464 (2.46)  Loss_ofa: 1.173 (1.18) LR: 6.530e-02
+Test: [   0/9]  Time: 0.959 (0.959)  Loss:  1.6025 (1.6025)  Acc@1: 59.1797 (59.1797)  Acc@5: 84.0820 (84.0820)
+Test: [   9/9]  Time: 0.058 (0.167)  Loss:  1.5020 (1.5518)  Acc@1: 63.5204 (60.1400)  Acc@5: 86.7347 (86.1500)
+Train: 122 [   0/48 (  0%)]  Loss: 5.627 (5.63)  Loss_gt: 1.991 (1.99)  Loss_kd: 2.455 (2.46)  Loss_ofa: 1.180 (1.18) LR: 6.481e-02
+Train: 122 [  47/48 (100%)]  Loss: 5.655 (5.63)  Loss_gt: 2.014 (2.00)  Loss_kd: 2.465 (2.46)  Loss_ofa: 1.175 (1.18) LR: 6.481e-02
+Test: [   0/9]  Time: 1.046 (1.046)  Loss:  1.5576 (1.5576)  Acc@1: 61.1328 (61.1328)  Acc@5: 86.3281 (86.3281)
+Test: [   9/9]  Time: 0.059 (0.176)  Loss:  1.4648 (1.5223)  Acc@1: 63.9031 (62.2500)  Acc@5: 89.0306 (87.6700)
+Train: 123 [   0/48 (  0%)]  Loss: 5.597 (5.60)  Loss_gt: 1.956 (1.96)  Loss_kd: 2.460 (2.46)  Loss_ofa: 1.181 (1.18) LR: 6.431e-02
+Train: 123 [  47/48 (100%)]  Loss: 5.826 (5.60)  Loss_gt: 2.120 (1.98)  Loss_kd: 2.519 (2.45)  Loss_ofa: 1.187 (1.17) LR: 6.431e-02
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  1.3828 (1.3828)  Acc@1: 63.4766 (63.4766)  Acc@5: 88.3789 (88.3789)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.3232 (1.3686)  Acc@1: 64.2857 (63.7900)  Acc@5: 90.3061 (89.3100)
+Train: 124 [   0/48 (  0%)]  Loss: 5.593 (5.59)  Loss_gt: 1.993 (1.99)  Loss_kd: 2.431 (2.43)  Loss_ofa: 1.169 (1.17) LR: 6.381e-02
+Train: 124 [  47/48 (100%)]  Loss: 5.621 (5.60)  Loss_gt: 2.010 (1.98)  Loss_kd: 2.450 (2.45)  Loss_ofa: 1.162 (1.17) LR: 6.381e-02
+Test: [   0/9]  Time: 1.132 (1.132)  Loss:  1.6650 (1.6650)  Acc@1: 60.0586 (60.0586)  Acc@5: 85.9375 (85.9375)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.6133 (1.6522)  Acc@1: 59.4388 (58.8700)  Acc@5: 86.8622 (85.9800)
+Train: 125 [   0/48 (  0%)]  Loss: 5.584 (5.58)  Loss_gt: 1.978 (1.98)  Loss_kd: 2.442 (2.44)  Loss_ofa: 1.165 (1.16) LR: 6.331e-02
+Train: 125 [  47/48 (100%)]  Loss: 5.618 (5.60)  Loss_gt: 2.036 (1.99)  Loss_kd: 2.433 (2.44)  Loss_ofa: 1.149 (1.17) LR: 6.331e-02
+Test: [   0/9]  Time: 1.011 (1.011)  Loss:  1.6504 (1.6504)  Acc@1: 58.3984 (58.3984)  Acc@5: 83.6914 (83.6914)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.5693 (1.6401)  Acc@1: 61.8622 (58.5700)  Acc@5: 85.8418 (84.4200)
+Train: 126 [   0/48 (  0%)]  Loss: 5.360 (5.36)  Loss_gt: 1.865 (1.86)  Loss_kd: 2.348 (2.35)  Loss_ofa: 1.147 (1.15) LR: 6.281e-02
+Train: 126 [  47/48 (100%)]  Loss: 5.601 (5.60)  Loss_gt: 1.987 (1.98)  Loss_kd: 2.436 (2.45)  Loss_ofa: 1.178 (1.17) LR: 6.281e-02
+Test: [   0/9]  Time: 1.262 (1.262)  Loss:  1.6357 (1.6357)  Acc@1: 58.3984 (58.3984)  Acc@5: 83.1055 (83.1055)
+Test: [   9/9]  Time: 0.062 (0.197)  Loss:  1.4473 (1.5333)  Acc@1: 64.2857 (59.8500)  Acc@5: 88.1378 (86.1900)
+Train: 127 [   0/48 (  0%)]  Loss: 5.408 (5.41)  Loss_gt: 1.900 (1.90)  Loss_kd: 2.365 (2.37)  Loss_ofa: 1.143 (1.14) LR: 6.231e-02
+Train: 127 [  47/48 (100%)]  Loss: 5.726 (5.60)  Loss_gt: 2.053 (1.98)  Loss_kd: 2.493 (2.45)  Loss_ofa: 1.180 (1.17) LR: 6.231e-02
+Test: [   0/9]  Time: 1.220 (1.220)  Loss:  1.6084 (1.6084)  Acc@1: 60.5469 (60.5469)  Acc@5: 85.4492 (85.4492)
+Test: [   9/9]  Time: 0.062 (0.200)  Loss:  1.5605 (1.6026)  Acc@1: 60.4592 (59.2300)  Acc@5: 85.9694 (85.2900)
+Train: 128 [   0/48 (  0%)]  Loss: 5.565 (5.56)  Loss_gt: 1.935 (1.93)  Loss_kd: 2.454 (2.45)  Loss_ofa: 1.176 (1.18) LR: 6.180e-02
+Train: 128 [  47/48 (100%)]  Loss: 5.780 (5.58)  Loss_gt: 2.061 (1.97)  Loss_kd: 2.525 (2.44)  Loss_ofa: 1.194 (1.17) LR: 6.180e-02
+Test: [   0/9]  Time: 2.018 (2.018)  Loss:  1.6094 (1.6094)  Acc@1: 59.1797 (59.1797)  Acc@5: 85.1562 (85.1562)
+Test: [   9/9]  Time: 0.059 (0.273)  Loss:  1.4941 (1.5713)  Acc@1: 62.2449 (59.8200)  Acc@5: 88.5204 (87.2600)
+Train: 129 [   0/48 (  0%)]  Loss: 5.534 (5.53)  Loss_gt: 1.946 (1.95)  Loss_kd: 2.428 (2.43)  Loss_ofa: 1.160 (1.16) LR: 6.130e-02
+Train: 129 [  47/48 (100%)]  Loss: 5.459 (5.57)  Loss_gt: 1.913 (1.96)  Loss_kd: 2.389 (2.43)  Loss_ofa: 1.156 (1.17) LR: 6.130e-02
+Test: [   0/9]  Time: 1.166 (1.166)  Loss:  1.4932 (1.4932)  Acc@1: 62.5977 (62.5977)  Acc@5: 86.3281 (86.3281)
+Test: [   9/9]  Time: 0.062 (0.188)  Loss:  1.4258 (1.4972)  Acc@1: 61.7347 (61.2700)  Acc@5: 88.1378 (87.3600)
+Train: 130 [   0/48 (  0%)]  Loss: 5.420 (5.42)  Loss_gt: 1.899 (1.90)  Loss_kd: 2.371 (2.37)  Loss_ofa: 1.149 (1.15) LR: 6.079e-02
+Train: 130 [  47/48 (100%)]  Loss: 5.587 (5.58)  Loss_gt: 1.986 (1.97)  Loss_kd: 2.435 (2.44)  Loss_ofa: 1.166 (1.17) LR: 6.079e-02
+Test: [   0/9]  Time: 1.088 (1.088)  Loss:  1.4648 (1.4648)  Acc@1: 63.5742 (63.5742)  Acc@5: 87.6953 (87.6953)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.4189 (1.4617)  Acc@1: 63.2653 (63.0600)  Acc@5: 88.0102 (87.7300)
+Train: 131 [   0/48 (  0%)]  Loss: 5.608 (5.61)  Loss_gt: 1.972 (1.97)  Loss_kd: 2.462 (2.46)  Loss_ofa: 1.175 (1.17) LR: 6.028e-02
+Train: 131 [  47/48 (100%)]  Loss: 5.609 (5.56)  Loss_gt: 1.965 (1.96)  Loss_kd: 2.468 (2.43)  Loss_ofa: 1.176 (1.16) LR: 6.028e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.5459 (1.5459)  Acc@1: 59.5703 (59.5703)  Acc@5: 86.4258 (86.4258)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.4482 (1.5548)  Acc@1: 63.0102 (60.0600)  Acc@5: 86.2245 (86.5700)
+Train: 132 [   0/48 (  0%)]  Loss: 5.381 (5.38)  Loss_gt: 1.878 (1.88)  Loss_kd: 2.366 (2.37)  Loss_ofa: 1.138 (1.14) LR: 5.978e-02
+Train: 132 [  47/48 (100%)]  Loss: 5.481 (5.52)  Loss_gt: 1.958 (1.94)  Loss_kd: 2.377 (2.41)  Loss_ofa: 1.146 (1.16) LR: 5.978e-02
+Test: [   0/9]  Time: 0.925 (0.925)  Loss:  1.3340 (1.3340)  Acc@1: 66.6992 (66.6992)  Acc@5: 90.2344 (90.2344)
+Test: [   9/9]  Time: 0.062 (0.163)  Loss:  1.3008 (1.3474)  Acc@1: 68.7500 (66.9600)  Acc@5: 91.3265 (90.5600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-132.pth.tar', 66.96)
+
+Train: 133 [   0/48 (  0%)]  Loss: 5.389 (5.39)  Loss_gt: 1.888 (1.89)  Loss_kd: 2.354 (2.35)  Loss_ofa: 1.147 (1.15) LR: 5.927e-02
+Train: 133 [  47/48 (100%)]  Loss: 5.662 (5.55)  Loss_gt: 2.008 (1.96)  Loss_kd: 2.471 (2.43)  Loss_ofa: 1.183 (1.16) LR: 5.927e-02
+Test: [   0/9]  Time: 1.041 (1.041)  Loss:  1.6865 (1.6865)  Acc@1: 57.8125 (57.8125)  Acc@5: 83.2031 (83.2031)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.5684 (1.6316)  Acc@1: 59.3112 (58.7900)  Acc@5: 86.6071 (85.4200)
+Train: 134 [   0/48 (  0%)]  Loss: 5.521 (5.52)  Loss_gt: 1.941 (1.94)  Loss_kd: 2.416 (2.42)  Loss_ofa: 1.163 (1.16) LR: 5.876e-02
+Train: 134 [  47/48 (100%)]  Loss: 5.626 (5.54)  Loss_gt: 1.996 (1.95)  Loss_kd: 2.452 (2.43)  Loss_ofa: 1.178 (1.16) LR: 5.876e-02
+Test: [   0/9]  Time: 1.094 (1.094)  Loss:  1.7754 (1.7754)  Acc@1: 56.0547 (56.0547)  Acc@5: 83.0078 (83.0078)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.7197 (1.7862)  Acc@1: 56.2500 (55.5600)  Acc@5: 85.9694 (84.1100)
+Train: 135 [   0/48 (  0%)]  Loss: 5.599 (5.60)  Loss_gt: 1.972 (1.97)  Loss_kd: 2.466 (2.47)  Loss_ofa: 1.161 (1.16) LR: 5.824e-02
+Train: 135 [  47/48 (100%)]  Loss: 5.659 (5.52)  Loss_gt: 2.012 (1.94)  Loss_kd: 2.474 (2.42)  Loss_ofa: 1.173 (1.16) LR: 5.824e-02
+Test: [   0/9]  Time: 1.113 (1.113)  Loss:  1.6357 (1.6357)  Acc@1: 57.3242 (57.3242)  Acc@5: 84.9609 (84.9609)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.5283 (1.6204)  Acc@1: 61.8622 (59.1200)  Acc@5: 85.8418 (85.3400)
+Train: 136 [   0/48 (  0%)]  Loss: 5.472 (5.47)  Loss_gt: 1.907 (1.91)  Loss_kd: 2.403 (2.40)  Loss_ofa: 1.162 (1.16) LR: 5.773e-02
+Train: 136 [  47/48 (100%)]  Loss: 5.497 (5.52)  Loss_gt: 1.926 (1.94)  Loss_kd: 2.417 (2.42)  Loss_ofa: 1.155 (1.16) LR: 5.773e-02
+Test: [   0/9]  Time: 1.090 (1.090)  Loss:  1.5215 (1.5215)  Acc@1: 66.2109 (66.2109)  Acc@5: 86.9141 (86.9141)
+Test: [   9/9]  Time: 0.061 (0.180)  Loss:  1.4688 (1.5154)  Acc@1: 64.5408 (63.2800)  Acc@5: 88.2653 (88.3100)
+Train: 137 [   0/48 (  0%)]  Loss: 5.477 (5.48)  Loss_gt: 1.896 (1.90)  Loss_kd: 2.417 (2.42)  Loss_ofa: 1.164 (1.16) LR: 5.722e-02
+Train: 137 [  47/48 (100%)]  Loss: 5.443 (5.50)  Loss_gt: 1.915 (1.93)  Loss_kd: 2.378 (2.41)  Loss_ofa: 1.150 (1.16) LR: 5.722e-02
+Test: [   0/9]  Time: 1.059 (1.059)  Loss:  1.6182 (1.6182)  Acc@1: 61.0352 (61.0352)  Acc@5: 85.0586 (85.0586)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.5498 (1.6112)  Acc@1: 61.6071 (59.6000)  Acc@5: 88.6480 (85.8000)
+Train: 138 [   0/48 (  0%)]  Loss: 5.454 (5.45)  Loss_gt: 1.878 (1.88)  Loss_kd: 2.414 (2.41)  Loss_ofa: 1.162 (1.16) LR: 5.670e-02
+Train: 138 [  47/48 (100%)]  Loss: 5.462 (5.49)  Loss_gt: 1.942 (1.92)  Loss_kd: 2.380 (2.41)  Loss_ofa: 1.140 (1.16) LR: 5.670e-02
+Test: [   0/9]  Time: 1.042 (1.042)  Loss:  1.5332 (1.5332)  Acc@1: 60.1562 (60.1562)  Acc@5: 85.1562 (85.1562)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.4170 (1.5012)  Acc@1: 63.6480 (61.1100)  Acc@5: 87.7551 (86.7300)
+Train: 139 [   0/48 (  0%)]  Loss: 5.536 (5.54)  Loss_gt: 1.939 (1.94)  Loss_kd: 2.427 (2.43)  Loss_ofa: 1.171 (1.17) LR: 5.619e-02
+Train: 139 [  47/48 (100%)]  Loss: 5.505 (5.50)  Loss_gt: 1.935 (1.93)  Loss_kd: 2.413 (2.41)  Loss_ofa: 1.156 (1.16) LR: 5.619e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.4639 (1.4639)  Acc@1: 63.4766 (63.4766)  Acc@5: 87.3047 (87.3047)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.4277 (1.4548)  Acc@1: 63.3929 (62.4900)  Acc@5: 89.0306 (88.4200)
+Train: 140 [   0/48 (  0%)]  Loss: 5.418 (5.42)  Loss_gt: 1.896 (1.90)  Loss_kd: 2.372 (2.37)  Loss_ofa: 1.149 (1.15) LR: 5.567e-02
+Train: 140 [  47/48 (100%)]  Loss: 5.535 (5.48)  Loss_gt: 1.944 (1.92)  Loss_kd: 2.435 (2.41)  Loss_ofa: 1.155 (1.16) LR: 5.567e-02
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  1.2656 (1.2656)  Acc@1: 68.4570 (68.4570)  Acc@5: 89.1602 (89.1602)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.1699 (1.2702)  Acc@1: 69.6429 (66.7800)  Acc@5: 91.8367 (89.9800)
+Train: 141 [   0/48 (  0%)]  Loss: 5.386 (5.39)  Loss_gt: 1.852 (1.85)  Loss_kd: 2.383 (2.38)  Loss_ofa: 1.151 (1.15) LR: 5.516e-02
+Train: 141 [  47/48 (100%)]  Loss: 5.617 (5.49)  Loss_gt: 1.981 (1.92)  Loss_kd: 2.471 (2.41)  Loss_ofa: 1.165 (1.16) LR: 5.516e-02
+Test: [   0/9]  Time: 1.001 (1.001)  Loss:  1.4688 (1.4688)  Acc@1: 61.4258 (61.4258)  Acc@5: 87.6953 (87.6953)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.4043 (1.4709)  Acc@1: 63.3929 (61.7200)  Acc@5: 89.4133 (88.4600)
+Train: 142 [   0/48 (  0%)]  Loss: 5.426 (5.43)  Loss_gt: 1.865 (1.87)  Loss_kd: 2.405 (2.40)  Loss_ofa: 1.156 (1.16) LR: 5.464e-02
+Train: 142 [  47/48 (100%)]  Loss: 5.743 (5.47)  Loss_gt: 2.038 (1.91)  Loss_kd: 2.511 (2.40)  Loss_ofa: 1.194 (1.16) LR: 5.464e-02
+Test: [   0/9]  Time: 1.071 (1.071)  Loss:  1.4160 (1.4160)  Acc@1: 63.8672 (63.8672)  Acc@5: 87.4023 (87.4023)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.3115 (1.4015)  Acc@1: 65.6888 (64.0200)  Acc@5: 89.9235 (88.5200)
+Train: 143 [   0/48 (  0%)]  Loss: 5.498 (5.50)  Loss_gt: 1.936 (1.94)  Loss_kd: 2.409 (2.41)  Loss_ofa: 1.153 (1.15) LR: 5.413e-02
+Train: 143 [  47/48 (100%)]  Loss: 5.582 (5.47)  Loss_gt: 1.996 (1.91)  Loss_kd: 2.435 (2.40)  Loss_ofa: 1.151 (1.15) LR: 5.413e-02
+Test: [   0/9]  Time: 1.061 (1.061)  Loss:  1.6729 (1.6729)  Acc@1: 58.3008 (58.3008)  Acc@5: 83.5938 (83.5938)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.6064 (1.6508)  Acc@1: 59.6939 (58.0700)  Acc@5: 83.8010 (83.9700)
+Train: 144 [   0/48 (  0%)]  Loss: 5.383 (5.38)  Loss_gt: 1.880 (1.88)  Loss_kd: 2.364 (2.36)  Loss_ofa: 1.139 (1.14) LR: 5.361e-02
+Train: 144 [  47/48 (100%)]  Loss: 5.524 (5.47)  Loss_gt: 1.962 (1.91)  Loss_kd: 2.413 (2.40)  Loss_ofa: 1.148 (1.15) LR: 5.361e-02
+Test: [   0/9]  Time: 1.001 (1.001)  Loss:  1.5781 (1.5781)  Acc@1: 59.9609 (59.9609)  Acc@5: 84.8633 (84.8633)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.5391 (1.6164)  Acc@1: 61.4796 (59.3000)  Acc@5: 86.8622 (85.1500)
+Train: 145 [   0/48 (  0%)]  Loss: 5.387 (5.39)  Loss_gt: 1.882 (1.88)  Loss_kd: 2.366 (2.37)  Loss_ofa: 1.140 (1.14) LR: 5.309e-02
+Train: 145 [  47/48 (100%)]  Loss: 5.480 (5.46)  Loss_gt: 1.927 (1.91)  Loss_kd: 2.404 (2.40)  Loss_ofa: 1.149 (1.15) LR: 5.309e-02
+Test: [   0/9]  Time: 1.076 (1.076)  Loss:  1.5098 (1.5098)  Acc@1: 61.2305 (61.2305)  Acc@5: 86.6211 (86.6211)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.4219 (1.4431)  Acc@1: 64.1582 (62.5000)  Acc@5: 88.1378 (88.5200)
+Train: 146 [   0/48 (  0%)]  Loss: 5.419 (5.42)  Loss_gt: 1.864 (1.86)  Loss_kd: 2.395 (2.40)  Loss_ofa: 1.160 (1.16) LR: 5.257e-02
+Train: 146 [  47/48 (100%)]  Loss: 5.468 (5.46)  Loss_gt: 1.922 (1.91)  Loss_kd: 2.403 (2.40)  Loss_ofa: 1.144 (1.15) LR: 5.257e-02
+Test: [   0/9]  Time: 1.066 (1.066)  Loss:  1.4443 (1.4443)  Acc@1: 66.2109 (66.2109)  Acc@5: 87.8906 (87.8906)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.4775 (1.4699)  Acc@1: 62.1173 (63.3900)  Acc@5: 88.6480 (88.5200)
+Train: 147 [   0/48 (  0%)]  Loss: 5.277 (5.28)  Loss_gt: 1.793 (1.79)  Loss_kd: 2.355 (2.36)  Loss_ofa: 1.128 (1.13) LR: 5.205e-02
+Train: 147 [  47/48 (100%)]  Loss: 5.493 (5.44)  Loss_gt: 1.943 (1.89)  Loss_kd: 2.404 (2.39)  Loss_ofa: 1.146 (1.15) LR: 5.205e-02
+Test: [   0/9]  Time: 1.113 (1.113)  Loss:  1.3994 (1.3994)  Acc@1: 65.4297 (65.4297)  Acc@5: 88.3789 (88.3789)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.3564 (1.3834)  Acc@1: 66.3265 (66.0900)  Acc@5: 89.5408 (89.7800)
+Train: 148 [   0/48 (  0%)]  Loss: 5.241 (5.24)  Loss_gt: 1.803 (1.80)  Loss_kd: 2.318 (2.32)  Loss_ofa: 1.119 (1.12) LR: 5.154e-02
+Train: 148 [  47/48 (100%)]  Loss: 5.499 (5.44)  Loss_gt: 1.933 (1.90)  Loss_kd: 2.416 (2.39)  Loss_ofa: 1.150 (1.15) LR: 5.154e-02
+Test: [   0/9]  Time: 1.123 (1.123)  Loss:  1.4922 (1.4922)  Acc@1: 62.8906 (62.8906)  Acc@5: 87.7930 (87.7930)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.4229 (1.4799)  Acc@1: 65.3061 (62.2300)  Acc@5: 88.6480 (88.1100)
+Train: 149 [   0/48 (  0%)]  Loss: 5.333 (5.33)  Loss_gt: 1.847 (1.85)  Loss_kd: 2.346 (2.35)  Loss_ofa: 1.139 (1.14) LR: 5.102e-02
+Train: 149 [  47/48 (100%)]  Loss: 5.434 (5.44)  Loss_gt: 1.892 (1.90)  Loss_kd: 2.397 (2.39)  Loss_ofa: 1.145 (1.15) LR: 5.102e-02
+Test: [   0/9]  Time: 1.133 (1.133)  Loss:  1.6484 (1.6484)  Acc@1: 58.7891 (58.7891)  Acc@5: 85.0586 (85.0586)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.6406 (1.6405)  Acc@1: 58.1633 (59.3200)  Acc@5: 86.0969 (85.8100)
+Train: 150 [   0/48 (  0%)]  Loss: 5.303 (5.30)  Loss_gt: 1.848 (1.85)  Loss_kd: 2.330 (2.33)  Loss_ofa: 1.125 (1.13) LR: 5.050e-02
+Train: 150 [  47/48 (100%)]  Loss: 5.499 (5.40)  Loss_gt: 1.949 (1.88)  Loss_kd: 2.398 (2.38)  Loss_ofa: 1.152 (1.15) LR: 5.050e-02
+Test: [   0/9]  Time: 1.024 (1.024)  Loss:  1.4521 (1.4521)  Acc@1: 64.5508 (64.5508)  Acc@5: 87.4023 (87.4023)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.3828 (1.4734)  Acc@1: 65.1786 (63.1100)  Acc@5: 89.2857 (88.1400)
+Train: 151 [   0/48 (  0%)]  Loss: 5.354 (5.35)  Loss_gt: 1.844 (1.84)  Loss_kd: 2.375 (2.37)  Loss_ofa: 1.135 (1.14) LR: 4.998e-02
+Train: 151 [  47/48 (100%)]  Loss: 5.498 (5.42)  Loss_gt: 1.939 (1.89)  Loss_kd: 2.399 (2.39)  Loss_ofa: 1.160 (1.15) LR: 4.998e-02
+Test: [   0/9]  Time: 1.038 (1.038)  Loss:  1.8389 (1.8389)  Acc@1: 53.6133 (53.6133)  Acc@5: 81.7383 (81.7383)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.7412 (1.7972)  Acc@1: 55.9949 (54.9500)  Acc@5: 83.1633 (82.9200)
+Train: 152 [   0/48 (  0%)]  Loss: 5.345 (5.34)  Loss_gt: 1.835 (1.84)  Loss_kd: 2.367 (2.37)  Loss_ofa: 1.143 (1.14) LR: 4.946e-02
+Train: 152 [  47/48 (100%)]  Loss: 5.540 (5.40)  Loss_gt: 1.931 (1.87)  Loss_kd: 2.448 (2.38)  Loss_ofa: 1.161 (1.14) LR: 4.946e-02
+Test: [   0/9]  Time: 1.123 (1.123)  Loss:  1.5557 (1.5557)  Acc@1: 59.5703 (59.5703)  Acc@5: 85.3516 (85.3516)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  1.4492 (1.5526)  Acc@1: 63.3929 (60.0600)  Acc@5: 87.3724 (85.7400)
+Train: 153 [   0/48 (  0%)]  Loss: 5.354 (5.35)  Loss_gt: 1.832 (1.83)  Loss_kd: 2.383 (2.38)  Loss_ofa: 1.139 (1.14) LR: 4.895e-02
+Train: 153 [  47/48 (100%)]  Loss: 5.485 (5.40)  Loss_gt: 1.902 (1.87)  Loss_kd: 2.424 (2.38)  Loss_ofa: 1.159 (1.15) LR: 4.895e-02
+Test: [   0/9]  Time: 1.120 (1.120)  Loss:  1.3389 (1.3389)  Acc@1: 67.4805 (67.4805)  Acc@5: 89.3555 (89.3555)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.2695 (1.3344)  Acc@1: 69.5153 (66.6600)  Acc@5: 90.3061 (89.8700)
+Train: 154 [   0/48 (  0%)]  Loss: 5.371 (5.37)  Loss_gt: 1.845 (1.85)  Loss_kd: 2.373 (2.37)  Loss_ofa: 1.153 (1.15) LR: 4.843e-02
+Train: 154 [  47/48 (100%)]  Loss: 5.454 (5.39)  Loss_gt: 1.892 (1.87)  Loss_kd: 2.412 (2.38)  Loss_ofa: 1.150 (1.14) LR: 4.843e-02
+Test: [   0/9]  Time: 1.029 (1.029)  Loss:  1.4277 (1.4277)  Acc@1: 65.7227 (65.7227)  Acc@5: 87.6953 (87.6953)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.3877 (1.4423)  Acc@1: 66.9643 (64.0100)  Acc@5: 88.0102 (88.2700)
+Train: 155 [   0/48 (  0%)]  Loss: 5.347 (5.35)  Loss_gt: 1.843 (1.84)  Loss_kd: 2.367 (2.37)  Loss_ofa: 1.138 (1.14) LR: 4.791e-02
+Train: 155 [  47/48 (100%)]  Loss: 5.470 (5.38)  Loss_gt: 1.898 (1.86)  Loss_kd: 2.411 (2.37)  Loss_ofa: 1.161 (1.14) LR: 4.791e-02
+Test: [   0/9]  Time: 1.055 (1.055)  Loss:  1.4189 (1.4189)  Acc@1: 66.6992 (66.6992)  Acc@5: 88.2812 (88.2812)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.2988 (1.3612)  Acc@1: 68.6224 (66.3500)  Acc@5: 91.0714 (89.9400)
+Train: 156 [   0/48 (  0%)]  Loss: 5.403 (5.40)  Loss_gt: 1.871 (1.87)  Loss_kd: 2.383 (2.38)  Loss_ofa: 1.149 (1.15) LR: 4.739e-02
+Train: 156 [  47/48 (100%)]  Loss: 5.484 (5.37)  Loss_gt: 1.926 (1.86)  Loss_kd: 2.399 (2.37)  Loss_ofa: 1.158 (1.14) LR: 4.739e-02
+Test: [   0/9]  Time: 1.000 (1.000)  Loss:  1.4844 (1.4844)  Acc@1: 62.5977 (62.5977)  Acc@5: 86.0352 (86.0352)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.3691 (1.4368)  Acc@1: 64.1582 (63.1800)  Acc@5: 88.9031 (87.9900)
+Train: 157 [   0/48 (  0%)]  Loss: 5.187 (5.19)  Loss_gt: 1.768 (1.77)  Loss_kd: 2.299 (2.30)  Loss_ofa: 1.120 (1.12) LR: 4.687e-02
+Train: 157 [  47/48 (100%)]  Loss: 5.402 (5.35)  Loss_gt: 1.896 (1.85)  Loss_kd: 2.373 (2.36)  Loss_ofa: 1.133 (1.14) LR: 4.687e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.3408 (1.3408)  Acc@1: 65.9180 (65.9180)  Acc@5: 89.3555 (89.3555)
+Test: [   9/9]  Time: 0.059 (0.179)  Loss:  1.2422 (1.3057)  Acc@1: 68.8775 (66.3700)  Acc@5: 91.5816 (90.5600)
+Train: 158 [   0/48 (  0%)]  Loss: 5.274 (5.27)  Loss_gt: 1.808 (1.81)  Loss_kd: 2.340 (2.34)  Loss_ofa: 1.126 (1.13) LR: 4.636e-02
+Train: 158 [  47/48 (100%)]  Loss: 5.319 (5.36)  Loss_gt: 1.865 (1.85)  Loss_kd: 2.320 (2.37)  Loss_ofa: 1.134 (1.14) LR: 4.636e-02
+Test: [   0/9]  Time: 1.147 (1.147)  Loss:  1.3809 (1.3809)  Acc@1: 66.2109 (66.2109)  Acc@5: 89.0625 (89.0625)
+Test: [   9/9]  Time: 0.059 (0.185)  Loss:  1.3232 (1.3465)  Acc@1: 66.7092 (66.3500)  Acc@5: 90.6888 (90.1200)
+Train: 159 [   0/48 (  0%)]  Loss: 5.384 (5.38)  Loss_gt: 1.842 (1.84)  Loss_kd: 2.394 (2.39)  Loss_ofa: 1.149 (1.15) LR: 4.584e-02
+Train: 159 [  47/48 (100%)]  Loss: 5.396 (5.36)  Loss_gt: 1.876 (1.85)  Loss_kd: 2.368 (2.37)  Loss_ofa: 1.151 (1.14) LR: 4.584e-02
+Test: [   0/9]  Time: 1.046 (1.046)  Loss:  1.5283 (1.5283)  Acc@1: 60.6445 (60.6445)  Acc@5: 86.6211 (86.6211)
+Test: [   9/9]  Time: 0.059 (0.176)  Loss:  1.3867 (1.4982)  Acc@1: 64.6684 (62.2700)  Acc@5: 88.0102 (87.2300)
+Train: 160 [   0/48 (  0%)]  Loss: 5.215 (5.22)  Loss_gt: 1.781 (1.78)  Loss_kd: 2.314 (2.31)  Loss_ofa: 1.120 (1.12) LR: 4.533e-02
+Train: 160 [  47/48 (100%)]  Loss: 5.453 (5.34)  Loss_gt: 1.874 (1.84)  Loss_kd: 2.427 (2.36)  Loss_ofa: 1.153 (1.14) LR: 4.533e-02
+Test: [   0/9]  Time: 1.075 (1.075)  Loss:  1.2930 (1.2930)  Acc@1: 67.5781 (67.5781)  Acc@5: 88.9648 (88.9648)
+Test: [   9/9]  Time: 0.058 (0.178)  Loss:  1.1797 (1.2618)  Acc@1: 71.1735 (68.0400)  Acc@5: 91.8367 (90.9200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-160.pth.tar', 68.04000001220703)
+
+Train: 161 [   0/48 (  0%)]  Loss: 5.330 (5.33)  Loss_gt: 1.831 (1.83)  Loss_kd: 2.353 (2.35)  Loss_ofa: 1.147 (1.15) LR: 4.481e-02
+Train: 161 [  47/48 (100%)]  Loss: 5.445 (5.32)  Loss_gt: 1.893 (1.83)  Loss_kd: 2.409 (2.35)  Loss_ofa: 1.143 (1.14) LR: 4.481e-02
+Test: [   0/9]  Time: 1.041 (1.041)  Loss:  1.3369 (1.3369)  Acc@1: 67.6758 (67.6758)  Acc@5: 88.7695 (88.7695)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.2373 (1.2972)  Acc@1: 68.8775 (67.7600)  Acc@5: 91.4541 (90.7100)
+Train: 162 [   0/48 (  0%)]  Loss: 5.309 (5.31)  Loss_gt: 1.814 (1.81)  Loss_kd: 2.361 (2.36)  Loss_ofa: 1.134 (1.13) LR: 4.430e-02
+Train: 162 [  47/48 (100%)]  Loss: 5.536 (5.32)  Loss_gt: 1.933 (1.83)  Loss_kd: 2.437 (2.35)  Loss_ofa: 1.166 (1.13) LR: 4.430e-02
+Test: [   0/9]  Time: 1.017 (1.017)  Loss:  1.3428 (1.3428)  Acc@1: 65.3320 (65.3320)  Acc@5: 90.0391 (90.0391)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.2695 (1.3124)  Acc@1: 67.4745 (66.2300)  Acc@5: 91.8367 (90.6100)
+Train: 163 [   0/48 (  0%)]  Loss: 5.355 (5.35)  Loss_gt: 1.827 (1.83)  Loss_kd: 2.386 (2.39)  Loss_ofa: 1.142 (1.14) LR: 4.378e-02
+Train: 163 [  47/48 (100%)]  Loss: 5.470 (5.32)  Loss_gt: 1.916 (1.83)  Loss_kd: 2.406 (2.35)  Loss_ofa: 1.149 (1.13) LR: 4.378e-02
+Test: [   0/9]  Time: 1.117 (1.117)  Loss:  1.2012 (1.2012)  Acc@1: 70.8984 (70.8984)  Acc@5: 91.1133 (91.1133)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.1641 (1.2031)  Acc@1: 71.5561 (69.8300)  Acc@5: 92.2194 (91.7800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-163.pth.tar', 69.82999995117187)
+
+Train: 164 [   0/48 (  0%)]  Loss: 5.234 (5.23)  Loss_gt: 1.765 (1.76)  Loss_kd: 2.342 (2.34)  Loss_ofa: 1.126 (1.13) LR: 4.327e-02
+Train: 164 [  47/48 (100%)]  Loss: 5.174 (5.31)  Loss_gt: 1.776 (1.83)  Loss_kd: 2.281 (2.35)  Loss_ofa: 1.118 (1.13) LR: 4.327e-02
+Test: [   0/9]  Time: 1.007 (1.007)  Loss:  1.3672 (1.3672)  Acc@1: 65.9180 (65.9180)  Acc@5: 88.8672 (88.8672)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.2891 (1.3530)  Acc@1: 68.2398 (65.2700)  Acc@5: 89.0306 (89.6900)
+Train: 165 [   0/48 (  0%)]  Loss: 5.210 (5.21)  Loss_gt: 1.763 (1.76)  Loss_kd: 2.329 (2.33)  Loss_ofa: 1.118 (1.12) LR: 4.276e-02
+Train: 165 [  47/48 (100%)]  Loss: 5.266 (5.29)  Loss_gt: 1.837 (1.81)  Loss_kd: 2.302 (2.34)  Loss_ofa: 1.127 (1.13) LR: 4.276e-02
+Test: [   0/9]  Time: 1.112 (1.112)  Loss:  1.2617 (1.2617)  Acc@1: 67.5781 (67.5781)  Acc@5: 91.5039 (91.5039)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.1416 (1.2147)  Acc@1: 70.7908 (68.6300)  Acc@5: 93.3673 (91.8100)
+Train: 166 [   0/48 (  0%)]  Loss: 5.169 (5.17)  Loss_gt: 1.765 (1.77)  Loss_kd: 2.288 (2.29)  Loss_ofa: 1.115 (1.12) LR: 4.224e-02
+Train: 166 [  47/48 (100%)]  Loss: 5.295 (5.30)  Loss_gt: 1.802 (1.82)  Loss_kd: 2.351 (2.35)  Loss_ofa: 1.142 (1.13) LR: 4.224e-02
+Test: [   0/9]  Time: 1.073 (1.073)  Loss:  1.3418 (1.3418)  Acc@1: 68.2617 (68.2617)  Acc@5: 89.5508 (89.5508)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.2559 (1.3123)  Acc@1: 69.2602 (67.5500)  Acc@5: 92.0918 (90.6600)
+Train: 167 [   0/48 (  0%)]  Loss: 5.132 (5.13)  Loss_gt: 1.754 (1.75)  Loss_kd: 2.268 (2.27)  Loss_ofa: 1.110 (1.11) LR: 4.173e-02
+Train: 167 [  47/48 (100%)]  Loss: 5.439 (5.28)  Loss_gt: 1.916 (1.81)  Loss_kd: 2.382 (2.34)  Loss_ofa: 1.141 (1.13) LR: 4.173e-02
+Test: [   0/9]  Time: 0.995 (0.995)  Loss:  1.3379 (1.3379)  Acc@1: 67.0898 (67.0898)  Acc@5: 89.2578 (89.2578)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.1953 (1.2880)  Acc@1: 68.6224 (67.1300)  Acc@5: 91.5816 (90.2800)
+Train: 168 [   0/48 (  0%)]  Loss: 5.325 (5.32)  Loss_gt: 1.802 (1.80)  Loss_kd: 2.386 (2.39)  Loss_ofa: 1.138 (1.14) LR: 4.122e-02
+Train: 168 [  47/48 (100%)]  Loss: 5.421 (5.29)  Loss_gt: 1.867 (1.82)  Loss_kd: 2.406 (2.34)  Loss_ofa: 1.148 (1.13) LR: 4.122e-02
+Test: [   0/9]  Time: 1.078 (1.078)  Loss:  1.3701 (1.3701)  Acc@1: 65.7227 (65.7227)  Acc@5: 88.6719 (88.6719)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.2646 (1.3171)  Acc@1: 69.0051 (66.8300)  Acc@5: 90.6888 (90.0400)
+Train: 169 [   0/48 (  0%)]  Loss: 5.321 (5.32)  Loss_gt: 1.829 (1.83)  Loss_kd: 2.355 (2.35)  Loss_ofa: 1.138 (1.14) LR: 4.072e-02
+Train: 169 [  47/48 (100%)]  Loss: 5.388 (5.27)  Loss_gt: 1.882 (1.80)  Loss_kd: 2.375 (2.34)  Loss_ofa: 1.132 (1.13) LR: 4.072e-02
+Test: [   0/9]  Time: 1.017 (1.017)  Loss:  1.3076 (1.3076)  Acc@1: 67.3828 (67.3828)  Acc@5: 90.2344 (90.2344)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.2109 (1.2728)  Acc@1: 71.0459 (68.5900)  Acc@5: 91.9643 (91.1300)
+Train: 170 [   0/48 (  0%)]  Loss: 5.236 (5.24)  Loss_gt: 1.763 (1.76)  Loss_kd: 2.337 (2.34)  Loss_ofa: 1.136 (1.14) LR: 4.021e-02
+Train: 170 [  47/48 (100%)]  Loss: 5.287 (5.28)  Loss_gt: 1.785 (1.80)  Loss_kd: 2.372 (2.34)  Loss_ofa: 1.130 (1.13) LR: 4.021e-02
+Test: [   0/9]  Time: 1.026 (1.026)  Loss:  1.2158 (1.2158)  Acc@1: 69.2383 (69.2383)  Acc@5: 89.7461 (89.7461)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.1035 (1.1884)  Acc@1: 72.8316 (69.2900)  Acc@5: 92.4745 (91.6200)
+Train: 171 [   0/48 (  0%)]  Loss: 5.192 (5.19)  Loss_gt: 1.744 (1.74)  Loss_kd: 2.320 (2.32)  Loss_ofa: 1.129 (1.13) LR: 3.970e-02
+Train: 171 [  47/48 (100%)]  Loss: 5.253 (5.24)  Loss_gt: 1.812 (1.79)  Loss_kd: 2.318 (2.33)  Loss_ofa: 1.123 (1.13) LR: 3.970e-02
+Test: [   0/9]  Time: 1.001 (1.001)  Loss:  1.2119 (1.2119)  Acc@1: 71.1914 (71.1914)  Acc@5: 90.3320 (90.3320)
+Test: [   9/9]  Time: 0.058 (0.171)  Loss:  1.0996 (1.1560)  Acc@1: 72.9592 (71.6600)  Acc@5: 92.9847 (92.2300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-171.pth.tar', 71.6599999267578)
+
+Train: 172 [   0/48 (  0%)]  Loss: 5.255 (5.26)  Loss_gt: 1.768 (1.77)  Loss_kd: 2.350 (2.35)  Loss_ofa: 1.137 (1.14) LR: 3.920e-02
+Train: 172 [  47/48 (100%)]  Loss: 5.283 (5.24)  Loss_gt: 1.813 (1.79)  Loss_kd: 2.335 (2.33)  Loss_ofa: 1.136 (1.13) LR: 3.920e-02
+Test: [   0/9]  Time: 1.053 (1.053)  Loss:  1.5078 (1.5078)  Acc@1: 62.7930 (62.7930)  Acc@5: 86.9141 (86.9141)
+Test: [   9/9]  Time: 0.058 (0.176)  Loss:  1.5234 (1.5496)  Acc@1: 62.3724 (61.4300)  Acc@5: 86.0969 (86.0900)
+Train: 173 [   0/48 (  0%)]  Loss: 5.383 (5.38)  Loss_gt: 1.840 (1.84)  Loss_kd: 2.400 (2.40)  Loss_ofa: 1.143 (1.14) LR: 3.869e-02
+Train: 173 [  47/48 (100%)]  Loss: 5.205 (5.25)  Loss_gt: 1.786 (1.79)  Loss_kd: 2.296 (2.33)  Loss_ofa: 1.123 (1.13) LR: 3.869e-02
+Test: [   0/9]  Time: 1.035 (1.035)  Loss:  1.2031 (1.2031)  Acc@1: 71.2891 (71.2891)  Acc@5: 91.5039 (91.5039)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.2002 (1.2277)  Acc@1: 68.8775 (69.0500)  Acc@5: 91.9643 (91.5100)
+Train: 174 [   0/48 (  0%)]  Loss: 5.207 (5.21)  Loss_gt: 1.731 (1.73)  Loss_kd: 2.352 (2.35)  Loss_ofa: 1.124 (1.12) LR: 3.819e-02
+Train: 174 [  47/48 (100%)]  Loss: 5.314 (5.21)  Loss_gt: 1.826 (1.77)  Loss_kd: 2.363 (2.32)  Loss_ofa: 1.124 (1.12) LR: 3.819e-02
+Test: [   0/9]  Time: 0.970 (0.970)  Loss:  1.2354 (1.2354)  Acc@1: 70.5078 (70.5078)  Acc@5: 89.4531 (89.4531)
+Test: [   9/9]  Time: 0.058 (0.167)  Loss:  1.1338 (1.2403)  Acc@1: 72.7041 (69.2000)  Acc@5: 92.3469 (91.0900)
+Train: 175 [   0/48 (  0%)]  Loss: 5.078 (5.08)  Loss_gt: 1.740 (1.74)  Loss_kd: 2.236 (2.24)  Loss_ofa: 1.102 (1.10) LR: 3.769e-02
+Train: 175 [  47/48 (100%)]  Loss: 5.159 (5.21)  Loss_gt: 1.751 (1.77)  Loss_kd: 2.290 (2.31)  Loss_ofa: 1.118 (1.12) LR: 3.769e-02
+Test: [   0/9]  Time: 1.064 (1.064)  Loss:  1.4082 (1.4082)  Acc@1: 65.2344 (65.2344)  Acc@5: 87.1094 (87.1094)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.2793 (1.3531)  Acc@1: 67.4745 (65.8400)  Acc@5: 90.0510 (88.6200)
+Train: 176 [   0/48 (  0%)]  Loss: 5.185 (5.19)  Loss_gt: 1.757 (1.76)  Loss_kd: 2.304 (2.30)  Loss_ofa: 1.125 (1.12) LR: 3.719e-02
+Train: 176 [  47/48 (100%)]  Loss: 5.246 (5.22)  Loss_gt: 1.798 (1.78)  Loss_kd: 2.329 (2.32)  Loss_ofa: 1.119 (1.12) LR: 3.719e-02
+Test: [   0/9]  Time: 0.983 (0.983)  Loss:  1.1836 (1.1836)  Acc@1: 70.5078 (70.5078)  Acc@5: 91.4062 (91.4062)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  1.1094 (1.1395)  Acc@1: 71.8112 (71.4600)  Acc@5: 93.4949 (92.8800)
+Train: 177 [   0/48 (  0%)]  Loss: 5.111 (5.11)  Loss_gt: 1.703 (1.70)  Loss_kd: 2.301 (2.30)  Loss_ofa: 1.107 (1.11) LR: 3.669e-02
+Train: 177 [  47/48 (100%)]  Loss: 5.324 (5.20)  Loss_gt: 1.812 (1.76)  Loss_kd: 2.369 (2.32)  Loss_ofa: 1.143 (1.12) LR: 3.669e-02
+Test: [   0/9]  Time: 1.029 (1.029)  Loss:  1.2490 (1.2490)  Acc@1: 68.7500 (68.7500)  Acc@5: 91.0156 (91.0156)
+Test: [   9/9]  Time: 0.059 (0.173)  Loss:  1.1484 (1.2281)  Acc@1: 70.2806 (68.4400)  Acc@5: 92.2194 (91.1200)
+Train: 178 [   0/48 (  0%)]  Loss: 5.104 (5.10)  Loss_gt: 1.702 (1.70)  Loss_kd: 2.292 (2.29)  Loss_ofa: 1.110 (1.11) LR: 3.619e-02
+Train: 178 [  47/48 (100%)]  Loss: 5.434 (5.20)  Loss_gt: 1.879 (1.76)  Loss_kd: 2.414 (2.32)  Loss_ofa: 1.142 (1.12) LR: 3.619e-02
+Test: [   0/9]  Time: 1.046 (1.046)  Loss:  1.1924 (1.1924)  Acc@1: 70.2148 (70.2148)  Acc@5: 91.5039 (91.5039)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  1.0986 (1.1593)  Acc@1: 73.2143 (70.8000)  Acc@5: 93.6224 (92.6400)
+Train: 179 [   0/48 (  0%)]  Loss: 5.182 (5.18)  Loss_gt: 1.706 (1.71)  Loss_kd: 2.341 (2.34)  Loss_ofa: 1.135 (1.13) LR: 3.570e-02
+Train: 179 [  47/48 (100%)]  Loss: 5.159 (5.17)  Loss_gt: 1.781 (1.75)  Loss_kd: 2.269 (2.30)  Loss_ofa: 1.108 (1.12) LR: 3.570e-02
+Test: [   0/9]  Time: 1.012 (1.012)  Loss:  1.3926 (1.3926)  Acc@1: 65.3320 (65.3320)  Acc@5: 87.9883 (87.9883)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.2314 (1.3331)  Acc@1: 68.1122 (66.0800)  Acc@5: 91.0714 (89.9000)
+Train: 180 [   0/48 (  0%)]  Loss: 5.097 (5.10)  Loss_gt: 1.720 (1.72)  Loss_kd: 2.274 (2.27)  Loss_ofa: 1.104 (1.10) LR: 3.520e-02
+Train: 180 [  47/48 (100%)]  Loss: 5.218 (5.18)  Loss_gt: 1.793 (1.75)  Loss_kd: 2.304 (2.31)  Loss_ofa: 1.122 (1.12) LR: 3.520e-02
+Test: [   0/9]  Time: 1.003 (1.003)  Loss:  1.2861 (1.2861)  Acc@1: 68.5547 (68.5547)  Acc@5: 89.8438 (89.8438)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.2021 (1.2313)  Acc@1: 70.1531 (69.8900)  Acc@5: 92.0918 (91.8400)
+Train: 181 [   0/48 (  0%)]  Loss: 5.016 (5.02)  Loss_gt: 1.659 (1.66)  Loss_kd: 2.247 (2.25)  Loss_ofa: 1.110 (1.11) LR: 3.471e-02
+Train: 181 [  47/48 (100%)]  Loss: 5.188 (5.17)  Loss_gt: 1.761 (1.75)  Loss_kd: 2.308 (2.31)  Loss_ofa: 1.120 (1.12) LR: 3.471e-02
+Test: [   0/9]  Time: 1.080 (1.080)  Loss:  1.2705 (1.2705)  Acc@1: 67.8711 (67.8711)  Acc@5: 89.9414 (89.9414)
+Test: [   9/9]  Time: 0.057 (0.179)  Loss:  1.1660 (1.2566)  Acc@1: 70.5357 (67.6300)  Acc@5: 91.8367 (90.6800)
+Train: 182 [   0/48 (  0%)]  Loss: 5.089 (5.09)  Loss_gt: 1.693 (1.69)  Loss_kd: 2.289 (2.29)  Loss_ofa: 1.107 (1.11) LR: 3.422e-02
+Train: 182 [  47/48 (100%)]  Loss: 5.095 (5.17)  Loss_gt: 1.710 (1.74)  Loss_kd: 2.278 (2.31)  Loss_ofa: 1.107 (1.12) LR: 3.422e-02
+Test: [   0/9]  Time: 1.118 (1.118)  Loss:  1.2344 (1.2344)  Acc@1: 70.8984 (70.8984)  Acc@5: 90.4297 (90.4297)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.1514 (1.2188)  Acc@1: 72.4490 (70.5900)  Acc@5: 93.3673 (91.8700)
+Train: 183 [   0/48 (  0%)]  Loss: 5.099 (5.10)  Loss_gt: 1.715 (1.71)  Loss_kd: 2.272 (2.27)  Loss_ofa: 1.113 (1.11) LR: 3.373e-02
+Train: 183 [  47/48 (100%)]  Loss: 5.336 (5.16)  Loss_gt: 1.816 (1.74)  Loss_kd: 2.379 (2.31)  Loss_ofa: 1.140 (1.12) LR: 3.373e-02
+Test: [   0/9]  Time: 0.949 (0.949)  Loss:  1.3896 (1.3896)  Acc@1: 66.4062 (66.4062)  Acc@5: 88.0859 (88.0859)
+Test: [   9/9]  Time: 0.060 (0.166)  Loss:  1.2275 (1.3161)  Acc@1: 69.5153 (67.1900)  Acc@5: 91.4541 (90.5300)
+Train: 184 [   0/48 (  0%)]  Loss: 5.154 (5.15)  Loss_gt: 1.718 (1.72)  Loss_kd: 2.315 (2.31)  Loss_ofa: 1.121 (1.12) LR: 3.325e-02
+Train: 184 [  47/48 (100%)]  Loss: 5.070 (5.14)  Loss_gt: 1.696 (1.73)  Loss_kd: 2.262 (2.30)  Loss_ofa: 1.111 (1.12) LR: 3.325e-02
+Test: [   0/9]  Time: 1.015 (1.015)  Loss:  1.1191 (1.1191)  Acc@1: 72.6562 (72.6562)  Acc@5: 92.0898 (92.0898)
+Test: [   9/9]  Time: 0.059 (0.176)  Loss:  1.0674 (1.0951)  Acc@1: 73.5969 (72.5500)  Acc@5: 93.3673 (93.3600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-184.pth.tar', 72.55000002441406)
+
+Train: 185 [   0/48 (  0%)]  Loss: 5.224 (5.22)  Loss_gt: 1.751 (1.75)  Loss_kd: 2.351 (2.35)  Loss_ofa: 1.122 (1.12) LR: 3.276e-02
+Train: 185 [  47/48 (100%)]  Loss: 5.179 (5.12)  Loss_gt: 1.754 (1.72)  Loss_kd: 2.305 (2.29)  Loss_ofa: 1.120 (1.11) LR: 3.276e-02
+Test: [   0/9]  Time: 1.093 (1.093)  Loss:  1.1982 (1.1982)  Acc@1: 69.3359 (69.3359)  Acc@5: 91.2109 (91.2109)
+Test: [   9/9]  Time: 0.059 (0.180)  Loss:  1.1836 (1.1788)  Acc@1: 71.8112 (70.4400)  Acc@5: 91.3265 (91.8100)
+Train: 186 [   0/48 (  0%)]  Loss: 5.075 (5.08)  Loss_gt: 1.713 (1.71)  Loss_kd: 2.253 (2.25)  Loss_ofa: 1.109 (1.11) LR: 3.228e-02
+Train: 186 [  47/48 (100%)]  Loss: 5.082 (5.11)  Loss_gt: 1.694 (1.71)  Loss_kd: 2.276 (2.29)  Loss_ofa: 1.113 (1.11) LR: 3.228e-02
+Test: [   0/9]  Time: 0.990 (0.990)  Loss:  1.1689 (1.1689)  Acc@1: 71.3867 (71.3867)  Acc@5: 91.2109 (91.2109)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  1.0752 (1.1517)  Acc@1: 71.1735 (70.2300)  Acc@5: 92.7296 (92.5000)
+Train: 187 [   0/48 (  0%)]  Loss: 5.041 (5.04)  Loss_gt: 1.669 (1.67)  Loss_kd: 2.268 (2.27)  Loss_ofa: 1.105 (1.10) LR: 3.180e-02
+Train: 187 [  47/48 (100%)]  Loss: 5.214 (5.13)  Loss_gt: 1.758 (1.72)  Loss_kd: 2.326 (2.29)  Loss_ofa: 1.130 (1.11) LR: 3.180e-02
+Test: [   0/9]  Time: 0.959 (0.959)  Loss:  1.2324 (1.2324)  Acc@1: 72.6562 (72.6562)  Acc@5: 91.2109 (91.2109)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.1855 (1.2311)  Acc@1: 72.1939 (71.1100)  Acc@5: 92.2194 (92.1100)
+Train: 188 [   0/48 (  0%)]  Loss: 5.161 (5.16)  Loss_gt: 1.724 (1.72)  Loss_kd: 2.319 (2.32)  Loss_ofa: 1.118 (1.12) LR: 3.132e-02
+Train: 188 [  47/48 (100%)]  Loss: 5.170 (5.11)  Loss_gt: 1.757 (1.71)  Loss_kd: 2.302 (2.29)  Loss_ofa: 1.110 (1.11) LR: 3.132e-02
+Test: [   0/9]  Time: 0.963 (0.963)  Loss:  1.2207 (1.2207)  Acc@1: 69.9219 (69.9219)  Acc@5: 91.5039 (91.5039)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.1221 (1.1873)  Acc@1: 73.5969 (70.6300)  Acc@5: 92.6020 (92.3900)
+Train: 189 [   0/48 (  0%)]  Loss: 4.989 (4.99)  Loss_gt: 1.636 (1.64)  Loss_kd: 2.259 (2.26)  Loss_ofa: 1.093 (1.09) LR: 3.084e-02
+Train: 189 [  47/48 (100%)]  Loss: 5.091 (5.11)  Loss_gt: 1.727 (1.71)  Loss_kd: 2.266 (2.29)  Loss_ofa: 1.098 (1.11) LR: 3.084e-02
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  1.2549 (1.2549)  Acc@1: 69.2383 (69.2383)  Acc@5: 90.7227 (90.7227)
+Test: [   9/9]  Time: 0.059 (0.175)  Loss:  1.2412 (1.2517)  Acc@1: 70.2806 (68.7800)  Acc@5: 91.1990 (91.3200)
+Train: 190 [   0/48 (  0%)]  Loss: 5.049 (5.05)  Loss_gt: 1.664 (1.66)  Loss_kd: 2.273 (2.27)  Loss_ofa: 1.112 (1.11) LR: 3.037e-02
+Train: 190 [  47/48 (100%)]  Loss: 5.131 (5.09)  Loss_gt: 1.750 (1.70)  Loss_kd: 2.283 (2.28)  Loss_ofa: 1.098 (1.11) LR: 3.037e-02
+Test: [   0/9]  Time: 1.018 (1.018)  Loss:  1.1738 (1.1738)  Acc@1: 70.7031 (70.7031)  Acc@5: 91.9922 (91.9922)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.0957 (1.1548)  Acc@1: 74.2347 (71.3300)  Acc@5: 93.2398 (92.3900)
+Train: 191 [   0/48 (  0%)]  Loss: 5.026 (5.03)  Loss_gt: 1.656 (1.66)  Loss_kd: 2.264 (2.26)  Loss_ofa: 1.107 (1.11) LR: 2.989e-02
+Train: 191 [  47/48 (100%)]  Loss: 5.163 (5.10)  Loss_gt: 1.745 (1.70)  Loss_kd: 2.302 (2.29)  Loss_ofa: 1.116 (1.11) LR: 2.989e-02
+Test: [   0/9]  Time: 1.014 (1.014)  Loss:  1.2529 (1.2529)  Acc@1: 68.3594 (68.3594)  Acc@5: 91.6016 (91.6016)
+Test: [   9/9]  Time: 0.058 (0.172)  Loss:  1.1768 (1.2462)  Acc@1: 71.4286 (68.8300)  Acc@5: 91.9643 (91.1100)
+Train: 192 [   0/48 (  0%)]  Loss: 5.017 (5.02)  Loss_gt: 1.657 (1.66)  Loss_kd: 2.268 (2.27)  Loss_ofa: 1.092 (1.09) LR: 2.942e-02
+Train: 192 [  47/48 (100%)]  Loss: 5.141 (5.07)  Loss_gt: 1.755 (1.69)  Loss_kd: 2.276 (2.27)  Loss_ofa: 1.110 (1.11) LR: 2.942e-02
+Test: [   0/9]  Time: 1.036 (1.036)  Loss:  1.1982 (1.1982)  Acc@1: 70.7031 (70.7031)  Acc@5: 91.6992 (91.6992)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  1.0732 (1.1153)  Acc@1: 71.6837 (71.0300)  Acc@5: 93.2398 (92.7200)
+Train: 193 [   0/48 (  0%)]  Loss: 4.977 (4.98)  Loss_gt: 1.646 (1.65)  Loss_kd: 2.241 (2.24)  Loss_ofa: 1.090 (1.09) LR: 2.896e-02
+Train: 193 [  47/48 (100%)]  Loss: 5.203 (5.06)  Loss_gt: 1.772 (1.68)  Loss_kd: 2.313 (2.27)  Loss_ofa: 1.117 (1.11) LR: 2.896e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  1.2314 (1.2314)  Acc@1: 71.3867 (71.3867)  Acc@5: 90.6250 (90.6250)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.1514 (1.1944)  Acc@1: 71.6837 (70.9300)  Acc@5: 93.7500 (92.1000)
+Train: 194 [   0/48 (  0%)]  Loss: 4.918 (4.92)  Loss_gt: 1.607 (1.61)  Loss_kd: 2.221 (2.22)  Loss_ofa: 1.089 (1.09) LR: 2.849e-02
+Train: 194 [  47/48 (100%)]  Loss: 5.047 (5.06)  Loss_gt: 1.686 (1.68)  Loss_kd: 2.270 (2.27)  Loss_ofa: 1.091 (1.11) LR: 2.849e-02
+Test: [   0/9]  Time: 0.995 (0.995)  Loss:  1.1562 (1.1562)  Acc@1: 73.0469 (73.0469)  Acc@5: 92.0898 (92.0898)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.0664 (1.1013)  Acc@1: 73.9796 (73.0200)  Acc@5: 93.2398 (93.0800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-194.pth.tar', 73.01999996337891)
+
+Train: 195 [   0/48 (  0%)]  Loss: 4.909 (4.91)  Loss_gt: 1.633 (1.63)  Loss_kd: 2.197 (2.20)  Loss_ofa: 1.079 (1.08) LR: 2.803e-02
+Train: 195 [  47/48 (100%)]  Loss: 5.085 (5.05)  Loss_gt: 1.721 (1.67)  Loss_kd: 2.262 (2.27)  Loss_ofa: 1.102 (1.10) LR: 2.803e-02
+Test: [   0/9]  Time: 1.068 (1.068)  Loss:  1.1562 (1.1562)  Acc@1: 71.2891 (71.2891)  Acc@5: 91.1133 (91.1133)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.0771 (1.1362)  Acc@1: 73.3418 (71.8200)  Acc@5: 93.7500 (92.7400)
+Train: 196 [   0/48 (  0%)]  Loss: 4.983 (4.98)  Loss_gt: 1.641 (1.64)  Loss_kd: 2.248 (2.25)  Loss_ofa: 1.094 (1.09) LR: 2.757e-02
+Train: 196 [  47/48 (100%)]  Loss: 4.959 (5.04)  Loss_gt: 1.657 (1.67)  Loss_kd: 2.223 (2.26)  Loss_ofa: 1.079 (1.10) LR: 2.757e-02
+Test: [   0/9]  Time: 1.053 (1.053)  Loss:  1.1094 (1.1094)  Acc@1: 72.3633 (72.3633)  Acc@5: 91.6992 (91.6992)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  1.0654 (1.1094)  Acc@1: 74.2347 (72.2700)  Acc@5: 94.3878 (93.1200)
+Train: 197 [   0/48 (  0%)]  Loss: 5.074 (5.07)  Loss_gt: 1.660 (1.66)  Loss_kd: 2.302 (2.30)  Loss_ofa: 1.112 (1.11) LR: 2.711e-02
+Train: 197 [  47/48 (100%)]  Loss: 5.157 (5.05)  Loss_gt: 1.750 (1.67)  Loss_kd: 2.299 (2.27)  Loss_ofa: 1.109 (1.10) LR: 2.711e-02
+Test: [   0/9]  Time: 0.985 (0.985)  Loss:  1.1504 (1.1504)  Acc@1: 71.3867 (71.3867)  Acc@5: 91.5039 (91.5039)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  1.0742 (1.1099)  Acc@1: 73.8520 (72.2500)  Acc@5: 93.7500 (93.1000)
+Train: 198 [   0/48 (  0%)]  Loss: 5.055 (5.06)  Loss_gt: 1.661 (1.66)  Loss_kd: 2.282 (2.28)  Loss_ofa: 1.112 (1.11) LR: 2.665e-02
+Train: 198 [  47/48 (100%)]  Loss: 5.047 (5.03)  Loss_gt: 1.693 (1.67)  Loss_kd: 2.251 (2.26)  Loss_ofa: 1.103 (1.10) LR: 2.665e-02
+Test: [   0/9]  Time: 1.066 (1.066)  Loss:  1.2197 (1.2197)  Acc@1: 70.7031 (70.7031)  Acc@5: 91.1133 (91.1133)
+Test: [   9/9]  Time: 0.059 (0.178)  Loss:  1.1260 (1.1853)  Acc@1: 74.1071 (71.1800)  Acc@5: 92.8571 (92.2200)
+Train: 199 [   0/48 (  0%)]  Loss: 5.056 (5.06)  Loss_gt: 1.661 (1.66)  Loss_kd: 2.288 (2.29)  Loss_ofa: 1.108 (1.11) LR: 2.620e-02
+Train: 199 [  47/48 (100%)]  Loss: 5.044 (5.03)  Loss_gt: 1.692 (1.66)  Loss_kd: 2.256 (2.26)  Loss_ofa: 1.097 (1.10) LR: 2.620e-02
+Test: [   0/9]  Time: 1.011 (1.011)  Loss:  1.1748 (1.1748)  Acc@1: 70.2148 (70.2148)  Acc@5: 92.2852 (92.2852)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  1.0957 (1.1209)  Acc@1: 74.6173 (72.4800)  Acc@5: 92.8571 (92.8400)
+Train: 200 [   0/48 (  0%)]  Loss: 4.921 (4.92)  Loss_gt: 1.604 (1.60)  Loss_kd: 2.232 (2.23)  Loss_ofa: 1.085 (1.08) LR: 2.575e-02
+Train: 200 [  47/48 (100%)]  Loss: 5.073 (5.01)  Loss_gt: 1.712 (1.65)  Loss_kd: 2.265 (2.26)  Loss_ofa: 1.096 (1.10) LR: 2.575e-02
+Test: [   0/9]  Time: 0.961 (0.961)  Loss:  1.2188 (1.2188)  Acc@1: 69.0430 (69.0430)  Acc@5: 91.1133 (91.1133)
+Test: [   9/9]  Time: 0.062 (0.169)  Loss:  1.1436 (1.1711)  Acc@1: 72.0663 (70.3300)  Acc@5: 92.6020 (92.4400)
+Train: 201 [   0/48 (  0%)]  Loss: 4.972 (4.97)  Loss_gt: 1.650 (1.65)  Loss_kd: 2.230 (2.23)  Loss_ofa: 1.092 (1.09) LR: 2.530e-02
+Train: 201 [  47/48 (100%)]  Loss: 4.987 (4.99)  Loss_gt: 1.643 (1.64)  Loss_kd: 2.242 (2.25)  Loss_ofa: 1.102 (1.10) LR: 2.530e-02
+Test: [   0/9]  Time: 0.987 (0.987)  Loss:  1.1670 (1.1670)  Acc@1: 70.9961 (70.9961)  Acc@5: 92.5781 (92.5781)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  1.0508 (1.0917)  Acc@1: 75.0000 (72.5500)  Acc@5: 94.0051 (93.3000)
+Train: 202 [   0/48 (  0%)]  Loss: 4.914 (4.91)  Loss_gt: 1.596 (1.60)  Loss_kd: 2.218 (2.22)  Loss_ofa: 1.100 (1.10) LR: 2.486e-02
+Train: 202 [  47/48 (100%)]  Loss: 5.011 (4.99)  Loss_gt: 1.666 (1.64)  Loss_kd: 2.253 (2.25)  Loss_ofa: 1.092 (1.10) LR: 2.486e-02
+Test: [   0/9]  Time: 1.030 (1.030)  Loss:  1.3350 (1.3350)  Acc@1: 68.0664 (68.0664)  Acc@5: 88.6719 (88.6719)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.2197 (1.2951)  Acc@1: 71.5561 (68.8700)  Acc@5: 92.2194 (91.0500)
+Train: 203 [   0/48 (  0%)]  Loss: 5.002 (5.00)  Loss_gt: 1.630 (1.63)  Loss_kd: 2.273 (2.27)  Loss_ofa: 1.099 (1.10) LR: 2.442e-02
+Train: 203 [  47/48 (100%)]  Loss: 5.032 (4.97)  Loss_gt: 1.674 (1.63)  Loss_kd: 2.261 (2.25)  Loss_ofa: 1.097 (1.10) LR: 2.442e-02
+Test: [   0/9]  Time: 0.961 (0.961)  Loss:  1.1328 (1.1328)  Acc@1: 72.1680 (72.1680)  Acc@5: 91.6016 (91.6016)
+Test: [   9/9]  Time: 0.059 (0.188)  Loss:  1.0010 (1.0647)  Acc@1: 75.5102 (73.2400)  Acc@5: 93.3673 (93.3700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-203.pth.tar', 73.23999971923828)
+
+Train: 204 [   0/48 (  0%)]  Loss: 5.051 (5.05)  Loss_gt: 1.633 (1.63)  Loss_kd: 2.310 (2.31)  Loss_ofa: 1.108 (1.11) LR: 2.398e-02
+Train: 204 [  47/48 (100%)]  Loss: 5.079 (4.98)  Loss_gt: 1.702 (1.64)  Loss_kd: 2.274 (2.25)  Loss_ofa: 1.103 (1.10) LR: 2.398e-02
+Test: [   0/9]  Time: 0.971 (0.971)  Loss:  1.1924 (1.1924)  Acc@1: 70.3125 (70.3125)  Acc@5: 92.2852 (92.2852)
+Test: [   9/9]  Time: 0.059 (0.186)  Loss:  1.0811 (1.1529)  Acc@1: 75.1275 (71.3700)  Acc@5: 93.3673 (92.8000)
+Train: 205 [   0/48 (  0%)]  Loss: 4.877 (4.88)  Loss_gt: 1.570 (1.57)  Loss_kd: 2.219 (2.22)  Loss_ofa: 1.088 (1.09) LR: 2.354e-02
+Train: 205 [  47/48 (100%)]  Loss: 5.007 (4.97)  Loss_gt: 1.642 (1.63)  Loss_kd: 2.259 (2.25)  Loss_ofa: 1.106 (1.09) LR: 2.354e-02
+Test: [   0/9]  Time: 1.074 (1.074)  Loss:  1.1543 (1.1543)  Acc@1: 74.1211 (74.1211)  Acc@5: 91.0156 (91.0156)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  1.0742 (1.1213)  Acc@1: 74.1071 (73.3600)  Acc@5: 93.6224 (92.9400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-205.pth.tar', 73.35999974365234)
+
+Train: 206 [   0/48 (  0%)]  Loss: 5.004 (5.00)  Loss_gt: 1.626 (1.63)  Loss_kd: 2.278 (2.28)  Loss_ofa: 1.101 (1.10) LR: 2.311e-02
+Train: 206 [  47/48 (100%)]  Loss: 5.006 (4.95)  Loss_gt: 1.674 (1.62)  Loss_kd: 2.241 (2.24)  Loss_ofa: 1.092 (1.09) LR: 2.311e-02
+Test: [   0/9]  Time: 1.109 (1.109)  Loss:  1.1611 (1.1611)  Acc@1: 72.0703 (72.0703)  Acc@5: 91.6992 (91.6992)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  1.0391 (1.1021)  Acc@1: 75.1275 (73.4400)  Acc@5: 93.2398 (92.9800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-206.pth.tar', 73.43999978027344)
+
+Train: 207 [   0/48 (  0%)]  Loss: 4.943 (4.94)  Loss_gt: 1.615 (1.62)  Loss_kd: 2.244 (2.24)  Loss_ofa: 1.084 (1.08) LR: 2.268e-02
+Train: 207 [  47/48 (100%)]  Loss: 4.966 (4.95)  Loss_gt: 1.651 (1.62)  Loss_kd: 2.222 (2.24)  Loss_ofa: 1.093 (1.09) LR: 2.268e-02
+Test: [   0/9]  Time: 1.014 (1.014)  Loss:  1.2402 (1.2402)  Acc@1: 70.2148 (70.2148)  Acc@5: 89.5508 (89.5508)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  1.1104 (1.2003)  Acc@1: 71.9388 (70.5800)  Acc@5: 93.4949 (91.9300)
+Train: 208 [   0/48 (  0%)]  Loss: 4.864 (4.86)  Loss_gt: 1.582 (1.58)  Loss_kd: 2.206 (2.21)  Loss_ofa: 1.076 (1.08) LR: 2.225e-02
+Train: 208 [  47/48 (100%)]  Loss: 5.077 (4.94)  Loss_gt: 1.669 (1.61)  Loss_kd: 2.294 (2.24)  Loss_ofa: 1.114 (1.09) LR: 2.225e-02
+Test: [   0/9]  Time: 0.928 (0.928)  Loss:  1.1924 (1.1924)  Acc@1: 70.2148 (70.2148)  Acc@5: 90.4297 (90.4297)
+Test: [   9/9]  Time: 0.062 (0.167)  Loss:  1.1123 (1.1294)  Acc@1: 72.1939 (71.5000)  Acc@5: 93.2398 (92.5700)
+Train: 209 [   0/48 (  0%)]  Loss: 4.804 (4.80)  Loss_gt: 1.528 (1.53)  Loss_kd: 2.199 (2.20)  Loss_ofa: 1.077 (1.08) LR: 2.183e-02
+Train: 209 [  47/48 (100%)]  Loss: 4.941 (4.93)  Loss_gt: 1.620 (1.60)  Loss_kd: 2.234 (2.23)  Loss_ofa: 1.087 (1.09) LR: 2.183e-02
+Test: [   0/9]  Time: 1.026 (1.026)  Loss:  1.1455 (1.1455)  Acc@1: 72.5586 (72.5586)  Acc@5: 91.9922 (91.9922)
+Test: [   9/9]  Time: 0.058 (0.173)  Loss:  1.1113 (1.1482)  Acc@1: 73.2143 (71.8500)  Acc@5: 93.1122 (92.9300)
+Train: 210 [   0/48 (  0%)]  Loss: 4.910 (4.91)  Loss_gt: 1.585 (1.58)  Loss_kd: 2.238 (2.24)  Loss_ofa: 1.087 (1.09) LR: 2.140e-02
+Train: 210 [  47/48 (100%)]  Loss: 4.887 (4.92)  Loss_gt: 1.553 (1.60)  Loss_kd: 2.242 (2.23)  Loss_ofa: 1.091 (1.09) LR: 2.140e-02
+Test: [   0/9]  Time: 1.003 (1.003)  Loss:  1.2100 (1.2100)  Acc@1: 71.7773 (71.7773)  Acc@5: 90.5273 (90.5273)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  1.1064 (1.1884)  Acc@1: 74.7449 (71.0300)  Acc@5: 93.4949 (92.0300)
+Train: 211 [   0/48 (  0%)]  Loss: 4.934 (4.93)  Loss_gt: 1.576 (1.58)  Loss_kd: 2.254 (2.25)  Loss_ofa: 1.103 (1.10) LR: 2.099e-02
+Train: 211 [  47/48 (100%)]  Loss: 4.932 (4.91)  Loss_gt: 1.612 (1.59)  Loss_kd: 2.221 (2.23)  Loss_ofa: 1.099 (1.09) LR: 2.099e-02
+Test: [   0/9]  Time: 1.118 (1.118)  Loss:  1.1982 (1.1982)  Acc@1: 70.9961 (70.9961)  Acc@5: 91.9922 (91.9922)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.0820 (1.1387)  Acc@1: 73.3418 (71.5100)  Acc@5: 93.6224 (92.8000)
+Train: 212 [   0/48 (  0%)]  Loss: 4.810 (4.81)  Loss_gt: 1.562 (1.56)  Loss_kd: 2.184 (2.18)  Loss_ofa: 1.064 (1.06) LR: 2.057e-02
+Train: 212 [  47/48 (100%)]  Loss: 4.981 (4.90)  Loss_gt: 1.651 (1.59)  Loss_kd: 2.236 (2.23)  Loss_ofa: 1.094 (1.09) LR: 2.057e-02
+Test: [   0/9]  Time: 1.027 (1.027)  Loss:  1.0625 (1.0625)  Acc@1: 74.6094 (74.6094)  Acc@5: 92.5781 (92.5781)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  0.9614 (1.0344)  Acc@1: 77.6786 (74.2800)  Acc@5: 95.4082 (93.6200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-212.pth.tar', 74.28000017089843)
+
+Train: 213 [   0/48 (  0%)]  Loss: 4.927 (4.93)  Loss_gt: 1.580 (1.58)  Loss_kd: 2.257 (2.26)  Loss_ofa: 1.091 (1.09) LR: 2.016e-02
+Train: 213 [  47/48 (100%)]  Loss: 4.941 (4.89)  Loss_gt: 1.601 (1.59)  Loss_kd: 2.245 (2.22)  Loss_ofa: 1.096 (1.08) LR: 2.016e-02
+Test: [   0/9]  Time: 0.940 (0.940)  Loss:  1.1367 (1.1367)  Acc@1: 71.0938 (71.0938)  Acc@5: 92.1875 (92.1875)
+Test: [   9/9]  Time: 0.062 (0.167)  Loss:  1.0850 (1.1058)  Acc@1: 72.9592 (72.3000)  Acc@5: 92.9847 (93.0200)
+Train: 214 [   0/48 (  0%)]  Loss: 5.035 (5.04)  Loss_gt: 1.624 (1.62)  Loss_kd: 2.301 (2.30)  Loss_ofa: 1.110 (1.11) LR: 1.975e-02
+Train: 214 [  47/48 (100%)]  Loss: 4.935 (4.89)  Loss_gt: 1.607 (1.58)  Loss_kd: 2.238 (2.22)  Loss_ofa: 1.089 (1.09) LR: 1.975e-02
+Test: [   0/9]  Time: 0.932 (0.932)  Loss:  1.1162 (1.1162)  Acc@1: 72.6562 (72.6562)  Acc@5: 91.8945 (91.8945)
+Test: [   9/9]  Time: 0.062 (0.167)  Loss:  1.0088 (1.0796)  Acc@1: 75.6378 (73.6100)  Acc@5: 93.8775 (93.4300)
+Train: 215 [   0/48 (  0%)]  Loss: 5.025 (5.03)  Loss_gt: 1.650 (1.65)  Loss_kd: 2.278 (2.28)  Loss_ofa: 1.097 (1.10) LR: 1.935e-02
+Train: 215 [  47/48 (100%)]  Loss: 5.028 (4.88)  Loss_gt: 1.631 (1.58)  Loss_kd: 2.292 (2.22)  Loss_ofa: 1.105 (1.08) LR: 1.935e-02
+Test: [   0/9]  Time: 1.088 (1.088)  Loss:  1.1602 (1.1602)  Acc@1: 71.5820 (71.5820)  Acc@5: 91.6016 (91.6016)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.0332 (1.1195)  Acc@1: 75.7653 (72.4400)  Acc@5: 93.4949 (92.6700)
+Train: 216 [   0/48 (  0%)]  Loss: 4.786 (4.79)  Loss_gt: 1.498 (1.50)  Loss_kd: 2.205 (2.20)  Loss_ofa: 1.083 (1.08) LR: 1.895e-02
+Train: 216 [  47/48 (100%)]  Loss: 4.922 (4.85)  Loss_gt: 1.602 (1.56)  Loss_kd: 2.229 (2.21)  Loss_ofa: 1.091 (1.08) LR: 1.895e-02
+Test: [   0/9]  Time: 1.087 (1.087)  Loss:  1.1699 (1.1699)  Acc@1: 71.3867 (71.3867)  Acc@5: 91.1133 (91.1133)
+Test: [   9/9]  Time: 0.058 (0.179)  Loss:  1.0439 (1.0980)  Acc@1: 75.7653 (73.6400)  Acc@5: 94.2602 (92.9200)
+Train: 217 [   0/48 (  0%)]  Loss: 4.799 (4.80)  Loss_gt: 1.544 (1.54)  Loss_kd: 2.190 (2.19)  Loss_ofa: 1.065 (1.06) LR: 1.855e-02
+Train: 217 [  47/48 (100%)]  Loss: 4.858 (4.84)  Loss_gt: 1.561 (1.55)  Loss_kd: 2.221 (2.21)  Loss_ofa: 1.077 (1.08) LR: 1.855e-02
+Test: [   0/9]  Time: 1.023 (1.023)  Loss:  1.0537 (1.0537)  Acc@1: 76.6602 (76.6602)  Acc@5: 92.8711 (92.8711)
+Test: [   9/9]  Time: 0.060 (0.173)  Loss:  1.0137 (1.0315)  Acc@1: 77.0408 (75.0200)  Acc@5: 94.0051 (94.0800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-217.pth.tar', 75.02000007324219)
+
+Train: 218 [   0/48 (  0%)]  Loss: 4.664 (4.66)  Loss_gt: 1.481 (1.48)  Loss_kd: 2.125 (2.12)  Loss_ofa: 1.059 (1.06) LR: 1.816e-02
+Train: 218 [  47/48 (100%)]  Loss: 4.803 (4.84)  Loss_gt: 1.557 (1.55)  Loss_kd: 2.178 (2.21)  Loss_ofa: 1.068 (1.08) LR: 1.816e-02
+Test: [   0/9]  Time: 1.034 (1.034)  Loss:  1.1133 (1.1133)  Acc@1: 73.1445 (73.1445)  Acc@5: 92.3828 (92.3828)
+Test: [   9/9]  Time: 0.061 (0.174)  Loss:  0.9512 (1.0398)  Acc@1: 78.5714 (75.1700)  Acc@5: 94.6429 (93.8400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-218.pth.tar', 75.16999982910156)
+
+Train: 219 [   0/48 (  0%)]  Loss: 4.675 (4.68)  Loss_gt: 1.477 (1.48)  Loss_kd: 2.136 (2.14)  Loss_ofa: 1.063 (1.06) LR: 1.777e-02
+Train: 219 [  47/48 (100%)]  Loss: 4.949 (4.85)  Loss_gt: 1.590 (1.56)  Loss_kd: 2.253 (2.21)  Loss_ofa: 1.106 (1.08) LR: 1.777e-02
+Test: [   0/9]  Time: 1.100 (1.100)  Loss:  1.1104 (1.1104)  Acc@1: 75.4883 (75.4883)  Acc@5: 91.9922 (91.9922)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.0352 (1.0746)  Acc@1: 75.3827 (74.8700)  Acc@5: 94.1327 (93.6500)
+Train: 220 [   0/48 (  0%)]  Loss: 4.879 (4.88)  Loss_gt: 1.544 (1.54)  Loss_kd: 2.253 (2.25)  Loss_ofa: 1.082 (1.08) LR: 1.738e-02
+Train: 220 [  47/48 (100%)]  Loss: 4.935 (4.82)  Loss_gt: 1.593 (1.54)  Loss_kd: 2.250 (2.20)  Loss_ofa: 1.092 (1.08) LR: 1.738e-02
+Test: [   0/9]  Time: 1.092 (1.092)  Loss:  1.1250 (1.1250)  Acc@1: 73.1445 (73.1445)  Acc@5: 92.1875 (92.1875)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.0566 (1.0920)  Acc@1: 76.2755 (73.1300)  Acc@5: 93.1122 (93.0000)
+Train: 221 [   0/48 (  0%)]  Loss: 4.691 (4.69)  Loss_gt: 1.482 (1.48)  Loss_kd: 2.150 (2.15)  Loss_ofa: 1.059 (1.06) LR: 1.699e-02
+Train: 221 [  47/48 (100%)]  Loss: 4.936 (4.82)  Loss_gt: 1.609 (1.54)  Loss_kd: 2.232 (2.20)  Loss_ofa: 1.095 (1.08) LR: 1.699e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.0869 (1.0869)  Acc@1: 74.3164 (74.3164)  Acc@5: 92.8711 (92.8711)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  1.0039 (1.0297)  Acc@1: 77.5510 (75.2800)  Acc@5: 94.6429 (94.2400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-221.pth.tar', 75.27999979248047)
+
+Train: 222 [   0/48 (  0%)]  Loss: 4.798 (4.80)  Loss_gt: 1.499 (1.50)  Loss_kd: 2.220 (2.22)  Loss_ofa: 1.079 (1.08) LR: 1.661e-02
+Train: 222 [  47/48 (100%)]  Loss: 4.936 (4.81)  Loss_gt: 1.600 (1.54)  Loss_kd: 2.241 (2.20)  Loss_ofa: 1.095 (1.08) LR: 1.661e-02
+Test: [   0/9]  Time: 0.980 (0.980)  Loss:  1.0986 (1.0986)  Acc@1: 73.0469 (73.0469)  Acc@5: 92.5781 (92.5781)
+Test: [   9/9]  Time: 0.062 (0.169)  Loss:  1.0186 (1.0418)  Acc@1: 76.0204 (75.1300)  Acc@5: 95.0255 (94.2900)
+Train: 223 [   0/48 (  0%)]  Loss: 4.774 (4.77)  Loss_gt: 1.502 (1.50)  Loss_kd: 2.193 (2.19)  Loss_ofa: 1.079 (1.08) LR: 1.624e-02
+Train: 223 [  47/48 (100%)]  Loss: 4.786 (4.81)  Loss_gt: 1.507 (1.53)  Loss_kd: 2.199 (2.20)  Loss_ofa: 1.080 (1.08) LR: 1.624e-02
+Test: [   0/9]  Time: 1.114 (1.114)  Loss:  1.0439 (1.0439)  Acc@1: 74.3164 (74.3164)  Acc@5: 94.2383 (94.2383)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  0.9561 (1.0010)  Acc@1: 76.6582 (75.9200)  Acc@5: 94.8980 (94.2500)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-223.pth.tar', 75.92000013427734)
+
+Train: 224 [   0/48 (  0%)]  Loss: 4.740 (4.74)  Loss_gt: 1.481 (1.48)  Loss_kd: 2.191 (2.19)  Loss_ofa: 1.068 (1.07) LR: 1.587e-02
+Train: 224 [  47/48 (100%)]  Loss: 4.782 (4.80)  Loss_gt: 1.531 (1.52)  Loss_kd: 2.184 (2.20)  Loss_ofa: 1.066 (1.08) LR: 1.587e-02
+Test: [   0/9]  Time: 0.931 (0.931)  Loss:  1.0088 (1.0088)  Acc@1: 75.2930 (75.2930)  Acc@5: 92.8711 (92.8711)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  0.9712 (0.9803)  Acc@1: 76.4031 (76.0600)  Acc@5: 93.8775 (94.4200)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-224.pth.tar', 76.05999997558594)
+
+Train: 225 [   0/48 (  0%)]  Loss: 4.776 (4.78)  Loss_gt: 1.506 (1.51)  Loss_kd: 2.199 (2.20)  Loss_ofa: 1.071 (1.07) LR: 1.550e-02
+Train: 225 [  47/48 (100%)]  Loss: 4.820 (4.77)  Loss_gt: 1.561 (1.51)  Loss_kd: 2.186 (2.19)  Loss_ofa: 1.072 (1.07) LR: 1.550e-02
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  1.0557 (1.0557)  Acc@1: 75.8789 (75.8789)  Acc@5: 92.2852 (92.2852)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  0.9976 (1.0181)  Acc@1: 76.0204 (75.8500)  Acc@5: 94.3878 (94.2600)
+Train: 226 [   0/48 (  0%)]  Loss: 4.762 (4.76)  Loss_gt: 1.493 (1.49)  Loss_kd: 2.200 (2.20)  Loss_ofa: 1.068 (1.07) LR: 1.513e-02
+Train: 226 [  47/48 (100%)]  Loss: 4.820 (4.78)  Loss_gt: 1.538 (1.52)  Loss_kd: 2.208 (2.19)  Loss_ofa: 1.074 (1.07) LR: 1.513e-02
+Test: [   0/9]  Time: 1.085 (1.085)  Loss:  1.0244 (1.0244)  Acc@1: 76.4648 (76.4648)  Acc@5: 93.6523 (93.6523)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  0.9917 (0.9918)  Acc@1: 76.6582 (76.3200)  Acc@5: 94.6429 (94.4800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-226.pth.tar', 76.32000013427735)
+
+Train: 227 [   0/48 (  0%)]  Loss: 4.891 (4.89)  Loss_gt: 1.547 (1.55)  Loss_kd: 2.259 (2.26)  Loss_ofa: 1.085 (1.09) LR: 1.477e-02
+Train: 227 [  47/48 (100%)]  Loss: 4.813 (4.77)  Loss_gt: 1.511 (1.51)  Loss_kd: 2.221 (2.19)  Loss_ofa: 1.081 (1.07) LR: 1.477e-02
+Test: [   0/9]  Time: 1.084 (1.084)  Loss:  1.0469 (1.0469)  Acc@1: 75.5859 (75.5859)  Acc@5: 92.7734 (92.7734)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  0.9688 (1.0205)  Acc@1: 78.0612 (75.3000)  Acc@5: 94.6429 (94.3700)
+Train: 228 [   0/48 (  0%)]  Loss: 4.860 (4.86)  Loss_gt: 1.511 (1.51)  Loss_kd: 2.264 (2.26)  Loss_ofa: 1.086 (1.09) LR: 1.442e-02
+Train: 228 [  47/48 (100%)]  Loss: 4.812 (4.77)  Loss_gt: 1.539 (1.51)  Loss_kd: 2.195 (2.19)  Loss_ofa: 1.078 (1.07) LR: 1.442e-02
+Test: [   0/9]  Time: 1.135 (1.135)  Loss:  1.1211 (1.1211)  Acc@1: 73.4375 (73.4375)  Acc@5: 92.1875 (92.1875)
+Test: [   9/9]  Time: 0.059 (0.184)  Loss:  1.0615 (1.0812)  Acc@1: 74.2347 (74.6500)  Acc@5: 93.7500 (93.4400)
+Train: 229 [   0/48 (  0%)]  Loss: 4.728 (4.73)  Loss_gt: 1.478 (1.48)  Loss_kd: 2.189 (2.19)  Loss_ofa: 1.061 (1.06) LR: 1.406e-02
+Train: 229 [  47/48 (100%)]  Loss: 4.800 (4.76)  Loss_gt: 1.534 (1.49)  Loss_kd: 2.195 (2.19)  Loss_ofa: 1.071 (1.07) LR: 1.406e-02
+Test: [   0/9]  Time: 1.055 (1.055)  Loss:  1.0586 (1.0586)  Acc@1: 75.8789 (75.8789)  Acc@5: 93.4570 (93.4570)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.9756 (1.0357)  Acc@1: 78.6990 (75.6200)  Acc@5: 95.0255 (94.4200)
+Train: 230 [   0/48 (  0%)]  Loss: 4.613 (4.61)  Loss_gt: 1.432 (1.43)  Loss_kd: 2.135 (2.13)  Loss_ofa: 1.046 (1.05) LR: 1.371e-02
+Train: 230 [  47/48 (100%)]  Loss: 4.793 (4.74)  Loss_gt: 1.546 (1.49)  Loss_kd: 2.176 (2.18)  Loss_ofa: 1.071 (1.07) LR: 1.371e-02
+Test: [   0/9]  Time: 1.097 (1.097)  Loss:  1.0381 (1.0381)  Acc@1: 74.6094 (74.6094)  Acc@5: 93.5547 (93.5547)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  0.9429 (0.9908)  Acc@1: 78.9541 (76.4400)  Acc@5: 94.3878 (94.7100)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-230.pth.tar', 76.4399997680664)
+
+Train: 231 [   0/48 (  0%)]  Loss: 4.647 (4.65)  Loss_gt: 1.424 (1.42)  Loss_kd: 2.168 (2.17)  Loss_ofa: 1.056 (1.06) LR: 1.337e-02
+Train: 231 [  47/48 (100%)]  Loss: 4.750 (4.73)  Loss_gt: 1.507 (1.48)  Loss_kd: 2.179 (2.18)  Loss_ofa: 1.064 (1.07) LR: 1.337e-02
+Test: [   0/9]  Time: 1.075 (1.075)  Loss:  1.0762 (1.0762)  Acc@1: 73.8281 (73.8281)  Acc@5: 93.6523 (93.6523)
+Test: [   9/9]  Time: 0.059 (0.178)  Loss:  1.0078 (1.0431)  Acc@1: 75.7653 (74.6000)  Acc@5: 94.5153 (93.5700)
+Train: 232 [   0/48 (  0%)]  Loss: 4.729 (4.73)  Loss_gt: 1.474 (1.47)  Loss_kd: 2.191 (2.19)  Loss_ofa: 1.064 (1.06) LR: 1.303e-02
+Train: 232 [  47/48 (100%)]  Loss: 4.705 (4.72)  Loss_gt: 1.465 (1.47)  Loss_kd: 2.169 (2.18)  Loss_ofa: 1.070 (1.07) LR: 1.303e-02
+Test: [   0/9]  Time: 1.102 (1.102)  Loss:  1.0547 (1.0547)  Acc@1: 74.9023 (74.9023)  Acc@5: 92.9688 (92.9688)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  0.9692 (1.0147)  Acc@1: 76.7857 (75.5500)  Acc@5: 94.0051 (94.1900)
+Train: 233 [   0/48 (  0%)]  Loss: 4.783 (4.78)  Loss_gt: 1.484 (1.48)  Loss_kd: 2.224 (2.22)  Loss_ofa: 1.075 (1.07) LR: 1.269e-02
+Train: 233 [  47/48 (100%)]  Loss: 4.649 (4.72)  Loss_gt: 1.448 (1.47)  Loss_kd: 2.145 (2.18)  Loss_ofa: 1.057 (1.07) LR: 1.269e-02
+Test: [   0/9]  Time: 1.023 (1.023)  Loss:  1.0283 (1.0283)  Acc@1: 74.5117 (74.5117)  Acc@5: 93.9453 (93.9453)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  0.9395 (0.9704)  Acc@1: 79.2092 (76.9500)  Acc@5: 95.0255 (95.0700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-233.pth.tar', 76.94999992675781)
+
+Train: 234 [   0/48 (  0%)]  Loss: 4.666 (4.67)  Loss_gt: 1.455 (1.46)  Loss_kd: 2.162 (2.16)  Loss_ofa: 1.049 (1.05) LR: 1.236e-02
+Train: 234 [  47/48 (100%)]  Loss: 4.627 (4.72)  Loss_gt: 1.456 (1.47)  Loss_kd: 2.128 (2.18)  Loss_ofa: 1.043 (1.07) LR: 1.236e-02
+Test: [   0/9]  Time: 1.001 (1.001)  Loss:  1.0918 (1.0918)  Acc@1: 75.5859 (75.5859)  Acc@5: 92.6758 (92.6758)
+Test: [   9/9]  Time: 0.062 (0.171)  Loss:  0.9849 (1.0555)  Acc@1: 77.5510 (75.7900)  Acc@5: 95.2806 (93.6600)
+Train: 235 [   0/48 (  0%)]  Loss: 4.729 (4.73)  Loss_gt: 1.462 (1.46)  Loss_kd: 2.195 (2.20)  Loss_ofa: 1.071 (1.07) LR: 1.203e-02
+Train: 235 [  47/48 (100%)]  Loss: 4.718 (4.70)  Loss_gt: 1.470 (1.46)  Loss_kd: 2.181 (2.17)  Loss_ofa: 1.067 (1.06) LR: 1.203e-02
+Test: [   0/9]  Time: 1.051 (1.051)  Loss:  1.0176 (1.0176)  Acc@1: 76.2695 (76.2695)  Acc@5: 93.8477 (93.8477)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.9873 (1.0042)  Acc@1: 76.2755 (75.9600)  Acc@5: 94.0051 (94.5000)
+Train: 236 [   0/48 (  0%)]  Loss: 4.532 (4.53)  Loss_gt: 1.422 (1.42)  Loss_kd: 2.081 (2.08)  Loss_ofa: 1.028 (1.03) LR: 1.171e-02
+Train: 236 [  47/48 (100%)]  Loss: 4.680 (4.69)  Loss_gt: 1.459 (1.46)  Loss_kd: 2.162 (2.17)  Loss_ofa: 1.058 (1.06) LR: 1.171e-02
+Test: [   0/9]  Time: 1.119 (1.119)  Loss:  1.0703 (1.0703)  Acc@1: 73.6328 (73.6328)  Acc@5: 93.5547 (93.5547)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  1.0127 (1.0491)  Acc@1: 76.0204 (74.7800)  Acc@5: 94.7704 (94.0000)
+Train: 237 [   0/48 (  0%)]  Loss: 4.665 (4.67)  Loss_gt: 1.447 (1.45)  Loss_kd: 2.165 (2.16)  Loss_ofa: 1.053 (1.05) LR: 1.139e-02
+Train: 237 [  47/48 (100%)]  Loss: 4.691 (4.69)  Loss_gt: 1.446 (1.45)  Loss_kd: 2.179 (2.17)  Loss_ofa: 1.066 (1.06) LR: 1.139e-02
+Test: [   0/9]  Time: 1.067 (1.067)  Loss:  1.0713 (1.0713)  Acc@1: 74.2188 (74.2188)  Acc@5: 93.2617 (93.2617)
+Test: [   9/9]  Time: 0.058 (0.178)  Loss:  0.9658 (1.0255)  Acc@1: 76.2755 (75.5600)  Acc@5: 94.5153 (94.2600)
+Train: 238 [   0/48 (  0%)]  Loss: 4.726 (4.73)  Loss_gt: 1.458 (1.46)  Loss_kd: 2.200 (2.20)  Loss_ofa: 1.068 (1.07) LR: 1.107e-02
+Train: 238 [  47/48 (100%)]  Loss: 4.759 (4.68)  Loss_gt: 1.491 (1.45)  Loss_kd: 2.188 (2.17)  Loss_ofa: 1.080 (1.06) LR: 1.107e-02
+Test: [   0/9]  Time: 0.995 (0.995)  Loss:  1.2051 (1.2051)  Acc@1: 70.9961 (70.9961)  Acc@5: 90.8203 (90.8203)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  1.0947 (1.1723)  Acc@1: 73.9796 (72.6300)  Acc@5: 92.9847 (92.0800)
+Train: 239 [   0/48 (  0%)]  Loss: 4.657 (4.66)  Loss_gt: 1.430 (1.43)  Loss_kd: 2.168 (2.17)  Loss_ofa: 1.059 (1.06) LR: 1.076e-02
+Train: 239 [  47/48 (100%)]  Loss: 4.674 (4.66)  Loss_gt: 1.463 (1.44)  Loss_kd: 2.149 (2.16)  Loss_ofa: 1.062 (1.06) LR: 1.076e-02
+Test: [   0/9]  Time: 1.245 (1.245)  Loss:  1.0879 (1.0879)  Acc@1: 73.2422 (73.2422)  Acc@5: 93.3594 (93.3594)
+Test: [   9/9]  Time: 0.062 (0.196)  Loss:  0.9614 (1.0373)  Acc@1: 78.1888 (75.4200)  Acc@5: 95.1531 (94.2300)
+Train: 240 [   0/48 (  0%)]  Loss: 4.768 (4.77)  Loss_gt: 1.481 (1.48)  Loss_kd: 2.216 (2.22)  Loss_ofa: 1.071 (1.07) LR: 1.045e-02
+Train: 240 [  47/48 (100%)]  Loss: 4.663 (4.65)  Loss_gt: 1.468 (1.43)  Loss_kd: 2.143 (2.16)  Loss_ofa: 1.052 (1.06) LR: 1.045e-02
+Test: [   0/9]  Time: 1.099 (1.099)  Loss:  1.1250 (1.1250)  Acc@1: 73.5352 (73.5352)  Acc@5: 93.9453 (93.9453)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  1.0791 (1.0969)  Acc@1: 74.1071 (74.3200)  Acc@5: 93.1122 (93.6100)
+Train: 241 [   0/48 (  0%)]  Loss: 4.534 (4.53)  Loss_gt: 1.414 (1.41)  Loss_kd: 2.091 (2.09)  Loss_ofa: 1.030 (1.03) LR: 1.015e-02
+Train: 241 [  47/48 (100%)]  Loss: 4.636 (4.63)  Loss_gt: 1.419 (1.42)  Loss_kd: 2.162 (2.15)  Loss_ofa: 1.056 (1.05) LR: 1.015e-02
+Test: [   0/9]  Time: 1.129 (1.129)  Loss:  1.0186 (1.0186)  Acc@1: 75.2930 (75.2930)  Acc@5: 93.6523 (93.6523)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  0.9189 (0.9714)  Acc@1: 78.3163 (77.0200)  Acc@5: 95.1531 (95.0300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-241.pth.tar', 77.01999967041016)
+
+Train: 242 [   0/48 (  0%)]  Loss: 4.592 (4.59)  Loss_gt: 1.370 (1.37)  Loss_kd: 2.172 (2.17)  Loss_ofa: 1.051 (1.05) LR: 9.853e-03
+Train: 242 [  47/48 (100%)]  Loss: 4.693 (4.62)  Loss_gt: 1.450 (1.41)  Loss_kd: 2.175 (2.15)  Loss_ofa: 1.068 (1.05) LR: 9.853e-03
+Test: [   0/9]  Time: 1.057 (1.057)  Loss:  0.9980 (0.9980)  Acc@1: 76.2695 (76.2695)  Acc@5: 93.6523 (93.6523)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  0.9009 (0.9523)  Acc@1: 78.5714 (77.0600)  Acc@5: 94.7704 (94.8600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-242.pth.tar', 77.05999982910156)
+
+Train: 243 [   0/48 (  0%)]  Loss: 4.581 (4.58)  Loss_gt: 1.406 (1.41)  Loss_kd: 2.131 (2.13)  Loss_ofa: 1.044 (1.04) LR: 9.560e-03
+Train: 243 [  47/48 (100%)]  Loss: 4.656 (4.62)  Loss_gt: 1.433 (1.42)  Loss_kd: 2.165 (2.15)  Loss_ofa: 1.058 (1.05) LR: 9.560e-03
+Test: [   0/9]  Time: 1.011 (1.011)  Loss:  1.0156 (1.0156)  Acc@1: 75.7812 (75.7812)  Acc@5: 93.4570 (93.4570)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  0.9785 (1.0044)  Acc@1: 76.1480 (75.9600)  Acc@5: 94.1327 (94.2300)
+Train: 244 [   0/48 (  0%)]  Loss: 4.656 (4.66)  Loss_gt: 1.456 (1.46)  Loss_kd: 2.152 (2.15)  Loss_ofa: 1.048 (1.05) LR: 9.270e-03
+Train: 244 [  47/48 (100%)]  Loss: 4.669 (4.62)  Loss_gt: 1.440 (1.41)  Loss_kd: 2.170 (2.15)  Loss_ofa: 1.059 (1.05) LR: 9.270e-03
+Test: [   0/9]  Time: 0.987 (0.987)  Loss:  1.0605 (1.0605)  Acc@1: 73.0469 (73.0469)  Acc@5: 93.5547 (93.5547)
+Test: [   9/9]  Time: 0.062 (0.170)  Loss:  0.9795 (1.0308)  Acc@1: 76.4031 (75.3100)  Acc@5: 94.6429 (94.3300)
+Train: 245 [   0/48 (  0%)]  Loss: 4.641 (4.64)  Loss_gt: 1.439 (1.44)  Loss_kd: 2.155 (2.15)  Loss_ofa: 1.047 (1.05) LR: 8.986e-03
+Train: 245 [  47/48 (100%)]  Loss: 4.580 (4.62)  Loss_gt: 1.417 (1.41)  Loss_kd: 2.121 (2.15)  Loss_ofa: 1.043 (1.05) LR: 8.986e-03
+Test: [   0/9]  Time: 1.011 (1.011)  Loss:  0.9614 (0.9614)  Acc@1: 77.1484 (77.1484)  Acc@5: 95.5078 (95.5078)
+Test: [   9/9]  Time: 0.058 (0.172)  Loss:  0.9165 (0.9377)  Acc@1: 78.9541 (77.9700)  Acc@5: 95.0255 (95.0100)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-245.pth.tar', 77.9699997680664)
+
+Train: 246 [   0/48 (  0%)]  Loss: 4.566 (4.57)  Loss_gt: 1.382 (1.38)  Loss_kd: 2.142 (2.14)  Loss_ofa: 1.042 (1.04) LR: 8.706e-03
+Train: 246 [  47/48 (100%)]  Loss: 4.647 (4.62)  Loss_gt: 1.441 (1.41)  Loss_kd: 2.152 (2.16)  Loss_ofa: 1.054 (1.05) LR: 8.706e-03
+Test: [   0/9]  Time: 1.059 (1.059)  Loss:  0.9771 (0.9771)  Acc@1: 77.1484 (77.1484)  Acc@5: 94.7266 (94.7266)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  0.9326 (0.9524)  Acc@1: 78.4439 (77.4800)  Acc@5: 94.6429 (95.2700)
+Train: 247 [   0/48 (  0%)]  Loss: 4.626 (4.63)  Loss_gt: 1.397 (1.40)  Loss_kd: 2.171 (2.17)  Loss_ofa: 1.058 (1.06) LR: 8.430e-03
+Train: 247 [  47/48 (100%)]  Loss: 4.537 (4.60)  Loss_gt: 1.388 (1.40)  Loss_kd: 2.115 (2.15)  Loss_ofa: 1.034 (1.05) LR: 8.430e-03
+Test: [   0/9]  Time: 1.030 (1.030)  Loss:  0.9717 (0.9717)  Acc@1: 78.3203 (78.3203)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.062 (0.174)  Loss:  0.8940 (0.9491)  Acc@1: 80.2296 (78.1000)  Acc@5: 96.1735 (95.3700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-247.pth.tar', 78.0999999633789)
+
+Train: 248 [   0/48 (  0%)]  Loss: 4.550 (4.55)  Loss_gt: 1.351 (1.35)  Loss_kd: 2.147 (2.15)  Loss_ofa: 1.051 (1.05) LR: 8.159e-03
+Train: 248 [  47/48 (100%)]  Loss: 4.613 (4.59)  Loss_gt: 1.418 (1.39)  Loss_kd: 2.150 (2.15)  Loss_ofa: 1.045 (1.05) LR: 8.159e-03
+Test: [   0/9]  Time: 1.093 (1.093)  Loss:  1.0781 (1.0781)  Acc@1: 74.7070 (74.7070)  Acc@5: 93.3594 (93.3594)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  1.0137 (1.0696)  Acc@1: 76.7857 (74.4300)  Acc@5: 94.2602 (93.8700)
+Train: 249 [   0/48 (  0%)]  Loss: 4.477 (4.48)  Loss_gt: 1.328 (1.33)  Loss_kd: 2.107 (2.11)  Loss_ofa: 1.042 (1.04) LR: 7.893e-03
+Train: 249 [  47/48 (100%)]  Loss: 4.509 (4.59)  Loss_gt: 1.369 (1.40)  Loss_kd: 2.097 (2.15)  Loss_ofa: 1.043 (1.05) LR: 7.893e-03
+Test: [   0/9]  Time: 1.175 (1.175)  Loss:  0.9990 (0.9990)  Acc@1: 76.7578 (76.7578)  Acc@5: 94.1406 (94.1406)
+Test: [   9/9]  Time: 0.062 (0.189)  Loss:  0.9297 (0.9700)  Acc@1: 79.9745 (77.8400)  Acc@5: 95.0255 (94.8200)
+Train: 250 [   0/48 (  0%)]  Loss: 4.574 (4.57)  Loss_gt: 1.397 (1.40)  Loss_kd: 2.131 (2.13)  Loss_ofa: 1.046 (1.05) LR: 7.632e-03
+Train: 250 [  47/48 (100%)]  Loss: 4.662 (4.58)  Loss_gt: 1.418 (1.38)  Loss_kd: 2.179 (2.14)  Loss_ofa: 1.065 (1.05) LR: 7.632e-03
+Test: [   0/9]  Time: 1.047 (1.047)  Loss:  1.0400 (1.0400)  Acc@1: 76.6602 (76.6602)  Acc@5: 93.0664 (93.0664)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.9526 (1.0096)  Acc@1: 77.5510 (76.6800)  Acc@5: 95.4082 (94.4200)
+Train: 251 [   0/48 (  0%)]  Loss: 4.486 (4.49)  Loss_gt: 1.344 (1.34)  Loss_kd: 2.115 (2.11)  Loss_ofa: 1.027 (1.03) LR: 7.375e-03
+Train: 251 [  47/48 (100%)]  Loss: 4.633 (4.56)  Loss_gt: 1.429 (1.38)  Loss_kd: 2.155 (2.13)  Loss_ofa: 1.050 (1.05) LR: 7.375e-03
+Test: [   0/9]  Time: 1.175 (1.175)  Loss:  0.9658 (0.9658)  Acc@1: 77.8320 (77.8320)  Acc@5: 93.6523 (93.6523)
+Test: [   9/9]  Time: 0.062 (0.189)  Loss:  0.8940 (0.9224)  Acc@1: 79.9745 (78.9300)  Acc@5: 95.1531 (95.3700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-251.pth.tar', 78.9299998046875)
+
+Train: 252 [   0/48 (  0%)]  Loss: 4.491 (4.49)  Loss_gt: 1.337 (1.34)  Loss_kd: 2.116 (2.12)  Loss_ofa: 1.038 (1.04) LR: 7.123e-03
+Train: 252 [  47/48 (100%)]  Loss: 4.590 (4.58)  Loss_gt: 1.399 (1.38)  Loss_kd: 2.144 (2.15)  Loss_ofa: 1.047 (1.05) LR: 7.123e-03
+Test: [   0/9]  Time: 0.967 (0.967)  Loss:  1.0264 (1.0264)  Acc@1: 76.6602 (76.6602)  Acc@5: 93.9453 (93.9453)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  0.9214 (0.9917)  Acc@1: 79.9745 (77.2400)  Acc@5: 95.0255 (94.7600)
+Train: 253 [   0/48 (  0%)]  Loss: 4.463 (4.46)  Loss_gt: 1.365 (1.36)  Loss_kd: 2.076 (2.08)  Loss_ofa: 1.023 (1.02) LR: 6.875e-03
+Train: 253 [  47/48 (100%)]  Loss: 4.552 (4.55)  Loss_gt: 1.351 (1.37)  Loss_kd: 2.156 (2.14)  Loss_ofa: 1.044 (1.04) LR: 6.875e-03
+Test: [   0/9]  Time: 1.117 (1.117)  Loss:  0.9966 (0.9966)  Acc@1: 76.9531 (76.9531)  Acc@5: 94.3359 (94.3359)
+Test: [   9/9]  Time: 0.062 (0.184)  Loss:  0.9014 (0.9569)  Acc@1: 80.1020 (78.4200)  Acc@5: 96.4286 (95.4500)
+Train: 254 [   0/48 (  0%)]  Loss: 4.532 (4.53)  Loss_gt: 1.359 (1.36)  Loss_kd: 2.134 (2.13)  Loss_ofa: 1.039 (1.04) LR: 6.633e-03
+Train: 254 [  47/48 (100%)]  Loss: 4.460 (4.54)  Loss_gt: 1.351 (1.37)  Loss_kd: 2.073 (2.13)  Loss_ofa: 1.035 (1.04) LR: 6.633e-03
+Test: [   0/9]  Time: 0.929 (0.929)  Loss:  0.9932 (0.9932)  Acc@1: 77.2461 (77.2461)  Acc@5: 93.9453 (93.9453)
+Test: [   9/9]  Time: 0.062 (0.164)  Loss:  0.8823 (0.9454)  Acc@1: 79.7194 (78.2300)  Acc@5: 95.7908 (95.0200)
+Train: 255 [   0/48 (  0%)]  Loss: 4.662 (4.66)  Loss_gt: 1.400 (1.40)  Loss_kd: 2.196 (2.20)  Loss_ofa: 1.066 (1.07) LR: 6.395e-03
+Train: 255 [  47/48 (100%)]  Loss: 4.361 (4.53)  Loss_gt: 1.323 (1.36)  Loss_kd: 2.019 (2.13)  Loss_ofa: 1.019 (1.04) LR: 6.395e-03
+Test: [   0/9]  Time: 1.075 (1.075)  Loss:  0.9780 (0.9780)  Acc@1: 77.8320 (77.8320)  Acc@5: 94.5312 (94.5312)
+Test: [   9/9]  Time: 0.059 (0.178)  Loss:  0.9102 (0.9404)  Acc@1: 80.1020 (78.7000)  Acc@5: 95.1531 (95.5400)
+Train: 256 [   0/48 (  0%)]  Loss: 4.522 (4.52)  Loss_gt: 1.348 (1.35)  Loss_kd: 2.135 (2.13)  Loss_ofa: 1.039 (1.04) LR: 6.162e-03
+Train: 256 [  47/48 (100%)]  Loss: 4.452 (4.53)  Loss_gt: 1.344 (1.35)  Loss_kd: 2.076 (2.13)  Loss_ofa: 1.032 (1.04) LR: 6.162e-03
+Test: [   0/9]  Time: 1.129 (1.129)  Loss:  0.9331 (0.9331)  Acc@1: 78.9062 (78.9062)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.061 (0.184)  Loss:  0.8970 (0.9213)  Acc@1: 80.2296 (78.9600)  Acc@5: 95.4082 (95.3500)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-256.pth.tar', 78.9599999633789)
+
+Train: 257 [   0/48 (  0%)]  Loss: 4.462 (4.46)  Loss_gt: 1.308 (1.31)  Loss_kd: 2.115 (2.12)  Loss_ofa: 1.039 (1.04) LR: 5.934e-03
+Train: 257 [  47/48 (100%)]  Loss: 4.510 (4.52)  Loss_gt: 1.354 (1.35)  Loss_kd: 2.122 (2.13)  Loss_ofa: 1.034 (1.04) LR: 5.934e-03
+Test: [   0/9]  Time: 1.105 (1.105)  Loss:  0.9546 (0.9546)  Acc@1: 78.5156 (78.5156)  Acc@5: 94.4336 (94.4336)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  0.9058 (0.9158)  Acc@1: 79.9745 (78.9500)  Acc@5: 94.7704 (95.4000)
+Train: 258 [   0/48 (  0%)]  Loss: 4.529 (4.53)  Loss_gt: 1.320 (1.32)  Loss_kd: 2.166 (2.17)  Loss_ofa: 1.042 (1.04) LR: 5.711e-03
+Train: 258 [  47/48 (100%)]  Loss: 4.607 (4.51)  Loss_gt: 1.360 (1.34)  Loss_kd: 2.184 (2.13)  Loss_ofa: 1.063 (1.04) LR: 5.711e-03
+Test: [   0/9]  Time: 1.232 (1.232)  Loss:  0.9722 (0.9722)  Acc@1: 78.0273 (78.0273)  Acc@5: 93.4570 (93.4570)
+Test: [   9/9]  Time: 0.062 (0.194)  Loss:  0.8892 (0.9254)  Acc@1: 79.5918 (78.5200)  Acc@5: 95.4082 (95.2500)
+Train: 259 [   0/48 (  0%)]  Loss: 4.380 (4.38)  Loss_gt: 1.285 (1.28)  Loss_kd: 2.072 (2.07)  Loss_ofa: 1.023 (1.02) LR: 5.493e-03
+Train: 259 [  47/48 (100%)]  Loss: 4.454 (4.51)  Loss_gt: 1.310 (1.34)  Loss_kd: 2.113 (2.13)  Loss_ofa: 1.031 (1.04) LR: 5.493e-03
+Test: [   0/9]  Time: 1.084 (1.084)  Loss:  0.9893 (0.9893)  Acc@1: 78.2227 (78.2227)  Acc@5: 94.2383 (94.2383)
+Test: [   9/9]  Time: 0.062 (0.179)  Loss:  0.8921 (0.9196)  Acc@1: 80.9949 (79.4200)  Acc@5: 95.4082 (95.6500)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-259.pth.tar', 79.4199998413086)
+
+Train: 260 [   0/48 (  0%)]  Loss: 4.427 (4.43)  Loss_gt: 1.284 (1.28)  Loss_kd: 2.117 (2.12)  Loss_ofa: 1.025 (1.03) LR: 5.279e-03
+Train: 260 [  47/48 (100%)]  Loss: 4.397 (4.48)  Loss_gt: 1.293 (1.33)  Loss_kd: 2.087 (2.11)  Loss_ofa: 1.017 (1.04) LR: 5.279e-03
+Test: [   0/9]  Time: 1.039 (1.039)  Loss:  0.9722 (0.9722)  Acc@1: 78.3203 (78.3203)  Acc@5: 94.7266 (94.7266)
+Test: [   9/9]  Time: 0.059 (0.175)  Loss:  0.8926 (0.9179)  Acc@1: 79.5918 (79.1000)  Acc@5: 94.8980 (95.4200)
+Train: 261 [   0/48 (  0%)]  Loss: 4.506 (4.51)  Loss_gt: 1.309 (1.31)  Loss_kd: 2.162 (2.16)  Loss_ofa: 1.035 (1.03) LR: 5.071e-03
+Train: 261 [  47/48 (100%)]  Loss: 4.445 (4.48)  Loss_gt: 1.347 (1.33)  Loss_kd: 2.086 (2.12)  Loss_ofa: 1.011 (1.04) LR: 5.071e-03
+Test: [   0/9]  Time: 1.018 (1.018)  Loss:  0.9888 (0.9888)  Acc@1: 78.5156 (78.5156)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  0.8999 (0.9291)  Acc@1: 79.4643 (79.5900)  Acc@5: 95.9184 (95.7100)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-261.pth.tar', 79.59000008544922)
+
+Train: 262 [   0/48 (  0%)]  Loss: 4.529 (4.53)  Loss_gt: 1.354 (1.35)  Loss_kd: 2.135 (2.14)  Loss_ofa: 1.039 (1.04) LR: 4.868e-03
+Train: 262 [  47/48 (100%)]  Loss: 4.566 (4.48)  Loss_gt: 1.359 (1.32)  Loss_kd: 2.157 (2.12)  Loss_ofa: 1.050 (1.04) LR: 4.868e-03
+Test: [   0/9]  Time: 0.966 (0.966)  Loss:  0.9541 (0.9541)  Acc@1: 79.5898 (79.5898)  Acc@5: 94.7266 (94.7266)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  0.9126 (0.9184)  Acc@1: 80.7398 (79.8300)  Acc@5: 95.4082 (95.4600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-262.pth.tar', 79.82999968261718)
+
+Train: 263 [   0/48 (  0%)]  Loss: 4.350 (4.35)  Loss_gt: 1.266 (1.27)  Loss_kd: 2.068 (2.07)  Loss_ofa: 1.016 (1.02) LR: 4.669e-03
+Train: 263 [  47/48 (100%)]  Loss: 4.515 (4.47)  Loss_gt: 1.337 (1.32)  Loss_kd: 2.137 (2.12)  Loss_ofa: 1.041 (1.03) LR: 4.669e-03
+Test: [   0/9]  Time: 1.054 (1.054)  Loss:  0.9756 (0.9756)  Acc@1: 78.6133 (78.6133)  Acc@5: 94.3359 (94.3359)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.9233 (0.9306)  Acc@1: 78.8265 (79.3200)  Acc@5: 96.1735 (95.7300)
+Train: 264 [   0/48 (  0%)]  Loss: 4.449 (4.45)  Loss_gt: 1.311 (1.31)  Loss_kd: 2.114 (2.11)  Loss_ofa: 1.024 (1.02) LR: 4.476e-03
+Train: 264 [  47/48 (100%)]  Loss: 4.518 (4.47)  Loss_gt: 1.329 (1.32)  Loss_kd: 2.138 (2.12)  Loss_ofa: 1.052 (1.03) LR: 4.476e-03
+Test: [   0/9]  Time: 1.017 (1.017)  Loss:  0.9453 (0.9453)  Acc@1: 79.6875 (79.6875)  Acc@5: 94.5312 (94.5312)
+Test: [   9/9]  Time: 0.059 (0.172)  Loss:  0.9287 (0.9366)  Acc@1: 78.3163 (78.7000)  Acc@5: 95.5357 (95.3900)
+Train: 265 [   0/48 (  0%)]  Loss: 4.522 (4.52)  Loss_gt: 1.353 (1.35)  Loss_kd: 2.129 (2.13)  Loss_ofa: 1.041 (1.04) LR: 4.288e-03
+Train: 265 [  47/48 (100%)]  Loss: 4.570 (4.47)  Loss_gt: 1.355 (1.31)  Loss_kd: 2.169 (2.12)  Loss_ofa: 1.045 (1.03) LR: 4.288e-03
+Test: [   0/9]  Time: 1.095 (1.095)  Loss:  0.9790 (0.9790)  Acc@1: 78.0273 (78.0273)  Acc@5: 94.5312 (94.5312)
+Test: [   9/9]  Time: 0.062 (0.181)  Loss:  0.9106 (0.9227)  Acc@1: 79.2092 (79.1400)  Acc@5: 95.4082 (95.6100)
+Train: 266 [   0/48 (  0%)]  Loss: 4.312 (4.31)  Loss_gt: 1.253 (1.25)  Loss_kd: 2.053 (2.05)  Loss_ofa: 1.006 (1.01) LR: 4.105e-03
+Train: 266 [  47/48 (100%)]  Loss: 4.501 (4.46)  Loss_gt: 1.355 (1.31)  Loss_kd: 2.104 (2.12)  Loss_ofa: 1.042 (1.03) LR: 4.105e-03
+Test: [   0/9]  Time: 1.054 (1.054)  Loss:  0.9653 (0.9653)  Acc@1: 77.7344 (77.7344)  Acc@5: 94.2383 (94.2383)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  0.9268 (0.9385)  Acc@1: 79.0816 (79.0100)  Acc@5: 95.4082 (95.5500)
+Train: 267 [   0/48 (  0%)]  Loss: 4.509 (4.51)  Loss_gt: 1.319 (1.32)  Loss_kd: 2.149 (2.15)  Loss_ofa: 1.040 (1.04) LR: 3.926e-03
+Train: 267 [  47/48 (100%)]  Loss: 4.423 (4.45)  Loss_gt: 1.287 (1.30)  Loss_kd: 2.116 (2.11)  Loss_ofa: 1.021 (1.03) LR: 3.926e-03
+Test: [   0/9]  Time: 1.008 (1.008)  Loss:  0.9424 (0.9424)  Acc@1: 78.8086 (78.8086)  Acc@5: 94.6289 (94.6289)
+Test: [   9/9]  Time: 0.062 (0.172)  Loss:  0.8862 (0.9010)  Acc@1: 79.3367 (79.7600)  Acc@5: 95.5357 (95.8000)
+Train: 268 [   0/48 (  0%)]  Loss: 4.479 (4.48)  Loss_gt: 1.295 (1.30)  Loss_kd: 2.143 (2.14)  Loss_ofa: 1.041 (1.04) LR: 3.753e-03
+Train: 268 [  47/48 (100%)]  Loss: 4.397 (4.44)  Loss_gt: 1.295 (1.30)  Loss_kd: 2.084 (2.11)  Loss_ofa: 1.018 (1.03) LR: 3.753e-03
+Test: [   0/9]  Time: 1.049 (1.049)  Loss:  0.9551 (0.9551)  Acc@1: 79.0039 (79.0039)  Acc@5: 94.0430 (94.0430)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.8789 (0.9065)  Acc@1: 81.2500 (79.4400)  Acc@5: 95.6633 (95.6800)
+Train: 269 [   0/48 (  0%)]  Loss: 4.446 (4.45)  Loss_gt: 1.279 (1.28)  Loss_kd: 2.131 (2.13)  Loss_ofa: 1.037 (1.04) LR: 3.585e-03
+Train: 269 [  47/48 (100%)]  Loss: 4.349 (4.42)  Loss_gt: 1.279 (1.29)  Loss_kd: 2.053 (2.10)  Loss_ofa: 1.018 (1.03) LR: 3.585e-03
+Test: [   0/9]  Time: 0.969 (0.969)  Loss:  0.9487 (0.9487)  Acc@1: 79.1992 (79.1992)  Acc@5: 94.9219 (94.9219)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  0.8696 (0.8879)  Acc@1: 81.1224 (80.1000)  Acc@5: 94.7704 (95.9600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-269.pth.tar', 80.09999962158203)
+
+Train: 270 [   0/48 (  0%)]  Loss: 4.426 (4.43)  Loss_gt: 1.280 (1.28)  Loss_kd: 2.108 (2.11)  Loss_ofa: 1.038 (1.04) LR: 3.423e-03
+Train: 270 [  47/48 (100%)]  Loss: 4.509 (4.43)  Loss_gt: 1.331 (1.29)  Loss_kd: 2.145 (2.11)  Loss_ofa: 1.033 (1.03) LR: 3.423e-03
+Test: [   0/9]  Time: 1.054 (1.054)  Loss:  0.9404 (0.9404)  Acc@1: 79.3945 (79.3945)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.8853 (0.9057)  Acc@1: 79.9745 (80.0400)  Acc@5: 96.0459 (95.9100)
+Train: 271 [   0/48 (  0%)]  Loss: 4.454 (4.45)  Loss_gt: 1.311 (1.31)  Loss_kd: 2.112 (2.11)  Loss_ofa: 1.031 (1.03) LR: 3.265e-03
+Train: 271 [  47/48 (100%)]  Loss: 4.412 (4.42)  Loss_gt: 1.288 (1.28)  Loss_kd: 2.105 (2.10)  Loss_ofa: 1.018 (1.03) LR: 3.265e-03
+Test: [   0/9]  Time: 0.981 (0.981)  Loss:  0.9307 (0.9307)  Acc@1: 80.4688 (80.4688)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.058 (0.169)  Loss:  0.8555 (0.8835)  Acc@1: 81.6327 (80.2900)  Acc@5: 95.5357 (96.0600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-271.pth.tar', 80.28999993896484)
+
+Train: 272 [   0/48 (  0%)]  Loss: 4.461 (4.46)  Loss_gt: 1.315 (1.32)  Loss_kd: 2.117 (2.12)  Loss_ofa: 1.029 (1.03) LR: 3.113e-03
+Train: 272 [  47/48 (100%)]  Loss: 4.444 (4.43)  Loss_gt: 1.289 (1.29)  Loss_kd: 2.118 (2.11)  Loss_ofa: 1.037 (1.03) LR: 3.113e-03
+Test: [   0/9]  Time: 1.079 (1.079)  Loss:  0.9575 (0.9575)  Acc@1: 79.9805 (79.9805)  Acc@5: 94.3359 (94.3359)
+Test: [   9/9]  Time: 0.059 (0.179)  Loss:  0.8921 (0.9221)  Acc@1: 80.8673 (79.5700)  Acc@5: 95.9184 (95.6000)
+Train: 273 [   0/48 (  0%)]  Loss: 4.411 (4.41)  Loss_gt: 1.284 (1.28)  Loss_kd: 2.104 (2.10)  Loss_ofa: 1.022 (1.02) LR: 2.965e-03
+Train: 273 [  47/48 (100%)]  Loss: 4.455 (4.40)  Loss_gt: 1.272 (1.27)  Loss_kd: 2.136 (2.10)  Loss_ofa: 1.047 (1.03) LR: 2.965e-03
+Test: [   0/9]  Time: 0.953 (0.953)  Loss:  0.9443 (0.9443)  Acc@1: 80.2734 (80.2734)  Acc@5: 94.5312 (94.5312)
+Test: [   9/9]  Time: 0.062 (0.166)  Loss:  0.8691 (0.8934)  Acc@1: 82.0153 (80.3400)  Acc@5: 95.7908 (96.0300)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-273.pth.tar', 80.33999987792969)
+
+Train: 274 [   0/48 (  0%)]  Loss: 4.430 (4.43)  Loss_gt: 1.293 (1.29)  Loss_kd: 2.109 (2.11)  Loss_ofa: 1.027 (1.03) LR: 2.823e-03
+Train: 274 [  47/48 (100%)]  Loss: 4.380 (4.40)  Loss_gt: 1.263 (1.27)  Loss_kd: 2.091 (2.10)  Loss_ofa: 1.026 (1.03) LR: 2.823e-03
+Test: [   0/9]  Time: 0.955 (0.955)  Loss:  0.9517 (0.9517)  Acc@1: 79.3945 (79.3945)  Acc@5: 95.3125 (95.3125)
+Test: [   9/9]  Time: 0.062 (0.167)  Loss:  0.8862 (0.9153)  Acc@1: 81.6327 (80.0700)  Acc@5: 96.1735 (95.9900)
+Train: 275 [   0/48 (  0%)]  Loss: 4.334 (4.33)  Loss_gt: 1.249 (1.25)  Loss_kd: 2.073 (2.07)  Loss_ofa: 1.012 (1.01) LR: 2.687e-03
+Train: 275 [  47/48 (100%)]  Loss: 4.416 (4.40)  Loss_gt: 1.250 (1.27)  Loss_kd: 2.133 (2.10)  Loss_ofa: 1.032 (1.03) LR: 2.687e-03
+Test: [   0/9]  Time: 1.051 (1.051)  Loss:  0.9536 (0.9536)  Acc@1: 79.2969 (79.2969)  Acc@5: 94.5312 (94.5312)
+Test: [   9/9]  Time: 0.062 (0.176)  Loss:  0.8569 (0.8971)  Acc@1: 82.1429 (80.4900)  Acc@5: 95.6633 (96.0800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-275.pth.tar', 80.48999965820313)
+
+Train: 276 [   0/48 (  0%)]  Loss: 4.543 (4.54)  Loss_gt: 1.299 (1.30)  Loss_kd: 2.188 (2.19)  Loss_ofa: 1.056 (1.06) LR: 2.555e-03
+Train: 276 [  47/48 (100%)]  Loss: 4.331 (4.39)  Loss_gt: 1.252 (1.26)  Loss_kd: 2.056 (2.10)  Loss_ofa: 1.023 (1.02) LR: 2.555e-03
+Test: [   0/9]  Time: 1.168 (1.168)  Loss:  0.9102 (0.9102)  Acc@1: 80.5664 (80.5664)  Acc@5: 95.2148 (95.2148)
+Test: [   9/9]  Time: 0.062 (0.188)  Loss:  0.8589 (0.8658)  Acc@1: 80.4847 (80.4400)  Acc@5: 95.1531 (95.9600)
+Train: 277 [   0/48 (  0%)]  Loss: 4.405 (4.41)  Loss_gt: 1.300 (1.30)  Loss_kd: 2.085 (2.08)  Loss_ofa: 1.021 (1.02) LR: 2.429e-03
+Train: 277 [  47/48 (100%)]  Loss: 4.470 (4.39)  Loss_gt: 1.312 (1.27)  Loss_kd: 2.122 (2.10)  Loss_ofa: 1.035 (1.02) LR: 2.429e-03
+Test: [   0/9]  Time: 1.090 (1.090)  Loss:  0.9370 (0.9370)  Acc@1: 79.3945 (79.3945)  Acc@5: 95.5078 (95.5078)
+Test: [   9/9]  Time: 0.062 (0.180)  Loss:  0.8750 (0.9043)  Acc@1: 80.4847 (80.3200)  Acc@5: 96.0459 (96.0000)
+Train: 278 [   0/48 (  0%)]  Loss: 4.394 (4.39)  Loss_gt: 1.284 (1.28)  Loss_kd: 2.095 (2.10)  Loss_ofa: 1.015 (1.02) LR: 2.308e-03
+Train: 278 [  47/48 (100%)]  Loss: 4.353 (4.38)  Loss_gt: 1.249 (1.26)  Loss_kd: 2.079 (2.10)  Loss_ofa: 1.025 (1.02) LR: 2.308e-03
+Test: [   0/9]  Time: 1.121 (1.121)  Loss:  0.9438 (0.9438)  Acc@1: 79.4922 (79.4922)  Acc@5: 94.9219 (94.9219)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  0.8740 (0.8964)  Acc@1: 80.9949 (80.1900)  Acc@5: 95.9184 (95.9400)
+Train: 279 [   0/48 (  0%)]  Loss: 4.441 (4.44)  Loss_gt: 1.274 (1.27)  Loss_kd: 2.137 (2.14)  Loss_ofa: 1.031 (1.03) LR: 2.192e-03
+Train: 279 [  47/48 (100%)]  Loss: 4.364 (4.38)  Loss_gt: 1.243 (1.26)  Loss_kd: 2.097 (2.10)  Loss_ofa: 1.025 (1.02) LR: 2.192e-03
+Test: [   0/9]  Time: 1.215 (1.215)  Loss:  0.9395 (0.9395)  Acc@1: 79.5898 (79.5898)  Acc@5: 94.4336 (94.4336)
+Test: [   9/9]  Time: 0.062 (0.193)  Loss:  0.8755 (0.8982)  Acc@1: 81.8878 (80.4000)  Acc@5: 96.0459 (96.0000)
+Train: 280 [   0/48 (  0%)]  Loss: 4.461 (4.46)  Loss_gt: 1.281 (1.28)  Loss_kd: 2.140 (2.14)  Loss_ofa: 1.040 (1.04) LR: 2.082e-03
+Train: 280 [  47/48 (100%)]  Loss: 4.207 (4.38)  Loss_gt: 1.202 (1.25)  Loss_kd: 2.008 (2.10)  Loss_ofa: 0.9973 (1.02) LR: 2.082e-03
+Test: [   0/9]  Time: 1.166 (1.166)  Loss:  0.9248 (0.9248)  Acc@1: 80.2734 (80.2734)  Acc@5: 95.1172 (95.1172)
+Test: [   9/9]  Time: 0.062 (0.188)  Loss:  0.8735 (0.8829)  Acc@1: 81.5051 (80.8500)  Acc@5: 95.6633 (96.1600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-280.pth.tar', 80.8500001586914)
+
+Train: 281 [   0/48 (  0%)]  Loss: 4.408 (4.41)  Loss_gt: 1.259 (1.26)  Loss_kd: 2.126 (2.13)  Loss_ofa: 1.024 (1.02) LR: 1.977e-03
+Train: 281 [  47/48 (100%)]  Loss: 4.474 (4.36)  Loss_gt: 1.294 (1.25)  Loss_kd: 2.134 (2.09)  Loss_ofa: 1.046 (1.02) LR: 1.977e-03
+Test: [   0/9]  Time: 1.111 (1.111)  Loss:  0.9355 (0.9355)  Acc@1: 79.1016 (79.1016)  Acc@5: 94.6289 (94.6289)
+Test: [   9/9]  Time: 0.062 (0.182)  Loss:  0.8677 (0.8870)  Acc@1: 81.8878 (80.3800)  Acc@5: 96.1735 (96.0700)
+Train: 282 [   0/48 (  0%)]  Loss: 4.332 (4.33)  Loss_gt: 1.243 (1.24)  Loss_kd: 2.070 (2.07)  Loss_ofa: 1.019 (1.02) LR: 1.877e-03
+Train: 282 [  47/48 (100%)]  Loss: 4.367 (4.36)  Loss_gt: 1.248 (1.25)  Loss_kd: 2.099 (2.09)  Loss_ofa: 1.019 (1.02) LR: 1.877e-03
+Test: [   0/9]  Time: 1.120 (1.120)  Loss:  0.9307 (0.9307)  Acc@1: 80.0781 (80.0781)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.062 (0.183)  Loss:  0.8774 (0.8947)  Acc@1: 81.3775 (80.5300)  Acc@5: 95.6633 (95.9300)
+Train: 283 [   0/48 (  0%)]  Loss: 4.177 (4.18)  Loss_gt: 1.228 (1.23)  Loss_kd: 1.973 (1.97)  Loss_ofa: 0.9759 (0.976) LR: 1.782e-03
+Train: 283 [  47/48 (100%)]  Loss: 4.312 (4.37)  Loss_gt: 1.238 (1.25)  Loss_kd: 2.066 (2.10)  Loss_ofa: 1.008 (1.02) LR: 1.782e-03
+Test: [   0/9]  Time: 1.069 (1.069)  Loss:  0.9355 (0.9355)  Acc@1: 79.2969 (79.2969)  Acc@5: 95.1172 (95.1172)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  0.8818 (0.8938)  Acc@1: 81.3775 (80.2600)  Acc@5: 96.0459 (96.2000)
+Train: 284 [   0/48 (  0%)]  Loss: 4.251 (4.25)  Loss_gt: 1.204 (1.20)  Loss_kd: 2.047 (2.05)  Loss_ofa: 1.000 (1.00) LR: 1.693e-03
+Train: 284 [  47/48 (100%)]  Loss: 4.335 (4.34)  Loss_gt: 1.239 (1.23)  Loss_kd: 2.086 (2.09)  Loss_ofa: 1.011 (1.02) LR: 1.693e-03
+Test: [   0/9]  Time: 1.043 (1.043)  Loss:  0.9316 (0.9316)  Acc@1: 80.3711 (80.3711)  Acc@5: 95.1172 (95.1172)
+Test: [   9/9]  Time: 0.062 (0.175)  Loss:  0.8643 (0.8819)  Acc@1: 81.6327 (80.8900)  Acc@5: 96.1735 (96.2400)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-284.pth.tar', 80.88999993896485)
+
+Train: 285 [   0/48 (  0%)]  Loss: 4.264 (4.26)  Loss_gt: 1.217 (1.22)  Loss_kd: 2.042 (2.04)  Loss_ofa: 1.005 (1.00) LR: 1.609e-03
+Train: 285 [  47/48 (100%)]  Loss: 4.277 (4.34)  Loss_gt: 1.225 (1.23)  Loss_kd: 2.049 (2.09)  Loss_ofa: 1.003 (1.02) LR: 1.609e-03
+Test: [   0/9]  Time: 1.135 (1.135)  Loss:  0.9141 (0.9141)  Acc@1: 80.3711 (80.3711)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.059 (0.184)  Loss:  0.8555 (0.8738)  Acc@1: 80.7398 (80.6400)  Acc@5: 95.6633 (96.3200)
+Train: 286 [   0/48 (  0%)]  Loss: 4.350 (4.35)  Loss_gt: 1.221 (1.22)  Loss_kd: 2.116 (2.12)  Loss_ofa: 1.013 (1.01) LR: 1.531e-03
+Train: 286 [  47/48 (100%)]  Loss: 4.377 (4.34)  Loss_gt: 1.250 (1.23)  Loss_kd: 2.106 (2.09)  Loss_ofa: 1.021 (1.02) LR: 1.531e-03
+Test: [   0/9]  Time: 1.067 (1.067)  Loss:  0.9282 (0.9282)  Acc@1: 80.0781 (80.0781)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.062 (0.178)  Loss:  0.8574 (0.8781)  Acc@1: 81.6327 (80.8900)  Acc@5: 96.3010 (96.2600)
+Train: 287 [   0/48 (  0%)]  Loss: 4.413 (4.41)  Loss_gt: 1.248 (1.25)  Loss_kd: 2.130 (2.13)  Loss_ofa: 1.035 (1.03) LR: 1.458e-03
+Train: 287 [  47/48 (100%)]  Loss: 4.380 (4.33)  Loss_gt: 1.241 (1.23)  Loss_kd: 2.112 (2.09)  Loss_ofa: 1.027 (1.02) LR: 1.458e-03
+Test: [   0/9]  Time: 1.060 (1.060)  Loss:  0.9189 (0.9189)  Acc@1: 80.2734 (80.2734)  Acc@5: 94.7266 (94.7266)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  0.8501 (0.8747)  Acc@1: 81.8878 (81.0000)  Acc@5: 96.1735 (96.1700)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-287.pth.tar', 81.00000009765625)
+
+Train: 288 [   0/48 (  0%)]  Loss: 4.291 (4.29)  Loss_gt: 1.209 (1.21)  Loss_kd: 2.074 (2.07)  Loss_ofa: 1.008 (1.01) LR: 1.390e-03
+Train: 288 [  47/48 (100%)]  Loss: 4.277 (4.33)  Loss_gt: 1.200 (1.23)  Loss_kd: 2.066 (2.09)  Loss_ofa: 1.011 (1.02) LR: 1.390e-03
+Test: [   0/9]  Time: 1.154 (1.154)  Loss:  0.9224 (0.9224)  Acc@1: 79.5898 (79.5898)  Acc@5: 94.7266 (94.7266)
+Test: [   9/9]  Time: 0.062 (0.186)  Loss:  0.8545 (0.8734)  Acc@1: 81.7602 (80.8400)  Acc@5: 96.0459 (96.1700)
+Train: 289 [   0/48 (  0%)]  Loss: 4.414 (4.41)  Loss_gt: 1.265 (1.27)  Loss_kd: 2.116 (2.12)  Loss_ofa: 1.033 (1.03) LR: 1.328e-03
+Train: 289 [  47/48 (100%)]  Loss: 4.328 (4.32)  Loss_gt: 1.241 (1.23)  Loss_kd: 2.077 (2.08)  Loss_ofa: 1.010 (1.01) LR: 1.328e-03
+Test: [   0/9]  Time: 0.965 (0.965)  Loss:  0.9473 (0.9473)  Acc@1: 79.6875 (79.6875)  Acc@5: 94.6289 (94.6289)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  0.8687 (0.9036)  Acc@1: 82.3980 (80.4500)  Acc@5: 96.3010 (96.0300)
+Train: 290 [   0/48 (  0%)]  Loss: 4.332 (4.33)  Loss_gt: 1.221 (1.22)  Loss_kd: 2.095 (2.09)  Loss_ofa: 1.016 (1.02) LR: 1.271e-03
+Train: 290 [  47/48 (100%)]  Loss: 4.360 (4.34)  Loss_gt: 1.250 (1.23)  Loss_kd: 2.090 (2.10)  Loss_ofa: 1.020 (1.02) LR: 1.271e-03
+Test: [   0/9]  Time: 0.932 (0.932)  Loss:  0.9087 (0.9087)  Acc@1: 79.8828 (79.8828)  Acc@5: 95.4102 (95.4102)
+Test: [   9/9]  Time: 0.058 (0.164)  Loss:  0.8564 (0.8750)  Acc@1: 81.6327 (80.9700)  Acc@5: 96.3010 (96.2500)
+Train: 291 [   0/48 (  0%)]  Loss: 4.233 (4.23)  Loss_gt: 1.207 (1.21)  Loss_kd: 2.032 (2.03)  Loss_ofa: 0.9932 (0.993) LR: 1.220e-03
+Train: 291 [  47/48 (100%)]  Loss: 4.389 (4.31)  Loss_gt: 1.261 (1.22)  Loss_kd: 2.097 (2.08)  Loss_ofa: 1.032 (1.01) LR: 1.220e-03
+Test: [   0/9]  Time: 1.063 (1.063)  Loss:  0.9116 (0.9116)  Acc@1: 81.4453 (81.4453)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.062 (0.177)  Loss:  0.8643 (0.8787)  Acc@1: 81.6327 (81.1800)  Acc@5: 96.4286 (96.1900)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-291.pth.tar', 81.17999993896484)
+
+Train: 292 [   0/48 (  0%)]  Loss: 4.320 (4.32)  Loss_gt: 1.197 (1.20)  Loss_kd: 2.095 (2.10)  Loss_ofa: 1.028 (1.03) LR: 1.174e-03
+Train: 292 [  47/48 (100%)]  Loss: 4.281 (4.33)  Loss_gt: 1.220 (1.22)  Loss_kd: 2.049 (2.09)  Loss_ofa: 1.012 (1.02) LR: 1.174e-03
+Test: [   0/9]  Time: 1.021 (1.021)  Loss:  0.9272 (0.9272)  Acc@1: 81.2500 (81.2500)  Acc@5: 94.9219 (94.9219)
+Test: [   9/9]  Time: 0.062 (0.173)  Loss:  0.8569 (0.8841)  Acc@1: 82.1429 (81.2900)  Acc@5: 96.6837 (96.3600)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-292.pth.tar', 81.28999965820313)
+
+Train: 293 [   0/48 (  0%)]  Loss: 4.361 (4.36)  Loss_gt: 1.217 (1.22)  Loss_kd: 2.113 (2.11)  Loss_ofa: 1.031 (1.03) LR: 1.133e-03
+Train: 293 [  47/48 (100%)]  Loss: 4.260 (4.32)  Loss_gt: 1.209 (1.22)  Loss_kd: 2.050 (2.08)  Loss_ofa: 1.001 (1.01) LR: 1.133e-03
+Test: [   0/9]  Time: 1.113 (1.113)  Loss:  0.9126 (0.9126)  Acc@1: 81.2500 (81.2500)  Acc@5: 94.6289 (94.6289)
+Test: [   9/9]  Time: 0.058 (0.182)  Loss:  0.8560 (0.8694)  Acc@1: 81.6327 (81.0700)  Acc@5: 96.1735 (96.2700)
+Train: 294 [   0/48 (  0%)]  Loss: 4.333 (4.33)  Loss_gt: 1.221 (1.22)  Loss_kd: 2.093 (2.09)  Loss_ofa: 1.018 (1.02) LR: 1.098e-03
+Train: 294 [  47/48 (100%)]  Loss: 4.526 (4.32)  Loss_gt: 1.324 (1.22)  Loss_kd: 2.168 (2.09)  Loss_ofa: 1.034 (1.02) LR: 1.098e-03
+Test: [   0/9]  Time: 0.920 (0.920)  Loss:  0.9189 (0.9189)  Acc@1: 80.8594 (80.8594)  Acc@5: 94.6289 (94.6289)
+Test: [   9/9]  Time: 0.062 (0.159)  Loss:  0.8564 (0.8822)  Acc@1: 81.8878 (80.8700)  Acc@5: 95.9184 (96.1200)
+Train: 295 [   0/48 (  0%)]  Loss: 4.191 (4.19)  Loss_gt: 1.179 (1.18)  Loss_kd: 2.019 (2.02)  Loss_ofa: 0.9927 (0.993) LR: 1.068e-03
+Train: 295 [  47/48 (100%)]  Loss: 4.375 (4.32)  Loss_gt: 1.240 (1.22)  Loss_kd: 2.105 (2.08)  Loss_ofa: 1.029 (1.01) LR: 1.068e-03
+Test: [   0/9]  Time: 1.032 (1.032)  Loss:  0.9272 (0.9272)  Acc@1: 80.7617 (80.7617)  Acc@5: 94.8242 (94.8242)
+Test: [   9/9]  Time: 0.027 (0.141)  Loss:  0.8530 (0.8768)  Acc@1: 82.7806 (81.2000)  Acc@5: 96.0459 (96.3000)
+Train: 296 [   0/48 (  0%)]  Loss: 4.307 (4.31)  Loss_gt: 1.212 (1.21)  Loss_kd: 2.073 (2.07)  Loss_ofa: 1.023 (1.02) LR: 1.043e-03
+Train: 296 [  47/48 (100%)]  Loss: 4.339 (4.31)  Loss_gt: 1.215 (1.21)  Loss_kd: 2.103 (2.08)  Loss_ofa: 1.020 (1.01) LR: 1.043e-03
+Test: [   0/9]  Time: 1.090 (1.090)  Loss:  0.9253 (0.9253)  Acc@1: 79.9805 (79.9805)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.062 (0.156)  Loss:  0.8672 (0.8782)  Acc@1: 82.0153 (81.2700)  Acc@5: 96.0459 (96.2200)
+Train: 297 [   0/48 (  0%)]  Loss: 4.342 (4.34)  Loss_gt: 1.209 (1.21)  Loss_kd: 2.110 (2.11)  Loss_ofa: 1.023 (1.02) LR: 1.024e-03
+Train: 297 [  47/48 (100%)]  Loss: 4.215 (4.32)  Loss_gt: 1.189 (1.22)  Loss_kd: 2.034 (2.09)  Loss_ofa: 0.9924 (1.01) LR: 1.024e-03
+Test: [   0/9]  Time: 1.096 (1.096)  Loss:  0.9116 (0.9116)  Acc@1: 81.0547 (81.0547)  Acc@5: 95.4102 (95.4102)
+Test: [   9/9]  Time: 0.062 (0.168)  Loss:  0.8638 (0.8727)  Acc@1: 81.8878 (81.4800)  Acc@5: 96.1735 (96.3800)
+Current checkpoints:
+ ('../runs/resnet18__vits-ours-e300-ep10__ofa__s0/checkpoint/checkpoint-297.pth.tar', 81.48000009765624)
+
+Train: 298 [   0/48 (  0%)]  Loss: 4.275 (4.28)  Loss_gt: 1.218 (1.22)  Loss_kd: 2.054 (2.05)  Loss_ofa: 1.004 (1.00) LR: 1.011e-03
+Train: 298 [  47/48 (100%)]  Loss: 4.272 (4.31)  Loss_gt: 1.207 (1.22)  Loss_kd: 2.061 (2.08)  Loss_ofa: 1.003 (1.01) LR: 1.011e-03
+Test: [   0/9]  Time: 1.070 (1.070)  Loss:  0.9307 (0.9307)  Acc@1: 79.6875 (79.6875)  Acc@5: 95.0195 (95.0195)
+Test: [   9/9]  Time: 0.058 (0.161)  Loss:  0.8643 (0.8874)  Acc@1: 82.6531 (80.9000)  Acc@5: 95.9184 (96.2400)
+Train: 299 [   0/48 (  0%)]  Loss: 4.381 (4.38)  Loss_gt: 1.211 (1.21)  Loss_kd: 2.140 (2.14)  Loss_ofa: 1.030 (1.03) LR: 1.003e-03
+Train: 299 [  47/48 (100%)]  Loss: 4.311 (4.31)  Loss_gt: 1.205 (1.21)  Loss_kd: 2.094 (2.08)  Loss_ofa: 1.011 (1.01) LR: 1.003e-03
+Test: [   0/9]  Time: 1.049 (1.049)  Loss:  0.9185 (0.9185)  Acc@1: 79.8828 (79.8828)  Acc@5: 95.2148 (95.2148)
+Test: [   9/9]  Time: 0.062 (0.148)  Loss:  0.8545 (0.8743)  Acc@1: 81.8878 (81.0500)  Acc@5: 96.1735 (96.1900)
+*** Best metric: 81.48000009765624 (epoch 297)
+mv: cannot stat 'train.log': No such file or directory
+Will finish at 2026-11-16 06:56:46
+Avg running time of latest 1 epochs: 26.19s/ep.
+Will finish at 2026-11-16 06:45:51
+Avg running time of latest 1 epochs: 24.01s/ep.
+Will finish at 2026-11-16 06:58:00
+Avg running time of latest 2 epochs: 26.44s/ep.
+Will finish at 2026-11-16 07:06:44
+Avg running time of latest 3 epochs: 28.19s/ep.
+Will finish at 2026-11-16 07:10:41
+Avg running time of latest 4 epochs: 28.98s/ep.
+Will finish at 2026-11-16 07:12:48
+Avg running time of latest 5 epochs: 29.40s/ep.
+Will finish at 2026-11-16 07:14:35
+Avg running time of latest 6 epochs: 29.76s/ep.
+Will finish at 2026-11-16 07:15:48
+Avg running time of latest 7 epochs: 30.00s/ep.
+Will finish at 2026-11-16 07:16:29
+Avg running time of latest 8 epochs: 30.14s/ep.
+Will finish at 2026-11-16 07:17:05
+Avg running time of latest 9 epochs: 30.26s/ep.
+Will finish at 2026-11-16 07:17:40
+Avg running time of latest 10 epochs: 30.37s/ep.
+Will finish at 2026-11-16 07:18:03
+Avg running time of latest 11 epochs: 30.45s/ep.
+Will finish at 2026-11-16 07:18:37
+Avg running time of latest 12 epochs: 30.56s/ep.
+Will finish at 2026-11-16 07:19:01
+Avg running time of latest 13 epochs: 30.64s/ep.
+Will finish at 2026-11-16 07:19:14
+Avg running time of latest 14 epochs: 30.69s/ep.
+Will finish at 2026-11-16 07:19:16
+Avg running time of latest 15 epochs: 30.69s/ep.
+Will finish at 2026-11-16 07:19:14
+Avg running time of latest 16 epochs: 30.69s/ep.
+Will finish at 2026-11-16 07:19:21
+Avg running time of latest 17 epochs: 30.71s/ep.
+Will finish at 2026-11-16 07:19:34
+Avg running time of latest 18 epochs: 30.75s/ep.
+Will finish at 2026-11-16 07:19:45
+Avg running time of latest 19 epochs: 30.79s/ep.
+Will finish at 2026-11-16 07:19:56
+Avg running time of latest 20 epochs: 30.83s/ep.
+Will finish at 2026-11-16 07:19:59
+Avg running time of latest 21 epochs: 30.84s/ep.
+Will finish at 2026-11-16 07:20:01
+Avg running time of latest 22 epochs: 30.84s/ep.
+Will finish at 2026-11-16 07:20:06
+Avg running time of latest 23 epochs: 30.86s/ep.
+Will finish at 2026-11-16 07:20:11
+Avg running time of latest 24 epochs: 30.88s/ep.
+Will finish at 2026-11-16 07:20:19
+Avg running time of latest 25 epochs: 30.90s/ep.
+Will finish at 2026-11-16 07:20:23
+Avg running time of latest 26 epochs: 30.92s/ep.
+Will finish at 2026-11-16 07:20:23
+Avg running time of latest 27 epochs: 30.92s/ep.
+Will finish at 2026-11-16 07:20:29
+Avg running time of latest 28 epochs: 30.94s/ep.
+Will finish at 2026-11-16 07:20:32
+Avg running time of latest 29 epochs: 30.95s/ep.
+Will finish at 2026-11-16 07:20:34
+Avg running time of latest 30 epochs: 30.95s/ep.
+Will finish at 2026-11-16 07:21:46
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:05
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:03
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:07
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:21:59
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:04
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:18
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:18
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:37
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:33
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:41
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:44
+Avg running time of latest 30 epochs: 31.39s/ep.
+Will finish at 2026-11-16 07:22:45
+Avg running time of latest 30 epochs: 31.39s/ep.
+Will finish at 2026-11-16 07:22:41
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:42
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:38
+Avg running time of latest 30 epochs: 31.37s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:37
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:39
+Avg running time of latest 30 epochs: 31.37s/ep.
+Will finish at 2026-11-16 07:22:43
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:44
+Avg running time of latest 30 epochs: 31.39s/ep.
+Will finish at 2026-11-16 07:22:45
+Avg running time of latest 30 epochs: 31.39s/ep.
+Will finish at 2026-11-16 07:22:48
+Avg running time of latest 30 epochs: 31.40s/ep.
+Will finish at 2026-11-16 07:22:47
+Avg running time of latest 30 epochs: 31.40s/ep.
+Will finish at 2026-11-16 07:22:50
+Avg running time of latest 30 epochs: 31.41s/ep.
+Will finish at 2026-11-16 07:22:51
+Avg running time of latest 30 epochs: 31.41s/ep.
+Will finish at 2026-11-16 07:22:45
+Avg running time of latest 30 epochs: 31.39s/ep.
+Will finish at 2026-11-16 07:22:32
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:37
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:41
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:43
+Avg running time of latest 30 epochs: 31.38s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:37
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:33
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:33
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:30
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:28
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:26
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:29
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:30
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:29
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:28
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:29
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:33
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:29
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:29
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:21
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:06
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:18
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:19
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:22
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:21
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:12
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:06
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:05
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:25
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:33
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:36
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:38
+Avg running time of latest 30 epochs: 31.37s/ep.
+Will finish at 2026-11-16 07:22:39
+Avg running time of latest 30 epochs: 31.37s/ep.
+Will finish at 2026-11-16 07:22:39
+Avg running time of latest 30 epochs: 31.37s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:35
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:34
+Avg running time of latest 30 epochs: 31.35s/ep.
+Will finish at 2026-11-16 07:22:31
+Avg running time of latest 30 epochs: 31.34s/ep.
+Will finish at 2026-11-16 07:22:28
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:28
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:23
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:20
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:21
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:23
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:23
+Avg running time of latest 30 epochs: 31.32s/ep.
+Will finish at 2026-11-16 07:22:26
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:22
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:19
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:05
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:21:53
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:54
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:57
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:57
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:58
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:59
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:21:59
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:21:58
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:56
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:54
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:54
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:22:03
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:00
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:02
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:03
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:21:55
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:45
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:43
+Avg running time of latest 30 epochs: 31.18s/ep.
+Will finish at 2026-11-16 07:21:44
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:43
+Avg running time of latest 30 epochs: 31.18s/ep.
+Will finish at 2026-11-16 07:21:47
+Avg running time of latest 30 epochs: 31.20s/ep.
+Will finish at 2026-11-16 07:21:45
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:46
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:42
+Avg running time of latest 30 epochs: 31.18s/ep.
+Will finish at 2026-11-16 07:21:19
+Avg running time of latest 30 epochs: 31.10s/ep.
+Will finish at 2026-11-16 07:21:22
+Avg running time of latest 30 epochs: 31.11s/ep.
+Will finish at 2026-11-16 07:21:23
+Avg running time of latest 30 epochs: 31.12s/ep.
+Will finish at 2026-11-16 07:21:24
+Avg running time of latest 30 epochs: 31.12s/ep.
+Will finish at 2026-11-16 07:21:23
+Avg running time of latest 30 epochs: 31.12s/ep.
+Will finish at 2026-11-16 07:21:24
+Avg running time of latest 30 epochs: 31.12s/ep.
+Will finish at 2026-11-16 07:21:27
+Avg running time of latest 30 epochs: 31.13s/ep.
+Will finish at 2026-11-16 07:21:28
+Avg running time of latest 30 epochs: 31.13s/ep.
+Will finish at 2026-11-16 07:21:32
+Avg running time of latest 30 epochs: 31.15s/ep.
+Will finish at 2026-11-16 07:21:36
+Avg running time of latest 30 epochs: 31.16s/ep.
+Will finish at 2026-11-16 07:21:42
+Avg running time of latest 30 epochs: 31.18s/ep.
+Will finish at 2026-11-16 07:21:44
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:47
+Avg running time of latest 30 epochs: 31.20s/ep.
+Will finish at 2026-11-16 07:21:46
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:45
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:44
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:45
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:40
+Avg running time of latest 30 epochs: 31.17s/ep.
+Will finish at 2026-11-16 07:21:36
+Avg running time of latest 30 epochs: 31.16s/ep.
+Will finish at 2026-11-16 07:21:43
+Avg running time of latest 30 epochs: 31.18s/ep.
+Will finish at 2026-11-16 07:21:44
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:45
+Avg running time of latest 30 epochs: 31.19s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:49
+Avg running time of latest 30 epochs: 31.20s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:50
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:51
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:53
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:55
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:22:20
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:07
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:06
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:08
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:08
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:06
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:03
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:21:59
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:21:58
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:56
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:21:52
+Avg running time of latest 30 epochs: 31.21s/ep.
+Will finish at 2026-11-16 07:21:53
+Avg running time of latest 30 epochs: 31.22s/ep.
+Will finish at 2026-11-16 07:21:58
+Avg running time of latest 30 epochs: 31.23s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:11
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:09
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:20
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:19
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:18
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:12
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:13
+Avg running time of latest 30 epochs: 31.28s/ep.
+Will finish at 2026-11-16 07:22:15
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:08
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:08
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:06
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:02
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:03
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:01
+Avg running time of latest 30 epochs: 31.24s/ep.
+Will finish at 2026-11-16 07:22:04
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:04
+Avg running time of latest 30 epochs: 31.25s/ep.
+Will finish at 2026-11-16 07:22:07
+Avg running time of latest 30 epochs: 31.26s/ep.
+Will finish at 2026-11-16 07:22:10
+Avg running time of latest 30 epochs: 31.27s/ep.
+Will finish at 2026-11-16 07:22:14
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:16
+Avg running time of latest 30 epochs: 31.29s/ep.
+Will finish at 2026-11-16 07:22:19
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:22
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:22
+Avg running time of latest 30 epochs: 31.31s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:17
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:19
+Avg running time of latest 30 epochs: 31.30s/ep.
+Will finish at 2026-11-16 07:22:27
+Avg running time of latest 30 epochs: 31.33s/ep.
+Will finish at 2026-11-16 07:22:37
+Avg running time of latest 30 epochs: 31.36s/ep.
+Will finish at 2026-11-16 07:22:52
+Avg running time of latest 30 epochs: 31.41s/ep.
+Will finish at 2026-11-16 07:23:03
+Avg running time of latest 30 epochs: 31.45s/ep.
+Will finish at 2026-11-16 07:23:11
+Avg running time of latest 30 epochs: 31.48s/ep.
+Will finish at 2026-11-16 07:23:25
+Avg running time of latest 30 epochs: 31.52s/ep.
+Will finish at 2026-11-16 07:23:42
+Avg running time of latest 30 epochs: 31.58s/ep.
+Will finish at 2026-11-16 07:23:53
+Avg running time of latest 30 epochs: 31.62s/ep.
+Will finish at 2026-11-16 07:24:07
+Avg running time of latest 30 epochs: 31.66s/ep.

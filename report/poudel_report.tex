@@ -1,0 +1,522 @@
+% CIS 6930 Generative AI -- Project report
+% Two-column, CVPR-style layout. Compiles with pdflatex on Overleaf or TeX Live (no extra style files needed).
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[letterpaper,top=1in,bottom=1.125in,left=0.8125in,right=0.8125in,columnsep=0.3125in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt}
+\usepackage{array}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\topfraction}{0.9}
+\setcounter{dbltopnumber}{3}
+\newcommand{\etal}{\textit{et al.}}
+\newcommand{\eg}{\textit{e.g.}}
+
+\newcommand{\gap}{\Delta_{\mathrm{mem}}}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\Large\bfseries Are Stronger Teachers Always Better?\\[2pt]
+Understanding What Determines Knowledge Transfer\\ in Cross-Architecture Knowledge Distillation\par}
+\vspace{12pt}
+{\large Nadika Poudel\par}
+\vspace{2pt}
+{University of South Florida \quad$\cdot$\quad CIS 6930 Generative AI (graduate), Fall 2026\par}
+\vspace{14pt}
+\end{center}
+}]
+
+\begin{abstract}
+\noindent\textit{The usual way to pick a teacher for knowledge distillation (KD) is to take the most accurate model available,
+but a teacher's quality as a classifier may differ from its quality as a source of knowledge for a student.
+This project asks whether a more accurate teacher always gives a more accurate student when teacher and student have
+different architectures. Using the official One-for-All KD (OFA-KD) code on CIFAR-100, I distill three teachers
+(ViT-S, Swin-T, ResNet101) into three students (ResNet18, ResNet50, ViT-Tiny) with plain KD and OFA-KD. In all six
+student--method combinations, the least accurate teacher (ResNet101, 81.8\%) gives the best student and the most accurate
+(ViT-S, 92.2\%) gives the worst. Ablations that change one factor at a time (checkpoint ladders of the same teacher,
+separately trained teachers of different lengths, and distillation temperature) show that the drop is not explained by
+teacher over-confidence or by architecture. Instead, the student gets worse as the teacher memorizes its training set:
+across eight ViT-S teachers, the train--test accuracy gap correlates with student accuracy at Spearman
+$\rho=-0.83$ (ResNet18) and $-0.86$ (ViT-Tiny). An early ViT-S checkpoint that has not yet memorized teaches as well as
+ResNet101.}
+\end{abstract}
+
+%=====================================================================
+\section{Introduction and research question}
+Knowledge distillation trains a small \emph{student} network to imitate the output distribution of a larger
+\emph{teacher}~\cite{hinton2015}. The teacher's probabilities over wrong classes (its ``dark knowledge'') tell the student
+which classes look alike, which a one-hot label cannot. In practice the teacher is usually chosen by accuracy:
+the best available model is assumed to be the best teacher.
+
+But a teacher's quality for \emph{classification} may differ from its quality for \emph{knowledge transfer}. Test
+accuracy measures how often the teacher is right on unseen images; distillation, however, uses the teacher's full
+probability distribution on the \emph{training} images. This question matters more now that the strongest image models
+are transformers while many deployed students are still CNNs, so teacher and student often have different architectures.
+OFA-KD~\cite{hao2023ofa} was proposed for exactly this cross-architecture setting, and several papers have reported
+cases where a stronger teacher did not help~\cite{cho2019,mirzadeh2020,touvron2021deit}.
+
+\textbf{Research question.} \emph{This project asks whether a more accurate teacher always produces a more accurate
+student in cross-architecture KD, and, if not, what property of the teacher explains the difference.} I split this into
+three questions. \textbf{RQ1}: Does student accuracy increase with teacher accuracy? \textbf{RQ2}: If not, is the cause
+the teacher's architecture, its over-confidence, or something else? \textbf{RQ3}: Does distillation from these teachers
+hurt individual classes (negative transfer)? My hypothesis is that higher teacher accuracy does \emph{not} always give
+a better student, especially when teacher and student have different architectures.
+
+\textbf{Approach.} I work in four steps: (1)~reproduce OFA-KD with the authors' code; (2)~run the main experiment,
+3 teachers $\times$ 3 students, each trained with no teacher, plain KD and OFA-KD; (3)~run ablations that change one
+factor at a time (teacher accuracy ladders, temperature, teachers trained for different numbers of epochs); and
+(4)~analyze the results to find an explanation.
+
+\textbf{Falsifiable outcome.} The hypothesis ``higher teacher accuracy does not always give a better student'' is
+rejected if, for every student, student accuracy is ordered the same way as teacher accuracy, or if all differences
+between teachers are within seed noise (0.2--0.3 points, Sec.~\ref{sec:setup}).
+
+\textbf{Contributions.} (1)~A full $3\times3$ teacher--student grid under plain KD and OFA-KD, including a CNN teacher
+(ResNet101) that I fine-tuned because none was released. (2)~Controlled ablations that hold the teacher architecture fixed
+and vary only its training: checkpoint ladders, separately trained teachers of different lengths, and temperature.
+(3)~Evidence that teacher memorization (train--test accuracy gap), not accuracy or architecture, best predicts how good a
+teacher is in this setting, together with the cases where this explanation does not fit.
+
+%=====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig2_main_acc.png}
+\caption{Student accuracy for every teacher--student pair (same data as Table~\ref{tab:main}). Teachers are ordered from most
+to least accurate. The dashed line is the no-teacher student. For all three students, the student improves as teacher
+accuracy \emph{decreases}.}
+\label{fig:main}
+\end{figure*}
+
+\section{Related work}
+\textbf{Logit and feature distillation.} Following the survey of Gou \etal~\cite{gou2021survey}, KD methods are commonly
+grouped by what the student imitates. Logit-based (response-based) KD matches the outputs: Hinton \etal~\cite{hinton2015} match softened teacher and student
+probabilities with a KL divergence. Feature-based KD, introduced by FitNets~\cite{romero2015}, instead matches intermediate features through a learned
+adapter (regressor), usually with an MSE loss, and many later methods follow this ``hint'' design. Later logit methods reweight the target and non-target
+parts of the KD loss (DKD~\cite{zhao2022dkd}) or match class relations instead of exact
+probabilities (DIST~\cite{huang2022dist}). Feature methods assume teacher and student build similar intermediate
+representations. This fails across architectures: a CNN feature map is a $C\times H\times W$ grid of local responses,
+whereas a ViT layer is a set of $N\times D$ patch tokens that each attend to every other token, and Hao \etal show with
+CKA~\cite{kornblith2019cka} that CNN, ViT and MLP features are very different. Logit KD works for any pair, because every
+classifier outputs class probabilities, but it only guides the student's last layer.
+
+\textbf{Cross-architecture KD.} OFA-KD~\cite{hao2023ofa}, my primary paper, fixes both problems. It never matches
+internal features, only class probabilities, which mean the same thing for every architecture; and exit branches give
+every stage of the student its own guidance, not just the last layer. DeiT~\cite{touvron2021deit} distills a CNN teacher into a ViT student and reports that a convnet teacher works
+better than a transformer teacher of similar accuracy. They attribute this to the convnet's inductive bias being passed on.
+My results give another possible reason (Sec.~\ref{sec:mem}).
+
+\textbf{When stronger teachers fail.} Cho and Hariharan~\cite{cho2019} show that larger, more accurate teachers can give
+worse students and that stopping the teacher's training early can help. Mirzadeh \etal~\cite{mirzadeh2020} attribute the
+failure to a capacity gap and add an intermediate ``teacher assistant''. Stanton \etal~\cite{stanton2021} show that
+students often do not match their teachers closely even when they could. Beyer \etal~\cite{beyer2022} show that how the
+teacher is queried (consistent augmentation, long schedules) matters a great deal. Müller \etal~\cite{muller2019} show that
+a teacher trained with label smoothing distills worse because its wrong-class probabilities carry less information.
+
+\textbf{Where this work sits.} These works study \emph{same-family} pairs (\eg, ResNet$\to$ResNet) or change the
+\emph{student} side of the recipe. I keep the OFA-KD recipe fixed and change only the teacher, in a cross-architecture
+setting. Unlike the capacity-gap explanation, I compare teachers of the \emph{same} architecture and size that differ
+only in how long they were trained. This separates accuracy from memorization. My finding agrees with the early-stopping
+observation of~\cite{cho2019} and gives a measurable reason for it.
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+\textbf{Notation.} For an image with label $y$ and $C=100$ classes, let $p_t$ and $p_s$ be the teacher's and the
+student's predicted class distributions, and $p_t(c)$ the probability of class $c$. At temperature $T$,
+$p^{T}=\mathrm{softmax}(z/T)$ for logits $z$; $T=1$ unless stated otherwise.
+
+\textbf{Plain KD}~\cite{hinton2015}. The student minimizes
+\begin{equation}
+\mathcal{L}_{\mathrm{KD}} = -\log p_s(y) + T^2\,\mathrm{KL}\!\left(p_t^{T} \,\|\, p_s^{T}\right).
+\label{eq:kd}
+\end{equation}
+The first term is the classification (cross-entropy) loss with the true label. The $T^2$ factor keeps gradient sizes
+comparable across temperatures. Raising $T$ flattens $p_t$ but never changes the order of its classes.
+
+\textbf{OFA-KD}~\cite{hao2023ofa}. The student is split into four stages. After each stage $i$ an exit branch
+(a projector followed by a classifier) converts the intermediate feature into a class prediction $q_s^{(i)}$, and every
+branch is trained to match the teacher's \emph{final} prediction (Fig.~\ref{fig:ofa}). For any student prediction $q$ the
+OFA loss is
+\begin{equation}
+\mathcal{L}_{\mathrm{OFA}}(q) = -\bigl(1+p_t(y)\bigr)^{\gamma}\log q(y) - \sum_{c\neq y} p_t(c) \log q(c),
+\label{eq:ofa}
+\end{equation}
+and the total loss is the classification loss $\mathcal{L}_{\mathrm{CE}}=-\log p_s(y)$ plus OFA losses on the final output
+and on the exits:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{CE}} + \mathcal{L}_{\mathrm{OFA}}(p_s) + \lambda\sum_{i=1}^{4}
+\mathcal{L}_{\mathrm{OFA}}\bigl(q_s^{(i)}\bigr).
+\label{eq:total}
+\end{equation}
+$\lambda$ sets how much the exit branches contribute, and $\gamma\ge1$ boosts the true-class term when the teacher is
+confident. For example, if the teacher gives $p_t(y)=0.90$, the coefficient $(1+p_t(y))^{\gamma}$ is 1.90, 3.61 and 6.86
+for $\gamma=1,2,3$. At $\gamma=1$, Eq.~(\ref{eq:ofa}) equals cross-entropy plus the KD loss at $T=1$ (Eq.~7
+of~\cite{hao2023ofa}). I use $\gamma=1$ and $\lambda=0.1$, the first author's setting for CIFAR-100, so OFA-KD here is
+plain KD plus deep supervision from the exit branches. The branches are removed at test time. (In the released code,
+$\gamma$ is applied as $(p_t+\mathbb{1}_{y})^\gamma$ to every class and cross-entropy is a separate term; at $\gamma=1$
+this is identical to Eq.~(\ref{eq:ofa}).)
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig2_ofa.png}
+\caption{OFA-KD (redrawn from the description in~\cite{hao2023ofa}). Exit branches after each student stage map
+features to class probabilities, and every branch is matched to the frozen teacher's prediction. Only logits are
+compared, so teacher and student can have any architecture.}
+\label{fig:ofa}
+\end{figure}
+
+\textbf{Teacher memorization.} I measure how much a teacher has memorized its training set as
+\begin{equation}
+\gap = \mathrm{Acc}_{\mathrm{train}} - \mathrm{Acc}_{\mathrm{test}},
+\label{eq:gap}
+\end{equation}
+where both accuracies use test-time preprocessing (no augmentation) and $\mathrm{Acc}_{\mathrm{train}}$ uses a fixed
+random subset of 10{,}000 training images. The reasoning is as follows. Distillation queries the teacher on
+\emph{training} images. A teacher that has memorized those images puts almost all probability on the label, so its
+targets carry little more information than the label itself. I also report the teacher's mean confidence on the true
+class, $p_t(y)$, over the training subset.
+
+%=====================================================================
+
+
+\section{Experimental setup}
+\label{sec:setup}
+\textbf{Data.} CIFAR-100~\cite{krizhevsky2009}: 50k training and 10k test images, 100 classes, upsampled to
+$224\times224$ as in~\cite{hao2023ofa}. There is no separate validation split. All hyperparameters come from the paper or
+its authors and none were tuned on the test set. I report the test accuracy of the \emph{last} epoch, not the best epoch.
+
+\textbf{Models.} Teachers: ViT-S/16~\cite{dosovitskiy2021} and Swin-T~\cite{liu2021swin} are the authors' released
+CIFAR-100 teachers, fine-tuned from ImageNet weights. ResNet101~\cite{he2016} was fine-tuned by me from ImageNet weights
+(full fine-tuning) because none was released.
+Students, all trained from scratch: ResNet18, ResNet50 and ViT-Tiny (DeiT-Tiny~\cite{touvron2021deit}). Measured teacher
+test accuracies are 92.17 (ViT-S), 89.12 (Swin-T) and 81.79 (ResNet101).
+
+\textbf{Teacher fine-tuning.} I fully fine-tune all weights, using the recipe stored in the released teacher checkpoints:
+SGD (momentum 0.9), lr 0.01, cosine schedule, 5 warm-up epochs, weight decay $10^{-4}$, batch 1024, 300 epochs, label
+smoothing 0.1, mixup 0.8, CutMix 1.0, RandAugment, color jitter 0.4. A checkpoint is saved every epoch. I also fine-tuned
+my own ViT-S teachers with the same recipe: one 300-epoch run whose checkpoints form a ladder, and separate complete runs
+of 30, 60 and 100 epochs, each with its own full cosine schedule.
+
+\textbf{Student training.} 300 epochs, batch 1024 on one GPU (48 steps per epoch, 14{,}400 steps). CNN students use
+the paper's CNN config with lr 0.1 (cosine, minimum $10^{-3}$) and weight decay $5\times10^{-3}$, as posted by the first
+author. ViT-Tiny uses the DeiT-style recipe: AdamW, lr $5\times10^{-4}$, weight decay 0.05, 20 warm-up epochs,
+RandAugment, mixup/CutMix, random erasing 0.25, gradient clipping 5. Every method uses the same recipe for a given
+student. Only the teacher and the distillation loss change.
+
+\textbf{Seeds and noise.} Every run in the grid uses seed 0. The no-teacher baselines were repeated with seeds 1 and 2.
+Their standard deviations, 0.21 (ResNet18, 3 seeds), 0.33 (ViT-Tiny, 3 seeds) and 0.13 (ResNet50, 2 seeds), are my
+estimate of run-to-run noise. A difference counts only if it is clearly larger than this.
+
+\textbf{Metrics.} Top-1 test accuracy; teacher--student top-1 agreement and KL divergence; teacher statistics
+(Eq.~(\ref{eq:gap}), true-class probability, entropy); per-class accuracy change relative to the no-teacher student.
+
+\textbf{Implementation and compute.} I used the official OFA-KD code~\cite{hao2023ofa} (commit \texttt{f7bb896}) with
+timm 0.6.5~\cite{wightman2019timm}, patched only for library compatibility (see the contribution table at the end). Runs used NVIDIA H200
+(PyTorch 2.5.1) and RTX PRO 6000 Blackwell (PyTorch 2.7.1) GPUs. The GPU used for each run is recorded in the queue log.
+A 300-epoch student run takes about 4.5 GPU-hours. The 50 student runs therefore cost roughly 225 GPU-hours, plus the
+teacher fine-tunes.
+
+%=====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figs/fig_vit_ladder.png}
+\caption{Student accuracy against ViT-S memorization $\gap$ (Eq.~(\ref{eq:gap})) for the eight ViT-S teachers in
+Table~\ref{tab:vits}. Circles: checkpoints of one run; squares: separate shorter runs; star: authors' model. The line is a
+least-squares fit and $\rho$ is the Spearman correlation. The dashed line is the ResNet101 teacher.}
+\label{fig:mem}
+\end{figure*}
+
+\section{Results}
+\label{sec:results}
+
+
+\textbf{Reproduction.} As a first step I re-ran the authors' CIFAR-100 setting (ResNet18 student, released Swin-T
+and ViT-S teachers) to confirm that the pipeline trains as expected before running the full grid; these runs are the
+ResNet18 OFA-KD entries of Table~\ref{tab:main}.
+
+\textbf{Main grid (RQ1).} Table~\ref{tab:main} and Fig.~\ref{fig:main} show all nine pairs. Every teacher helps every student, by
+1.8--6.0 points over the no-teacher baseline, and OFA-KD is at least as good as plain KD in all nine pairs ($+0.02$ to $+1.44$ points). But the
+ordering of teachers is the \emph{reverse} of their accuracy. In all six student--method rows, ResNet101, the least
+accurate teacher, gives the best student, and ViT-S, the most accurate, gives the worst or ties for worst. The differences
+between ResNet101 and ViT-S are 1.7--3.1 points, several times the seed noise. \textbf{The answer to RQ1 is no.}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llcccc}
+\toprule
+& & ViT-S & Swin-T & R101 & No \\
+Student & Method & 92.2 & 89.1 & 81.8 & teacher \\
+\midrule
+ResNet18 & KD  & 78.31 & 79.31 & \textbf{80.58} & 76.48 \\
+                          & OFA & 79.23 & 79.92 & \textbf{80.95} & \\
+ResNet50 & KD  & 78.60 & 80.00 & \textbf{80.80} & 76.12 \\
+                          & OFA & 78.97 & 80.36 & \textbf{81.33} & \\
+ViT-Tiny & KD  & 69.73 & 69.70 & \textbf{71.81} & 66.81 \\
+                          & OFA & 69.75 & 71.14 & \textbf{72.82} & \\
+\bottomrule
+\end{tabular}
+\caption{Student top-1 (\%) on CIFAR-100 for all teacher--student pairs (seed 0). The column headers give each
+teacher's test accuracy. Bold: best teacher in each row. No-teacher: mean of 3 seeds (ResNet50: 2).}
+\label{tab:main}
+\end{table}
+
+
+
+\textbf{Is it the teacher's architecture or training?} The grid cannot answer this, because in it teacher accuracy, size and
+architecture all change together. The only CNN teacher is also the least accurate one. Table~\ref{tab:teachers} gives one
+clue. ResNet101 is almost as accurate on training images as on test images ($\gap=1.7$). Both transformer teachers are
+nearly perfect on training images ($\gap=7.5$ and $9.2$) and put 0.84 probability on the true class, against 0.49 for
+ResNet101. The ablations in Sec.~\ref{sec:ablations} test this clue by changing one factor at a time.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Teacher & Test & Train & $\gap$ & $p_t(y)$ (train) & R18 (OFA) \\
+\midrule
+ViT-S     & 92.17 & 99.62 & 7.45 & 0.84 & 79.23 \\
+Swin-T    & 89.12 & 98.31 & 9.19 & 0.84 & 79.92 \\
+ResNet101 & 81.79 & 83.50 & 1.71 & 0.49 & 80.95 \\
+\bottomrule
+\end{tabular}
+\caption{Teacher statistics. Train accuracy and mean true-class confidence $p_t(y)$ are measured on a fixed 10k training
+subset without augmentation; $\gap$ is Eq.~(\ref{eq:gap}).}
+\label{tab:teachers}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig2_epochs.png}
+\caption{Ablation C. Left: ViT-S teachers trained as complete runs of 30, 60, 100 and 300 epochs; test accuracy (dashed)
+stays near 92\% while training accuracy (solid) approaches 100\%. Middle and right: students distilled from them with
+OFA-KD. The longer-trained teacher gives a worse student. The 300-epoch point is the final checkpoint of my 300-epoch run.}
+\label{fig:epochs}
+\end{figure*}
+
+%=====================================================================
+\section{Ablations}
+\label{sec:ablations}
+All ablations use seed 0 and the main-grid recipe. All use OFA-KD except the temperature study, which uses plain KD because
+Eq.~(\ref{eq:kd}) is the loss that is defined for $T>1$.
+
+\textbf{Ablation A: accuracy ladders.} A ladder is one teacher training run, saved at different epochs, so the
+teacher's accuracy changes while its architecture and recipe stay fixed.
+
+\emph{A.1: ResNet101 ladder $\to$ ResNet18.} I distill from my ResNet101 at epochs 50, 100, 200 and 300 (test accuracy
+68.7$\to$81.8). The student rises steadily, 78.87$\to$79.87$\to$80.40$\to$80.95, and the teacher's train and test
+accuracy stay close ($\gap<2$ throughout). \emph{For ResNet101, a more accurate teacher gives a better student.}
+
+\emph{A.2: ViT-S ladder $\to$ ResNet18.} I distill from my own 300-epoch ViT-S at epochs 10, 30, 100 and 299. Its test
+accuracy is almost flat (89.7$\to$92.0), but its training accuracy rises to 99.6\% ($\gap$: 2.0$\to$7.6). The student
+falls from 81.05 / 81.30 (epochs 10 / 30) to 79.63 (Table~\ref{tab:vits}). \emph{For ViT-S,
+training longer made the teacher worse.}
+
+\emph{A.3: both ladders $\to$ ViT-Tiny.} A transformer student shows the same pattern. With the ResNet101 ladder it rises
+71.52$\to$72.44$\to$73.58, then dips to 72.82 at epoch 300; the dip of 0.8 is only about $2\times$ the ViT-Tiny seed
+noise. With the ViT-S ladder it falls 72.84$\to$71.93$\to$71.12$\to$69.80. The early ViT-S (72.84) is as good as the
+final ResNet101 (72.82).
+
+\textbf{Ablation B: temperature.} If ViT-S were a poor teacher only because its probabilities are too sharp, softening
+them should help. A higher $T$ softens the teacher's distribution and makes less likely classes more visible. With plain KD
+and a ResNet18 student (Table~\ref{tab:temp}), raising $T$ from 1 to 8 increases ViT-S's non-target probability mass on
+training images from 0.16 to 0.98, yet the student stays at 77.91--78.34, a spread within about 2$\times$ the seed noise.
+Softening ResNet101 to $T=4$ makes its student 1.6 points \emph{worse} (80.58$\to$78.96). Softening the teacher's
+predictions did not consistently improve the student, so confidence alone is not a sufficient explanation. Temperature
+only flattens the distribution and keeps the class order, so it cannot restore information about class similarity that
+the teacher no longer has.
+
+\textbf{Ablation C: training length (epochs).} Checkpoints taken partway through training have a high learning rate and
+have not been annealed, so they could behave differently from finished models. To rule this out, I trained separate ViT-S
+teachers for 30, 60 and 100 epochs, each a complete run with its own full schedule (Fig.~\ref{fig:epochs}). Their test
+accuracy is almost the same (91.2--92.2), but their training accuracy grows with length (93.6$\to$99.6), and the student
+gets worse: ResNet18 80.82$\to$80.73$\to$80.50$\to$79.63 and ViT-Tiny 72.12$\to$70.98$\to$70.67$\to$69.80 for 30, 60,
+100 and 300 epochs. \emph{The longer-trained teacher gives a worse student.}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lcccc}
+\toprule
+ViT-S teacher & Test & $\gap$ & R18 & ViT-Tiny \\
+\midrule
+ep 10 checkpoint   & 89.71 & 1.99 & 81.05 & \textbf{72.84} \\
+ep 30 checkpoint   & 91.09 & 3.68 & \textbf{81.30} & 71.93 \\
+ep 100 checkpoint  & 91.93 & 6.44 & 79.75 & 71.12 \\
+ep 299 checkpoint  & 91.97 & 7.58 & 79.63 & 69.80 \\
+\midrule
+30-epoch run       & 91.21 & 2.39 & 80.82 & 72.12 \\
+60-epoch run       & 91.85 & 3.63 & 80.73 & 70.98 \\
+100-epoch run      & 92.15 & 5.04 & 80.50 & 70.67 \\
+\midrule
+Authors' ViT-S     & 92.17 & 7.45 & 79.23 & 69.75 \\
+\midrule
+\textit{ResNet101 (ref.)} & \textit{81.79} & \textit{1.71} & \textit{80.95} & \textit{72.82} \\
+\bottomrule
+\end{tabular}
+\caption{All ViT-S teachers used in Ablations A and C (OFA-KD, seed 0). Top: checkpoints of one 300-epoch run. Middle: separately trained
+runs. The authors' model is the main-grid teacher. Test accuracy varies by only 2.5 points, but student accuracy drops by
+up to 2.1 (ResNet18) and 3.1 (ViT-Tiny) points as $\gap$ grows.}
+\label{tab:vits}
+\end{table}
+
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Teacher & $T=1$ & $T=2$ & $T=4$ & $T=8$ \\
+\midrule
+ViT-S     & 78.31 & 78.06 & 77.91 & 78.34 \\
+\quad non-target mass & 0.16 & 0.80 & 0.95 & 0.98 \\
+ResNet101 & 80.58 & -- & 78.96 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Ablation B, temperature: ResNet18 student, plain KD (Eq.~(\ref{eq:kd})), seed 0. Non-target mass is $1-p_t(y)$
+on the training subset at that temperature.}
+\label{tab:temp}
+\end{table}
+
+
+
+%=====================================================================
+\section{Memorization as the common factor}
+\label{sec:mem}
+Fig.~\ref{fig:mem} plots student accuracy against $\gap$ for the eight ViT-S teachers in Table~\ref{tab:vits}. The Spearman
+correlation is $\rho=-0.83$ ($p=0.010$) for ResNet18 and $\rho=-0.86$ ($p=0.007$) for ViT-Tiny. Three further
+observations support memorization over the alternatives.
+
+\emph{Is it architecture?} The epoch-10 ViT-S ($\gap=2.0$) gives 81.05 (ResNet18) and 72.84 (ViT-Tiny). These are equal to
+ResNet101's 80.95 and 72.82 within noise. The authors' fully trained ViT-S, which has the same architecture, is 1.8 and 3.1
+points worse. A transformer teacher therefore teaches as well as the CNN when it has memorized as little. This also gives
+an alternative explanation for the DeiT observation that CNN teachers work well~\cite{touvron2021deit}.
+
+\emph{Is it accuracy? Matched pairs.} In two matched pairs of ViT-S teachers with equal test accuracy, the less-memorized teacher wins in
+three of four student comparisons. The 100-epoch run beats the authors' model by 1.3 points (ResNet18) and 0.9 points
+(ViT-Tiny). The 60-epoch run beats the epoch-100 checkpoint by 1.0 points on ResNet18, and the two tie on ViT-Tiny
+(70.98 vs.\ 71.12).
+
+\emph{Why memorization hurts.} With plain KD, the ResNet18 student agrees with ViT-S on 99.6\% of
+training images but on only 79.9\% of test images. With ResNet101 the figures are 83.8\% and 80.0\%. The student learns the
+memorized teacher's near-label outputs almost exactly, and those outputs do not transfer to test images.
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_class_level.png}
+\caption{Per-class accuracy change. Blue: effect of distillation (ResNet101 $\to$ ResNet18, OFA-KD) relative to the
+no-teacher student. Grey: difference between two no-teacher runs with different seeds (random noise).}
+\label{fig:class}
+\end{figure}
+
+\textbf{Class level (RQ3).} Fig.~\ref{fig:class} compares per-class changes with seed noise. Compared with the seed-0
+no-teacher student, 18--65 classes per run gain at least 5 points,
+while only 0--3 classes per run lose at least 5 points. For scale, two no-teacher seeds already differ by at least 5
+points on 13--18 classes. I therefore find no clear negative transfer: gains are broad, and the losses are within noise.
+
+%=====================================================================
+\section{Limitations}\label{sec:lim}
+Most student runs use a single seed (seed 0); the no-teacher baselines with three seeds suggest the main differences
+are larger than seed noise, but more seeds would make them firmer. Along a ladder, teacher memorization and teacher
+accuracy move together, so the correlation does not by itself show cause. Swin-T has a slightly larger gap than ViT-S
+yet teaches better, so $\gap$ works best within one teacher family. Finally, all results are on CIFAR-100 with one
+OFA setting, and the temperature test was run only with a ResNet18 student.
+
+%=====================================================================
+\section{Conclusion}\label{sec:concl}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+Experiment & Result & What it tells us \\
+\midrule
+Main grid (9 pairs) & Least accurate teacher $\to$ best student, every time & Accuracy $\neq$ teacher quality \\
+A.1 ResNet101 ladder & More accurate $\to$ better student & Accuracy helps (no memorization) \\
+A.2, A.3 ViT-S ladder & Trained longer $\to$ worse student, both students & Something besides accuracy matters \\
+B Temperature & Softening does not help & Not over-confidence \\
+C Training length & Same test acc., longer run $\to$ worse student & Not an artifact of checkpoints \\
+Memorization & More memorized $\to$ worse student ($\rho\approx-0.85$) & Main explanation: memorization \\
+Matched pairs & Same accuracy: less memorized wins 3 of 4 & Memorization, not accuracy \\
+Architecture & Early ViT-S $\approx$ ResNet101 & Not architecture \\
+Class level & Losses within noise & No clear negative transfer \\
+\bottomrule
+\end{tabular}
+\caption{Summary of all experiments.}
+\label{tab:summary}
+\end{table}
+
+Table~\ref{tab:summary} summarizes the evidence. A more accurate teacher is not always a better teacher in
+cross-architecture KD. On CIFAR-100, the least accurate teacher
+gave the best student for every student and method I tested. Controlled ablations rule out over-confidence and teacher
+architecture as the main cause, and point to how much the teacher has memorized its training set. An early ViT-S
+checkpoint teaches as well as ResNet101. The practical lesson is to select a teacher by how it behaves on the
+\emph{training} data it will be queried on, not only by its test accuracy. Two experiments are left: re-running the main OFA-KD pairs with seeds 1 and 2, and a temperature test with a ViT-Tiny
+student (ViT-S $\to$ ViT-Tiny, plain KD, $T=2$ and $4$). A direct manipulation of memorization at fixed accuracy would
+then be needed to make this a causal claim.
+
+%=====================================================================
+\label{pg:refs}{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{beyer2022} L.~Beyer, X.~Zhai, A.~Royer, L.~Markeeva, R.~Anil, and A.~Kolesnikov. Knowledge distillation: A good teacher is patient and consistent. In \emph{CVPR}, 2022.
+\bibitem{cho2019} J.~H.~Cho and B.~Hariharan. On the efficacy of knowledge distillation. In \emph{ICCV}, 2019.
+\bibitem{dosovitskiy2021} A.~Dosovitskiy \etal. An image is worth 16x16 words: Transformers for image recognition at scale. In \emph{ICLR}, 2021.
+\bibitem{hao2023ofa} Z.~Hao, J.~Guo, K.~Han, Y.~Tang, H.~Hu, Y.~Wang, and C.~Xu. One-for-All: Bridge the gap between heterogeneous architectures in knowledge distillation. In \emph{NeurIPS}, 2023.
+\bibitem{gou2021survey} J.~Gou, B.~Yu, S.~J.~Maybank, and D.~Tao. Knowledge distillation: A survey. \emph{International Journal of Computer Vision}, 129(6):1789--1819, 2021.
+\bibitem{he2016} K.~He, X.~Zhang, S.~Ren, and J.~Sun. Deep residual learning for image recognition. In \emph{CVPR}, 2016.
+\bibitem{hinton2015} G.~Hinton, O.~Vinyals, and J.~Dean. Distilling the knowledge in a neural network. \emph{arXiv:1503.02531}, 2015.
+\bibitem{huang2022dist} T.~Huang, S.~You, F.~Wang, C.~Qian, and C.~Xu. Knowledge distillation from a stronger teacher. In \emph{NeurIPS}, 2022.
+\bibitem{kornblith2019cka} S.~Kornblith, M.~Norouzi, H.~Lee, and G.~Hinton. Similarity of neural network representations revisited. In \emph{ICML}, 2019.
+\bibitem{krizhevsky2009} A.~Krizhevsky. Learning multiple layers of features from tiny images. Technical report, University of Toronto, 2009.
+\bibitem{liu2021swin} Z.~Liu, Y.~Lin, Y.~Cao, H.~Hu, Y.~Wei, Z.~Zhang, S.~Lin, and B.~Guo. Swin Transformer: Hierarchical vision transformer using shifted windows. In \emph{ICCV}, 2021.
+\bibitem{mirzadeh2020} S.~I.~Mirzadeh, M.~Farajtabar, A.~Li, N.~Levine, A.~Matsukawa, and H.~Ghasemzadeh. Improved knowledge distillation via teacher assistant. In \emph{AAAI}, 2020.
+\bibitem{muller2019} R.~M\"uller, S.~Kornblith, and G.~Hinton. When does label smoothing help? In \emph{NeurIPS}, 2019.
+\bibitem{romero2015} A.~Romero, N.~Ballas, S.~E.~Kahou, A.~Chassang, C.~Gatta, and Y.~Bengio. FitNets: Hints for thin deep nets. In \emph{ICLR}, 2015.
+\bibitem{stanton2021} S.~Stanton, P.~Izmailov, P.~Kirichenko, A.~A.~Alemi, and A.~G.~Wilson. Does knowledge distillation really work? In \emph{NeurIPS}, 2021.
+\bibitem{touvron2021deit} H.~Touvron, M.~Cord, M.~Douze, F.~Massa, A.~Sablayrolles, and H.~J\'egou. Training data-efficient image transformers \& distillation through attention. In \emph{ICML}, 2021.
+\bibitem{wightman2019timm} R.~Wightman. PyTorch image models. \url{https://github.com/rwightman/pytorch-image-models}, 2019.
+\bibitem{zhao2022dkd} B.~Zhao, Q.~Cui, R.~Song, Y.~Qiu, and J.~Liang. Decoupled knowledge distillation. In \emph{CVPR}, 2022.
+\end{thebibliography}
+}
+
+%=====================================================================
+\section*{Contribution table}
+Origin of every component (see also \texttt{CONTRIBUTIONS.md} in the repository).
+
+{\small
+\setlength{\tabcolsep}{4pt}\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+Component & Origin & What I changed \\
+\midrule
+Training loop, KD and OFA losses & \url{github.com/Hao840/OFAKD}, commit \texttt{f7bb896} & Unmodified except one line in \texttt{distillers/ofa.py} (timm renamed \texttt{num\_tokens}) \\
+timm 0.6.5 & pip & Two compatibility patches (RandAugment posterize; \texttt{torch.load} for PyTorch $\ge$2.6) \\
+ViT-S, Swin-T teachers & Authors' release & Unmodified \\
+ResNet101 teacher, own ViT-S teachers & Mine, using OFAKD \texttt{train.py} & Fine-tuning scripts, per-epoch checkpoints \\
+Experiment grid, ladders, temperature, training length & Mine & Job scripts and scheduler \\
+Evaluation and analysis & Mine & Logit caching, agreement/KL, teacher statistics, memorization, class-level analysis \\
+Figures and tables & Mine & Generated from \texttt{results/} by my scripts \\
+\bottomrule
+\end{tabular}
+}
+
+\section*{AI tool declaration}\label{pg:ai}
+AI tools were used for debugging.
+
+\end{document}
